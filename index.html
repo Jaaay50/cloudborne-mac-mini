@@ -1572,6 +1572,18 @@ arm64
   if (regSwitch) regSwitch.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setRegion(b.dataset.r)));
 
   // Non-blocking live availability check (gracefully falls back if console API is offline or unreachable)
+  const normAvail = (regions) => {
+    const pick = (k) => {
+      const v = regions[k] ?? regions[k.toUpperCase()];
+      if (typeof v === "number") {
+        return { code: k, availableCount: v, status: v >= 3 ? "instant" : v > 0 ? "low" : "waitlist" };
+      }
+      if (v && typeof v.availableCount === "number") return v;
+      return null;
+    };
+    const sg = pick("sg"), us = pick("us");
+    return (sg || us) ? { sg, us } : null;
+  };
   (async () => {
     try {
       const ctrl = new AbortController();
@@ -1580,8 +1592,9 @@ arm64
       clearTimeout(timer);
       if (res.ok) {
         const data = await res.json();
-        if (data && data.ok && data.regions) {
-          liveAvail = data.regions;
+        const parsed = data && data.regions ? normAvail(data.regions) : null;
+        if (parsed) {
+          liveAvail = parsed;
           renderRegion(T[lang]);
         }
       }
