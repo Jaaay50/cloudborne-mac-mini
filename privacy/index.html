@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>隐私政策与数据边界 | Cloudborne Mac Cloud</title>
+<meta name="description" content="Cloudborne Mac Cloud 隐私政策、巡检采集边界、凭据加密存储与退租整机抹盘说明。">
+<meta name="theme-color" content="#eaecf0">
+<link rel="icon" href="../assets/cloudborne-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#eaecf0; --inset:#f1f3f6; --card:#fff;
+  --ink:#182333; --ink2:#526174; --mut:#6a7789; --ink3:#8b96a5;
+  --line:rgba(22,43,69,.11); --hair:rgba(22,43,69,.07);
+  --blue:#0865d2; --green:#137a3f; --green-bg:#e4f5ea;
+  --sh:0 1px 2px rgba(22,34,56,.05),0 10px 28px -14px rgba(22,34,56,.14);
+  --font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --wrap:920px; --nav:56px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:0;z-index:50;height:var(--nav);background:rgba(234,236,240,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:600;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand img{width:22px;height:22px;flex:none}
+.brand .sub{font-weight:400;color:var(--ink2);padding-left:9px;border-left:1px solid var(--line)}
+.nav-r{display:flex;align-items:center;gap:14px}
+.nav-r a.back{font-size:13.5px;color:var(--ink2)}
+.nav-r a.back:hover{color:var(--ink);text-decoration:none}
+.lang{display:flex;background:rgba(22,43,69,.07);border-radius:999px;padding:2px;font-size:12px}
+.lang button{border:0;background:none;padding:3px 10px;border-radius:999px;cursor:pointer;color:var(--ink2);font:inherit}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(22,34,56,.14)}
+main{padding:52px 0 84px}
+.doc-head{margin-bottom:28px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.03em;margin-bottom:8px}
+h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.2;letter-spacing:-.02em}
+.meta{margin-top:10px;font-size:13.5px;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:34px 36px}
+.card h2{margin:28px 0 10px;font-size:19px;line-height:1.35;padding-top:20px;border-top:1px solid var(--hair)}
+.card h2:first-child{margin-top:0;padding-top:0;border-top:0}
+.card p{margin:0 0 12px;color:var(--ink2)}
+.card ul{margin:0 0 14px;padding-left:20px;color:var(--ink2)}
+.card li{margin:6px 0}
+.card b{color:var(--ink)}
+.callout{background:var(--green-bg);border:1px solid rgba(19,122,63,.2);border-radius:14px;padding:16px 18px;margin:16px 0;font-size:14.5px;color:#0e572d}
+.callout b{color:var(--green)}
+footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color:var(--ink2)}
+.foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px}
+.foot-links a{color:var(--ink2)}
+.foot-links a:hover{color:var(--ink)}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .brand .sub{display:none}
+  .card{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <img src="../assets/cloudborne-mark.svg" width="22" height="22" alt="">
+      <span>Cloudborne</span><span class="sub" data-i18n="brand">Mac Cloud</span>
+    </a>
+    <div class="nav-r">
+      <a class="back" href="../" data-i18n="back">返回首页</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="doc-head">
+      <div class="eyebrow" data-i18n="eye">隐私与数据保护 · Privacy Policy</div>
+      <h1 data-i18n="title">隐私政策与数据边界</h1>
+      <div class="meta" data-i18n="meta">生效日期：2026 年 11 月 28 日 · 适用域名：mac.cloudborne.cn 与 console.mac.cloudborne.cn</div>
+    </div>
+
+    <article class="card" id="docZh">
+      <h2>1. 我们收集哪些信息</h2>
+      <ul>
+        <li><b>账号与账单信息：</b>你在控制台注册或下单时提供的邮箱、组织名称、开票抬头与联系备注。信用卡号、银行账户等敏感支付信息全程由 Stripe 直接处理并托管，Cloudborne 服务器不接触也不存储你的完整卡号或 CVV。</li>
+        <li><b>远程接入配置：</b>你在控制台主动提交的 SSH 公钥（仅公钥，不收集私钥）及必要的登录审计日志（操作时间、来源 IP、操作类型）。</li>
+        <li><b>主机健康与合规遥测：</b>为保障独享主机 7×24 可用性与防止硬件激活锁/恶意攻击，托管主机上的轻量守护进程仅采集 CPU/内存/磁盘指标、Apple ID 与 Find My 锁定状态、对外监听端口摘要与已知违规进程名。</li>
+      </ul>
+
+      <div class="callout"><b>明确的不采集承诺：</b>Cloudborne 绝不扫描、读取、备份或上传你放在独享 Mac 上的源代码、Git 仓库、业务文档、环境变量密钥、终端对话记录或任何私有文件内容。</div>
+
+      <h2>2. 数据加密与隔离</h2>
+      <ul>
+        <li>控制台服务与数据库独立运行于新加坡机房，与其他产品线物理隔离。</li>
+        <li>主机远程初始化凭据在服务端采用 <b>AES-256-GCM</b> 加密存储，并仅在用户于控制台主动点击揭密时经 HTTPS 短期展示，同时记录审计日志。</li>
+        <li>节点与巡检中心之间通过每机独立 256-bit HMAC-SHA256 双向校验和 TLS 加密通信。</li>
+      </ul>
+
+      <h2>3. 退租后的整机抹盘与数据留存</h2>
+      <ul>
+        <li><b>硬件数据：</b>退租或停服确认后，我们对物理 Mac 执行整机擦除与纯净 macOS 重装（或销毁克隆盘），确保下一位租户绝无法访问任何历史残留数据。</li>
+        <li><b>账单与审计记录：</b>支付发票、押金台账与安全审计日志将依据财务与反欺诈合规要求在必要期限内保留；账号删除后不再用于任何业务用途。</li>
+      </ul>
+
+      <h2>4. 第三方服务处理商</h2>
+      <p>为完成核心服务交付，我们仅与以下必要子处理商共享最小化数据：<b>Stripe</b>（支付与发票处理）、<b>Cloudflare</b>（安全隧道与边缘防护）、<b>Resend</b>（登录验证与续费通知邮件）。我们绝不出售或向广告商共享客户信息。</p>
+
+      <h2>5. 你的权利与联系方式</h2>
+      <p>你可随时在控制台管理或删除自己的 SSH 公钥、导出账单发票，或发邮件至 <a href="mailto:contact@cloudborne.cn">contact@cloudborne.cn</a> 请求查询、更正或注销账号数据。</p>
+    </article>
+
+    <article class="card" id="docEn" style="display:none">
+      <h2>1. Information We Collect</h2>
+      <ul>
+        <li><b>Account & Billing Metadata:</b> Email address, organization name, billing details, and invoice metadata submitted via Console or checkout. Sensitive payment card details are collected and stored directly by Stripe; Cloudborne servers never receive or store full card numbers or CVVs.</li>
+        <li><b>Access Configuration:</b> OpenSSH public keys (public keys only—never private keys) that you upload in Console, plus security audit logs (timestamp, client IP, action type).</li>
+        <li><b>Host Health & Compliance Telemetry:</b> To maintain 24/7 availability and prevent hardware Activation Lock or network abuse, our lightweight daemon collects only CPU/memory/disk health metrics, Apple ID / Find My lock status, public listening port summaries, and prohibited abuse process signatures.</li>
+      </ul>
+
+      <div class="callout"><b>Strict Non-Inspection Guarantee:</b> Cloudborne never inspects, reads, backs up, or transmits your source code, Git repositories, business documents, environment secrets, chat logs, or private files stored on your dedicated Mac.</div>
+
+      <h2>2. Security & Isolation</h2>
+      <ul>
+        <li>Console services and databases run on isolated Singapore infrastructure, physically separated from all other Cloudborne products.</li>
+        <li>Initial remote desktop credentials are encrypted at rest with <b>AES-256-GCM</b> and revealed only over HTTPS upon explicit authenticated user action, with audit logging.</li>
+        <li>Host-to-control-plane communication uses TLS plus per-device 256-bit HMAC-SHA256 request signing.</li>
+      </ul>
+
+      <h2>3. Secure Wipe & Data Retention</h2>
+      <ul>
+        <li><b>Hardware Wipe:</b> Upon rental termination or cancellation, every physical Mac undergoes a full disk wipe and clean macOS reinstall (or VM image destruction) before being returned to inventory.</li>
+        <li><b>Billing & Audit Records:</b> Invoices, deposit ledgers, and compliance audit records are retained only as required for accounting, tax, and dispute resolution.</li>
+      </ul>
+
+      <h2>4. Subprocessors</h2>
+      <p>We share only the minimum data required to deliver the service with essential infrastructure subprocessors: <b>Stripe</b> (payments & invoicing), <b>Cloudflare</b> (edge security & encrypted tunnels), and <b>Resend</b> (transactional authentication and renewal emails). We never sell customer data.</p>
+
+      <h2>5. Your Rights & Contact</h2>
+      <p>You can add/remove SSH keys and download invoices directly in Console at any time, or email <a href="mailto:contact@cloudborne.cn">contact@cloudborne.cn</a> for data access, correction, or account deletion requests.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-links">
+        <a href="../" data-i18n="foot.home">首页</a>
+        <a href="https://console.mac.cloudborne.cn" data-i18n="foot.console">控制台</a>
+        <a href="../terms/" data-i18n="foot.terms">服务条款</a>
+        <a href="../privacy/" data-i18n="foot.privacy">隐私政策</a>
+        <a href="../refund/" data-i18n="foot.refund">退款与押金政策</a>
+        <a href="mailto:contact@cloudborne.cn">contact@cloudborne.cn</a>
+      </div>
+      <div>© 2026 Cloudborne</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const T = {
+    zh: {
+      pageTitle: "隐私政策与数据边界 | Cloudborne Mac Cloud",
+      brand: "Mac Cloud", back: "返回首页",
+      eye: "隐私与数据保护 · Privacy Policy",
+      title: "隐私政策与数据边界",
+      meta: "生效日期：2026 年 11 月 28 日 · 适用域名：mac.cloudborne.cn 与 console.mac.cloudborne.cn",
+      "foot.home": "首页", "foot.console": "控制台", "foot.terms": "服务条款", "foot.privacy": "隐私政策", "foot.refund": "退款与押金政策"
+    },
+    en: {
+      pageTitle: "Privacy Policy & Data Boundaries | Cloudborne Mac Cloud",
+      brand: "Mac Cloud", back: "Back to Home",
+      eye: "Privacy & Data Protection · Privacy Policy",
+      title: "Privacy Policy & Data Boundaries",
+      meta: "Effective Date: November 28, 2026 · Scope: mac.cloudborne.cn & console.mac.cloudborne.cn",
+      "foot.home": "Home", "foot.console": "Console", "foot.terms": "Terms", "foot.privacy": "Privacy", "foot.refund": "Refund & Deposit"
+    }
+  };
+  const params = new URLSearchParams(location.search);
+  const saved = (() => { try { return localStorage.getItem("lang"); } catch { return null; } })();
+  let lang = params.get("lang") || saved || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+  if (!T[lang]) lang = "zh";
+  function apply(next) {
+    lang = next;
+    const t = T[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = t.pageTitle;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { const v = t[el.dataset.i18n]; if (v) el.textContent = v; });
+    document.getElementById("docZh").style.display = lang === "zh" ? "" : "none";
+    document.getElementById("docEn").style.display = lang === "en" ? "" : "none";
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch {}
+  }
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  apply(lang);
+})();
+</script>
+</body>
+</html>

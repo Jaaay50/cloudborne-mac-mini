@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>退款与押金政策 | Cloudborne Mac Cloud</title>
+<meta name="description" content="Cloudborne Mac Cloud 退订规则、30% 可退押金返还流程、硬件故障赔付与违规扣留说明。">
+<meta name="theme-color" content="#eaecf0">
+<link rel="icon" href="../assets/cloudborne-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#eaecf0; --inset:#f1f3f6; --card:#fff;
+  --ink:#182333; --ink2:#526174; --mut:#6a7789; --ink3:#8b96a5;
+  --line:rgba(22,43,69,.11); --hair:rgba(22,43,69,.07);
+  --blue:#0865d2; --green:#137a3f; --green-bg:#e4f5ea;
+  --red:#b42318; --red-bg:#fdecea;
+  --sh:0 1px 2px rgba(22,34,56,.05),0 10px 28px -14px rgba(22,34,56,.14);
+  --font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --wrap:920px; --nav:56px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:0;z-index:50;height:var(--nav);background:rgba(234,236,240,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:600;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand img{width:22px;height:22px;flex:none}
+.brand .sub{font-weight:400;color:var(--ink2);padding-left:9px;border-left:1px solid var(--line)}
+.nav-r{display:flex;align-items:center;gap:14px}
+.nav-r a.back{font-size:13.5px;color:var(--ink2)}
+.nav-r a.back:hover{color:var(--ink);text-decoration:none}
+.lang{display:flex;background:rgba(22,43,69,.07);border-radius:999px;padding:2px;font-size:12px}
+.lang button{border:0;background:none;padding:3px 10px;border-radius:999px;cursor:pointer;color:var(--ink2);font:inherit}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(22,34,56,.14)}
+main{padding:52px 0 84px}
+.doc-head{margin-bottom:28px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.03em;margin-bottom:8px}
+h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.2;letter-spacing:-.02em}
+.meta{margin-top:10px;font-size:13.5px;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:34px 36px}
+.card h2{margin:28px 0 10px;font-size:19px;line-height:1.35;padding-top:20px;border-top:1px solid var(--hair)}
+.card h2:first-child{margin-top:0;padding-top:0;border-top:0}
+.card p{margin:0 0 12px;color:var(--ink2)}
+.card ul{margin:0 0 14px;padding-left:20px;color:var(--ink2)}
+.card li{margin:6px 0}
+.card b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14.5px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--hair)}
+th{color:var(--ink);background:var(--inset);font-weight:600}
+td{color:var(--ink2)}
+.callout{background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;font-size:14.5px;color:var(--ink2)}
+.callout.warn{background:var(--red-bg);border-color:rgba(180,35,24,.22);color:#7a1a12}
+.callout.warn b{color:var(--red)}
+footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color:var(--ink2)}
+.foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px}
+.foot-links a{color:var(--ink2)}
+.foot-links a:hover{color:var(--ink)}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .brand .sub{display:none}
+  .card{padding:24px 20px}
+  table{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <img src="../assets/cloudborne-mark.svg" width="22" height="22" alt="">
+      <span>Cloudborne</span><span class="sub" data-i18n="brand">Mac Cloud</span>
+    </a>
+    <div class="nav-r">
+      <a class="back" href="../" data-i18n="back">返回首页</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="doc-head">
+      <div class="eyebrow" data-i18n="eye">账单与售后 · Refund & Deposit Policy</div>
+      <h1 data-i18n="title">退款与押金政策</h1>
+      <div class="meta" data-i18n="meta">生效日期：2026 年 11 月 28 日 · 适用域名：mac.cloudborne.cn 与 console.mac.cloudborne.cn</div>
+    </div>
+
+    <article class="card" id="docZh">
+      <h2>1. 押金规则总览</h2>
+      <table>
+        <thead>
+          <tr><th>方案类型</th><th>押金比例</th><th>押金退还条件</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>纯 Mac 托管（月 / 季 / 年付）</b></td><td>$0（免押金）</td><td>不涉及押金</td></tr>
+          <tr><td><b>Mac ＋ 标准席位组合</b></td><td>当期租金 30%（月 $45 / 季 $125 / 年 $464）</td><td>合规退订或到期停租后原路全额退还</td></tr>
+          <tr><td><b>Mac ＋ 高级席位组合</b></td><td>当期租金 30%（月 $119 / 季 $349 / 年 $1,361）</td><td>合规退订或到期停租后原路全额退还</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. 取消续费与租金退款</h2>
+      <ul>
+        <li><b>交付前取消：</b>若付款后尚未分配交付物理主机，或我们在承诺交付窗口（24 小时）内无法提供可用节点，将 <b>100% 全额原路退款</b>。</li>
+        <li><b>交付后取消续费：</b>物理独享主机一经开通交付并开始计租，当期已付租金原则上不予退还；你可随时在控制台取消自动续费，当前周期结束后自动停止扣费。</li>
+        <li><b>硬件或机房故障赔付：</b>如因物理硬件损坏或机房不可用导致服务连续中断超过 4 小时，我们优先在最短时间内免费更换同规格主机，并按不可用时长双倍顺延租期或按比例退还对应天数费用。</li>
+      </ul>
+
+      <h2>3. 可退押金返还流程（仅适用含押金方案）</h2>
+      <ul>
+        <li>正常到期停租或提前申请退订配套席位，且经核验无个人 Apple ID 激活锁及违约记录后，押金将在 <b>5–10 个工作日内原路全额退还</b>。</li>
+        <li>合规使用前提下，若因非客户违规原因导致配套席位失效，我们按剩余天数比例退还席位费用，并继续保留你的独享 Mac 机器（或支持你同步退租并退回全部押金）。</li>
+      </ul>
+
+      <h2>4. 不予退款与押金扣留情形</h2>
+      <div class="callout warn"><b>违约扣留：</b>如因在主机登录个人 Apple ID / 开启激活锁、挖矿或网络攻击、或配套席位反代/导出凭证/多人共用/自动化刷量等严重违约行为被清退，当期已付全部租金与 30% 押金（如有）均不予退还。</div>
+      <p>此外，纯机器客户自行在主机上使用第三方账号产生的平台风控或封禁，只要物理 Mac 与网络服务本身正常，不构成主机退款理由。</p>
+
+      <h2>5. 退款申请方式</h2>
+      <p>在控制台「账单与押金」页点击退订，或发送订单号与注册邮箱至 <a href="mailto:contact@cloudborne.cn">contact@cloudborne.cn</a>，我们将在 1 个工作日内响应处理。</p>
+    </article>
+
+    <article class="card" id="docEn" style="display:none">
+      <h2>1. Security Deposit Summary</h2>
+      <table>
+        <thead>
+          <tr><th>Plan Type</th><th>Deposit</th><th>Refund Condition</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Dedicated Mac Only (Mo / Qtr / Yr)</b></td><td>$0 (No deposit)</td><td>Not applicable</td></tr>
+          <tr><td><b>Mac + Standard Seat Bundle</b></td><td>30% of period rent ($45 / $125 / $464)</td><td>Full refund via original method upon compliant exit</td></tr>
+          <tr><td><b>Mac + Premium Seat Bundle</b></td><td>30% of period rent ($119 / $349 / $1,361)</td><td>Full refund via original method upon compliant exit</td></tr>
+        </tbody>
+      </table>
+
+      <h2>2. Cancellation & Rent Refunds</h2>
+      <ul>
+        <li><b>Pre-Delivery Cancellation:</b> If you cancel before hardware delivery or if we cannot provision your host within the 24-hour delivery commitment, you receive a <b>100% full refund</b> via your original payment method.</li>
+        <li><b>Post-Delivery Cancellation:</b> Once a dedicated physical Mac is provisioned and billing starts, prepaid rent for the current active billing period is non-refundable. You may cancel auto-renewal at any time in Console to stop future charges.</li>
+        <li><b>Hardware / Datacenter Faults:</b> For unplanned hardware or facility downtime exceeding 4 consecutive hours, we prioritize immediate same-spec replacement and provide 2× downtime credit or a prorated refund for affected days.</li>
+      </ul>
+
+      <h2>3. Refundable Deposit Return (Deposit Plans Only)</h2>
+      <ul>
+        <li>Upon normal expiration or seat cancellation, once we verify no personal Apple ID Activation Lock or AUP violations occurred, the 30% deposit is refunded in full via the original payment method within <b>5–10 business days</b>.</li>
+        <li>For compliant bundle customers, non-violation seat interruptions receive a prorated refund for the unused seat period while preserving your dedicated Mac (or full deposit return if exiting together).</li>
+      </ul>
+
+      <h2>4. Non-Refundable & Deposit Forfeiture Cases</h2>
+      <div class="callout warn"><b>Violation Forfeiture:</b> Termination resulting from personal Apple ID / Activation Lock, crypto mining, network attacks, or bundled seat reverse-proxying, credential export, seat sharing, or automated abuse forfeits all current-period rent and any 30% deposit in full.</div>
+      <p>For Mac-only customers, third-party account moderation on self-managed accounts does not qualify for hardware rent refunds while the Mac and network remain operational.</p>
+
+      <h2>5. How to Request a Refund</h2>
+      <p>Initiate cancellation from the Billing page in Console or email <a href="mailto:contact@cloudborne.cn">contact@cloudborne.cn</a> with your order reference and account email. We respond within 1 business day.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-links">
+        <a href="../" data-i18n="foot.home">首页</a>
+        <a href="https://console.mac.cloudborne.cn" data-i18n="foot.console">控制台</a>
+        <a href="../terms/" data-i18n="foot.terms">服务条款</a>
+        <a href="../privacy/" data-i18n="foot.privacy">隐私政策</a>
+        <a href="../refund/" data-i18n="foot.refund">退款与押金政策</a>
+        <a href="mailto:contact@cloudborne.cn">contact@cloudborne.cn</a>
+      </div>
+      <div>© 2026 Cloudborne</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const T = {
+    zh: {
+      pageTitle: "退款与押金政策 | Cloudborne Mac Cloud",
+      brand: "Mac Cloud", back: "返回首页",
+      eye: "账单与售后 · Refund & Deposit Policy",
+      title: "退款与押金政策",
+      meta: "生效日期：2026 年 11 月 28 日 · 适用域名：mac.cloudborne.cn 与 console.mac.cloudborne.cn",
+      "foot.home": "首页", "foot.console": "控制台", "foot.terms": "服务条款", "foot.privacy": "隐私政策", "foot.refund": "退款与押金政策"
+    },
+    en: {
+      pageTitle: "Refund & Deposit Policy | Cloudborne Mac Cloud",
+      brand: "Mac Cloud", back: "Back to Home",
+      eye: "Billing & Refunds · Refund & Deposit Policy",
+      title: "Refund & Deposit Policy",
+      meta: "Effective Date: November 28, 2026 · Scope: mac.cloudborne.cn & console.mac.cloudborne.cn",
+      "foot.home": "Home", "foot.console": "Console", "foot.terms": "Terms", "foot.privacy": "Privacy", "foot.refund": "Refund & Deposit"
+    }
+  };
+  const params = new URLSearchParams(location.search);
+  const saved = (() => { try { return localStorage.getItem("lang"); } catch { return null; } })();
+  let lang = params.get("lang") || saved || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+  if (!T[lang]) lang = "zh";
+  function apply(next) {
+    lang = next;
+    const t = T[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = t.pageTitle;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { const v = t[el.dataset.i18n]; if (v) el.textContent = v; });
+    document.getElementById("docZh").style.display = lang === "zh" ? "" : "none";
+    document.getElementById("docEn").style.display = lang === "en" ? "" : "none";
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch {}
+  }
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  apply(lang);
+})();
+</script>
+</body>
+</html>

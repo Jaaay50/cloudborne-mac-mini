@@ -264,8 +264,20 @@ section{scroll-margin-top:var(--nav)}
 .tl span:last-child::before{background:var(--blue)}
 .tl em{position:absolute;left:50%;top:-44px;transform:translateX(-50%);font-style:normal;font-size:12.5px;font-weight:600;color:var(--blue);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;white-space:nowrap;box-shadow:var(--sh)}
 
+/* ---------- region switcher & live availability ---------- */
+.reg-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px}
+.reg-sw{display:inline-grid;grid-template-columns:repeat(2,auto);gap:2px;padding:3px;border-radius:999px;background:rgba(22,43,69,.07);border:1px solid var(--hair)}
+.reg-sw button{display:inline-flex;align-items:center;gap:7px;border:0;background:none;height:36px;padding:0 18px;border-radius:999px;cursor:pointer;font-size:13.5px;color:var(--ink2);white-space:nowrap;transition:background .25s var(--ease),color .2s,box-shadow .25s}
+.reg-sw button:hover{color:var(--ink)}
+.reg-sw button[aria-checked="true"]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(22,34,56,.14)}
+.reg-sw .rtag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--green-bg);color:var(--green)}
+.reg-sw .rtag.wait{background:rgba(22,43,69,.08);color:var(--ink2)}
+.avail-pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid var(--line)}
+.avail-pill .dot.wait{background:#d9822b;box-shadow:0 0 0 3px rgba(217,130,43,.18)}
+.svc-acts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+
 /* ---------- pricing ---------- */
-.plans3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;align-items:stretch}
+.plans3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px;align-items:stretch}
 .plan,.cmp{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh-lg)}
 .plan{padding:12px 12px 24px;display:flex;flex-direction:column;min-width:0}
 .plan.featured{border-color:rgba(8,101,210,.34);box-shadow:0 1px 2px rgba(22,34,56,.05),0 20px 46px -16px rgba(8,101,210,.18)}
@@ -401,7 +413,7 @@ section{scroll-margin-top:var(--nav)}
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line);padding:52px 0 34px;font-size:13px;color:var(--ink2)}
-.fgrid{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:32px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:32px}
 .fgrid .brand{color:var(--ink)}
 .fgrid p{margin-top:10px}
 .fgrid h4{font-size:13px;color:var(--ink);margin-bottom:12px}
@@ -495,9 +507,12 @@ footer{border-top:1px solid var(--line);padding:52px 0 34px;font-size:13px;color
   .row .n,.row .p{font-size:13.5px}
   .row .n em{display:none}
   .more{padding:4px 20px}
-  .svc{grid-template-columns:1fr auto;gap:4px 16px}
-  .svc span{grid-column:1;grid-row:2}
-  .svc .lnk{grid-column:2;grid-row:1/3;align-self:center}
+  .svc{grid-template-columns:1fr;gap:8px}
+  .svc span{grid-column:1;grid-row:auto}
+  .svc .lnk,.svc-acts{grid-column:1;grid-row:auto;justify-self:start;justify-content:flex-start}
+  .reg-sw{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:100%}
+  .reg-sw button{height:auto;min-height:38px;padding:6px 10px;font-size:12.5px;flex-wrap:wrap;justify-content:center;gap:4px;white-space:normal;text-align:center}
+  .avail-pill{max-width:100%;font-size:12.5px;text-align:center;line-height:1.45}
   .rules-grid{margin-top:42px}
   .rule-card,.verdict{padding:22px 20px}
   .steps{grid-template-columns:1fr;gap:36px;margin-top:48px}
@@ -535,7 +550,7 @@ footer{border-top:1px solid var(--line);padding:52px 0 34px;font-size:13px;color
         <button type="button" data-lang="zh" aria-pressed="true">中</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="pill sm js-mail" href="mailto:contact@cloudborne.cn" data-i18n="nav.cta">联系咨询</a>
+      <a class="pill sm js-console" href="https://console.mac.cloudborne.cn/" data-i18n="nav.cta">控制台</a>
     </div>
   </div>
 </header>
@@ -547,20 +562,20 @@ footer{border-top:1px solid var(--line);padding:52px 0 34px;font-size:13px;color
     <div class="eyes">
       <span data-i18n="hero.e1">新加坡独享 Mac mini M4</span>
       <span data-i18n="hero.e2">独立出口 IP · 不限网络流量</span>
-      <span data-i18n="hero.e3">可选 Claude Team 席位</span>
+      <span data-i18n="hero.e3">在线自助开通 · 可选 Team 席位</span>
     </div>
-    <h1 data-i18n-html="hero.title">新加坡独享 Mac，<br>可选 Team 席位</h1>
-    <p class="hero-sub" data-i18n="hero.sub">Mac mini M4 整机独享，支持远程开发与构建。机器与席位分项定价，提供标准与高级两档席位，机器享季付 9 折、年付 8 折。</p>
+    <h1 data-i18n-html="hero.title">独享云端 Mac，<br>控制台自助开通</h1>
+    <p class="hero-sub" data-i18n="hero.sub">实体 Mac mini M4 整机独享，面向个人开发者与出海研发团队。纯机器支持 Stripe 即付即用，亦可选配独立账单 Team 席位，季付 9 折、年付 8 折。</p>
     <div class="cta">
-      <a class="pill alt" href="#pricing" data-i18n="hero.cta1">查看机器价格</a>
-      <a class="pill js-mail" data-mail="bundle" href="mailto:contact@cloudborne.cn" data-i18n="hero.cta2">咨询组合方案</a>
+      <a class="pill js-checkout-mac" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=mac_only&cycle=monthly&qty=1&lang=zh" data-i18n="hero.cta2">立即开通纯 Mac</a>
+      <a class="pill alt" href="#pricing" data-i18n="hero.cta1">查看完整方案</a>
     </div>
-    <div class="hero-note" data-i18n-html="hero.note">纯机器 <b>$99</b>/月（免押金）· 组合 <b>$149</b>/月起（另收 30% 可退押金）· 美元或人民币结算</div>
+    <div class="hero-note" data-i18n-html="hero.note">纯机器 <b>$99</b>/月（免押金 · Stripe 即付）· 组合 <b>$149</b>/月起（另收 30% 可退押金）· 美国集群即将上线</div>
   </div>
   <div class="stage">
     <div class="glow"></div>
     <div class="dev">
-      <span class="devtag"><i class="dot"></i><span data-i18n="hero.tag">在线 · 新加坡</span></span>
+      <span class="devtag"><i class="dot" id="heroDot"></i><span id="heroAvail" data-i18n="hero.tag">在线 · 新加坡（现机可开）</span></span>
       <img src="assets/mini-hero-800.webp" srcset="assets/mini-hero-800.webp 800w, assets/mini-hero.webp 1588w" sizes="(max-width: 700px) 86vw, 600px" width="1588" height="632" alt="Mac mini" fetchpriority="high">
       <img class="refl" src="assets/mini-hero-800.webp" srcset="assets/mini-hero-800.webp 800w, assets/mini-hero.webp 1588w" sizes="(max-width: 700px) 86vw, 600px" width="1588" height="632" alt="" aria-hidden="true">
     </div>
@@ -711,6 +726,13 @@ arm64
     <div class="head rv">
       <h2 class="hl"><span class="ln"><span data-i18n="pricing.l1">清晰分项定价</span></span><span class="ln mut"><span data-i18n="pricing.l2">纯机器或组合按需选择</span></span></h2>
       <p class="sub" data-i18n="pricing.sub">机器与 Team 席位（标准 / 高级）分别计价，统一美元标价。由 Cloudborne 独立提供，与 Anthropic 无官方隶属或代理关系。</p>
+      <div class="reg-bar">
+        <div class="reg-sw" role="radiogroup" aria-label="机房区域" id="regSwitch">
+          <button type="button" role="radio" aria-checked="true" data-r="sg"><span data-i18n="reg.sg">新加坡 SG</span><span class="rtag" id="regTagSg" data-i18n="reg.instant">现机可开</span></button>
+          <button type="button" role="radio" aria-checked="false" data-r="us"><span data-i18n="reg.us">美国 US</span><span class="rtag wait" id="regTagUs" data-i18n="reg.soon">即将开放</span></button>
+        </div>
+        <span class="avail-pill"><i class="dot" id="availDot"></i><span id="availText" data-i18n="avail.sgDefault">新加坡现机充足 · 下单后自动分配</span></span>
+      </div>
     </div>
 
     <div class="plans3">
@@ -729,17 +751,17 @@ arm64
           <div class="amt"><span class="cy">$</span><span class="n" id="amt">99</span><span class="per" id="amtPer" data-i18n="plan.per">/ 月</span></div>
           <div class="bill" id="bill">按月支付 · 每次实付 $99</div>
           <div class="sub-bill" data-i18n="plan.allcycles">单租机器免押金（$0）· 季付 $267 / 年付 $948</div>
-          <div class="tax" data-i18n="plan.tax">不含税 · 支持美元或等值人民币结算</div>
+          <div class="tax" data-i18n="plan.tax">不含税 · Stripe 安全收单（卡 / 支付宝 / 微信）</div>
           <ul class="feat">
-            <li data-i18n="plan.i1">新加坡实体整机独享，非虚拟机</li>
+            <li data-i18n="plan.i1">实体整机独享，非虚拟机，自带账号自由开发</li>
             <li data-i18n="plan.i2">独立出口 IP · 机器网络不限流量</li>
-            <li data-i18n="plan.i3">完整管理员权限（屏幕共享 · SSH · RustDesk）</li>
-            <li data-i18n="plan.i4">免押金 · 24h 内开通 · 退租整机抹盘</li>
+            <li data-i18n="plan.i3">控制台自助注入 SSH 公钥 · 远程桌面与重启</li>
+            <li data-i18n="plan.i4">免押金 · 现机秒级分配 · 退租整机抹盘</li>
             <li data-i18n="plan.i5">严禁登录个人 Apple ID / 开启激活锁</li>
           </ul>
           <div class="plan-foot">
-            <a class="pill alt js-mail" href="mailto:contact@cloudborne.cn" data-i18n="plan.cta">咨询纯机器租赁</a>
-            <div class="pay" data-i18n="plan.pay">交付后起租 · 付款方式联系后确认</div>
+            <a class="pill js-checkout-mac" id="ctaMac" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=mac_only&cycle=monthly&qty=1&lang=zh" data-i18n="plan.cta">立即在线开通（Stripe）</a>
+            <div class="pay" id="payMac" data-i18n="plan.pay">Stripe 支付后自动分配机器并进入控制台</div>
           </div>
         </div>
       </article>
@@ -812,8 +834,8 @@ arm64
             <li data-i18n="bnd.i5">严禁登录个人 Apple ID / 开启激活锁</li>
           </ul>
           <div class="plan-foot">
-            <a class="pill js-mail" data-mail="bundle" href="mailto:contact@cloudborne.cn" data-i18n="bnd.cta">咨询组合方案</a>
-            <div class="pay" data-i18n="bnd.pay">写信仅作方案咨询，确认细节后再付款</div>
+            <a class="pill alt js-checkout-bundle" id="ctaBundle" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=std_bundle&cycle=monthly&qty=1&lang=zh" data-i18n="bnd.cta">在控制台提交组合订单</a>
+            <div class="pay" data-i18n="bnd.pay">在线建单 · 组合方案走独立账单确认后开通</div>
           </div>
         </div>
       </article>
@@ -829,7 +851,7 @@ arm64
 
     <div class="more rv">
       <h3 data-i18n="svc.title">其他服务</h3>
-      <div class="svc"><b data-i18n="svc.biz.t">多台 / 企业租用</b><span data-i18n="svc.biz.d">批量租用，可开发票、签合同；全机型禁登个人 Apple ID，搭配席位同适用 30% 押金与红线规则</span><a class="lnk js-mail" data-mail="biz" href="mailto:contact@cloudborne.cn" data-i18n="svc.ask">来信咨询</a></div>
+      <div class="svc"><b data-i18n="svc.biz.t">多台 / 企业租用</b><span data-i18n="svc.biz.d">批量租用，可开发票、签合同；支持自带账号（BYO-Account）团队托管，全机型禁登个人 Apple ID</span><div class="svc-acts"><a class="lnk js-checkout-bulk" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=mac_only&cycle=quarterly&qty=5&lang=zh" data-i18n="svc.bulkOrder">5 台起在线下单</a><a class="lnk js-mail" data-mail="biz" href="mailto:contact@cloudborne.cn" data-i18n="svc.ask">来信咨询</a></div></div>
       <div class="svc"><b data-i18n="svc.host.t">自带 Mac 托管</b><span data-i18n="svc.host.d">$29 / 月 · 寄送、机位和网络来信确认</span><a class="lnk js-mail" data-mail="host" href="mailto:contact@cloudborne.cn" data-i18n="svc.ask">来信咨询</a></div>
     </div>
   </div>
@@ -908,28 +930,28 @@ arm64
 <section class="sec" id="steps" style="padding-top:0">
   <div class="wrap">
     <div class="head rv">
-      <h2 class="hl"><span class="ln"><span data-i18n="steps.l1">四步开通</span></span><span class="ln mut"><span data-i18n="steps.l2">你只需要写信和连上</span></span></h2>
+      <h2 class="hl"><span class="ln"><span data-i18n="steps.l1">四步自助开通</span></span><span class="ln mut"><span data-i18n="steps.l2">选配、结账、控制台秒连</span></span></h2>
     </div>
     <div class="steps rv">
       <div class="step" style="--i:0">
         <svg viewBox="0 0 72 44"><rect x="12" y="8" width="48" height="30" rx="4"/><path d="M13 10l23 16 23-16"/></svg>
         <div class="who you">01 · <span data-i18n="steps.you">你</span></div>
-        <h3 data-i18n="s1.t">写信咨询</h3><p data-i18n="s1.d">说说要几台 Mac、租期，以及是否搭配 Team 席位（标准 / 高级）。</p>
+        <h3 data-i18n="s1.t">选择区域与方案</h3><p data-i18n="s1.d">选择新加坡或美国区域、租用周期与台数，进入控制台确认方案。</p>
       </div>
       <div class="step" style="--i:1">
         <svg viewBox="0 0 72 44"><rect x="10" y="10" width="40" height="26" rx="4"/><path d="M10 18h40M16 29h10"/><circle cx="54" cy="30" r="9"/><path d="M50 30l3 3 5-6"/></svg>
-        <div class="who">02 · <span data-i18n="steps.us">我们</span></div>
-        <h3 data-i18n="s2.t">确认方案与结算</h3><p data-i18n="s2.d">回信确认配置、使用规则、当期租金与押金（仅带席位套餐收 30%），支持美元或人民币。</p>
+        <div class="who">02 · <span data-i18n="steps.us">结算</span></div>
+        <h3 data-i18n="s2.t">在线支付与开票</h3><p data-i18n="s2.d">纯 Mac 通过 Stripe 即时付款（卡 / 支付宝 / 微信）；组合方案走独立账单确认。</p>
       </div>
       <div class="step" style="--i:2">
         <svg viewBox="0 0 72 44"><rect x="10" y="16" width="52" height="16" rx="5"/><path d="M14 36h44"/><circle cx="54" cy="24" r="1.6"/><path d="M18 22v4M23 22v4"/></svg>
-        <div class="who">03 · <span data-i18n="steps.us">我们</span></div>
-        <h3 data-i18n="s3.t">准备交付并起租</h3><p data-i18n="s3.d">付款后 24 小时内交付机器并起租，席位通过邮件邀请开通。</p>
+        <div class="who">03 · <span data-i18n="steps.us">系统</span></div>
+        <h3 data-i18n="s3.t">自动分配并就绪</h3><p data-i18n="s3.d">纯机器支付后自动从现机池分配并初始化，席位确认后经邮件邀请开通。</p>
       </div>
       <div class="step" style="--i:3">
         <svg viewBox="0 0 72 44"><rect x="12" y="4" width="48" height="28" rx="3"/><path d="M30 40h12M36 32v8"/><path d="M33 13l10 6-10 6z"/></svg>
         <div class="who you">04 · <span data-i18n="steps.you">你</span></div>
-        <h3 data-i18n="s4.t">连上就用</h3><p data-i18n="s4.d">用邮件里的连接信息登录独享 Mac；全机型严禁登录个人 Apple ID，搭配席位限本机使用。</p>
+        <h3 data-i18n="s4.t">控制台一键直连</h3><p data-i18n="s4.d">在控制台添加 SSH 公钥（30 秒同步生效），直接复制 Cursor / Remote-SSH 配置或远程桌面接入。</p>
       </div>
     </div>
   </div>
@@ -961,10 +983,11 @@ arm64
   <div class="wrap">
     <img class="ico rv" src="assets/mini-top-600.webp" width="1200" height="1200" alt="" loading="lazy" decoding="async">
     <div class="cmd rv" id="cmd"><span>sg-mini ~ %</span><span class="ty" id="typed">ssh admin@203.0.113.24</span><span class="cur"></span></div>
-    <h2 class="rv"><span data-i18n="final.l1">写封邮件</span><span class="g" data-i18n="final.l2">确认你的方案</span></h2>
-    <p class="sub rv" data-i18n="final.sub">写信到 contact@cloudborne.cn，说明要租几台 Mac、周期，或是否搭配 Team 席位（标准 / 高级）。</p>
+    <h2 class="rv"><span data-i18n="final.l1">进入控制台</span><span class="g" data-i18n="final.l2">立刻开通你的 Mac</span></h2>
+    <p class="sub rv" data-i18n="final.sub">纯 Mac 支持 Stripe 自助订阅并秒级交付；企业批量采购或组合咨询欢迎写信至 contact@cloudborne.cn。</p>
     <div class="cta rv">
-      <a class="pill js-mail" data-mail="bundle" href="mailto:contact@cloudborne.cn" data-i18n="final.cta">咨询组合方案</a>
+      <a class="pill js-console" href="https://console.mac.cloudborne.cn/" data-i18n="final.cta">打开自助控制台</a>
+      <a class="lnk js-mail" data-mail="biz" href="mailto:contact@cloudborne.cn" data-i18n="final.mail">企业 / 定制写信咨询</a>
       <button type="button" class="lnk js-copy" data-i18n="final.copy">复制邮箱地址</button>
     </div>
   </div>
@@ -977,7 +1000,7 @@ arm64
     <div class="fgrid">
       <div>
         <a class="brand" href="https://cloudborne.cn"><img src="assets/cloudborne-mark.svg" width="22" height="22" alt=""><span>Cloudborne</span><span class="sub" data-i18n="brand">Mac 租赁 · 团队席位</span></a>
-        <p data-i18n="foot.tag">新加坡 Mac mini M4 整机独享租赁，可选 Team 席位配套。</p>
+        <p data-i18n="foot.tag">新加坡与美国独享 Apple Silicon Mac 托管与自助控制台，可选 Team 席位配套。</p>
       </div>
       <div>
         <h4 data-i18n="foot.c1">了解</h4>
@@ -989,7 +1012,14 @@ arm64
         <a href="#faq" data-i18n="nav.faq">问答</a>
       </div>
       <div>
-        <h4 data-i18n="foot.c2">联系</h4>
+        <h4 data-i18n="foot.cLegal">合规与条款</h4>
+        <a href="terms/" data-i18n="foot.terms">服务条款与 AUP</a>
+        <a href="privacy/" data-i18n="foot.privacy">隐私政策</a>
+        <a href="refund/" data-i18n="foot.refund">退款与押金政策</a>
+      </div>
+      <div>
+        <h4 data-i18n="foot.c2">入口与联系</h4>
+        <a class="js-console" href="https://console.mac.cloudborne.cn/" data-i18n="foot.console">自助控制台</a>
         <a class="js-mail" href="mailto:contact@cloudborne.cn">contact@cloudborne.cn</a>
         <a href="https://cloudborne.cn">cloudborne.cn</a>
       </div>
@@ -1006,6 +1036,7 @@ arm64
 <script>
 (() => {
   const EMAIL = "contact@cloudborne.cn";
+  const CONSOLE_URL = "https://console.mac.cloudborne.cn";
   const CMD = "ssh admin@203.0.113.24";
 
   // Dedicated Mac mini M4 pricing (USD, excl. tax).
@@ -1072,15 +1103,19 @@ arm64
 
   const T = {
     zh: {
-      "meta.title": "新加坡独享 Mac，可选 Team 席位 | Cloudborne",
-      "brand": "Mac 租赁 · 团队席位",
-      "nav.machine": "机器", "nav.why": "亮点", "nav.pricing": "价格", "nav.rules": "规则", "nav.steps": "开通", "nav.faq": "问答", "nav.cta": "联系咨询",
-      "hero.e1": "新加坡独享 Mac mini M4", "hero.e2": "独立出口 IP · 不限网络流量", "hero.e3": "可选 Claude Team 席位",
-      "hero.title": "新加坡独享 Mac，<br>可选 Team 席位",
-      "hero.sub": "Mac mini M4 整机独享，支持远程开发与构建。机器与席位分项定价，提供标准与高级两档席位，机器享季付 9 折、年付 8 折。",
-      "hero.cta1": "查看机器价格", "hero.cta2": "咨询组合方案",
-      "hero.note": "纯机器 <b>$99</b>/月（免押金）· 组合 <b>$149</b>/月起（另收 30% 可退押金）· 美元或人民币结算",
-      "hero.tag": "在线 · 新加坡",
+      "meta.title": "独享云端 Mac，自助控制台开通 | Cloudborne",
+      "brand": "Mac Cloud",
+      "nav.machine": "机器", "nav.why": "亮点", "nav.pricing": "价格", "nav.rules": "规则", "nav.steps": "开通", "nav.faq": "问答", "nav.cta": "控制台",
+      "hero.e1": "新加坡独享 Mac mini M4", "hero.e2": "独立出口 IP · 不限网络流量", "hero.e3": "在线自助开通 · 可选 Team 席位",
+      "hero.title": "独享云端 Mac，<br>控制台自助开通",
+      "hero.sub": "实体 Mac mini M4 整机独享，面向个人开发者与出海研发团队。纯机器支持 Stripe 即付即用，亦可选配独立账单 Team 席位，季付 9 折、年付 8 折。",
+      "hero.cta1": "查看完整方案", "hero.cta2": "立即开通纯 Mac",
+      "hero.note": "纯机器 <b>$99</b>/月（免押金 · Stripe 即付）· 组合 <b>$149</b>/月起（另收 30% 可退押金）· 美国集群即将上线",
+      "hero.tag": "在线 · 新加坡（现机可开）",
+      "reg.label": "机房区域", "reg.sg": "新加坡 SG", "reg.us": "美国 US", "reg.instant": "现机可开", "reg.low": "少量余位", "reg.soon": "即将开放",
+      "avail.sgDefault": "新加坡现机充足 · 下单后自动分配",
+      "avail.sgLive": "新加坡实时可用 {n} 台 · 付款后自动分配",
+      "avail.usWaitlist": "美国集群筹建中 · 支持先进入控制台登记预订",
       "stmt.a1": "<span class=\"nw\">共用的机器</span>　<span class=\"nw\">跳来跳去的 IP</span>　<span class=\"nw\">按量计费的流量</span>", "stmt.a2": "每一样都在拖慢你的工作",
       "stmt.b1": "我们把这些全部拿掉", "stmt.b2": "只留一台在新加坡、只属于你的 Mac mini",
       "stmt.bad": "不稳定", "stmt.good": "稳定", "stmt.n1": "种机器", "stmt.n2": "个出口 IP", "stmt.n3": "次异常",
@@ -1105,13 +1140,14 @@ arm64
       "plan.kicker": "01 · 纯 Mac 租赁",
       "plan.spec": "10 核 CPU · 10 核 GPU · 16GB · 256GB", "plan.per": "/ 月", "plan.perEq": "/ 月（折合）",
       "plan.allcycles": "单租机器免押金（$0）· 季付 $267 / 年付 $948",
-      "plan.tax": "不含税 · 支持美元或等值人民币结算",
-      "plan.i1": "新加坡实体整机独享，非虚拟机",
+      "plan.tax": "不含税 · Stripe 安全收单（卡 / 支付宝 / 微信）",
+      "plan.i1": "实体整机独享，非虚拟机，自带账号自由开发",
       "plan.i2": "独立出口 IP · 机器网络不限流量",
-      "plan.i3": "完整管理员权限（屏幕共享 · SSH · RustDesk）",
-      "plan.i4": "免押金 · 24h 内开通 · 退租整机抹盘",
+      "plan.i3": "控制台自助注入 SSH 公钥 · 远程桌面与重启",
+      "plan.i4": "免押金 · 现机秒级分配 · 退租整机抹盘",
       "plan.i5": "严禁登录个人 Apple ID / 开启激活锁",
-      "plan.cta": "咨询纯机器租赁", "plan.pay": "交付后起租 · 付款方式联系后确认",
+      "plan.cta": "立即在线开通（Stripe）", "plan.pay": "Stripe 支付后自动分配机器并进入控制台",
+      "plan.ctaUs": "预订美国集群节点", "plan.payUs": "进入控制台登记美国集群需求，上线优先分配",
       "cyc.label": "付款周期", "cyc.m": "月付", "cyc.q": "季付", "cyc.y": "年付",
       "tier.label": "席位档位", "tier.std": "标准席位", "tier.prem": "高级席位",
       "bill.m": "按月支付 · 每次实付 $99",
@@ -1147,10 +1183,10 @@ arm64
       "bnd.i3": "正常退全押；违规连同机器清退且不退费",
       "bnd.i4": "合规可单退席位 · 仅限配套 Mac 本机使用",
       "bnd.i5": "严禁登录个人 Apple ID / 开启激活锁",
-      "bnd.cta": "咨询组合方案", "bnd.pay": "写信仅作方案咨询，确认细节后再付款",
+      "bnd.cta": "在控制台提交组合订单", "bnd.pay": "在线建单 · 组合方案走独立账单确认后开通",
       "pricing.rulesNote": "整机严禁登录个人 Apple ID（防激活锁）；搭配 Team 席位须遵守本机独享、严禁反代等规定 · <a class=\"lnk\" href=\"#rules\">查看完整使用规则</a>",
-      "svc.title": "其他服务", "svc.ask": "来信咨询",
-      "svc.biz.t": "多台 / 企业租用", "svc.biz.d": "批量租用，可开发票、签合同；全机型禁登个人 Apple ID，搭配席位同适用 30% 押金与红线规则",
+      "svc.title": "其他服务", "svc.ask": "来信咨询", "svc.bulkOrder": "5 台起在线下单",
+      "svc.biz.t": "多台 / 企业租用", "svc.biz.d": "批量租用，可开发票、签合同；支持自带账号（BYO-Account）团队托管，全机型禁登个人 Apple ID",
       "svc.host.t": "自带 Mac 托管", "svc.host.d": "$29 / 月 · 寄送、机位和网络来信确认",
       "cmp.title": "纯机器对比：同样的配置，各家月租", "cmp.sub": "仅对比 M4 · 16GB · 256GB 纯硬件整机月租（不含 Team 席位）· 各家官网标价 · 2026 年 11 月",
       "cmp.us": "我们", "cmp.sg": "新加坡", "cmp.mo": "/月", "cmp.same": "与我们同价", "cmp.more": "比我们贵",
@@ -1194,11 +1230,11 @@ arm64
       "rules.v3.k": "边界说明 · 合规保障",
       "rules.v3.t": "纯机器与合规退订不受影响",
       "rules.v3.d": "纯 Mac 仅受“02 整机规范”约束（含严禁登录个人 Apple ID）；合规组合用户正常退订仍全额退还 30% 押金，非用户违规导致的席位失效仍按剩余天数退席位费并保留 Mac。",
-      "steps.l1": "四步开通", "steps.l2": "你只需要写信和连上", "steps.you": "你", "steps.us": "我们",
-      "s1.t": "写信咨询", "s1.d": "说说要几台 Mac、租期，以及是否搭配 Team 席位（标准 / 高级）。",
-      "s2.t": "确认方案与结算", "s2.d": "回信确认配置、使用规则、当期租金与押金（仅带席位套餐收 30%），支持美元或人民币。",
-      "s3.t": "准备交付并起租", "s3.d": "付款后 24 小时内交付机器并起租，席位通过邮件邀请开通。",
-      "s4.t": "连上就用", "s4.d": "用邮件里的连接信息登录独享 Mac；全机型严禁登录个人 Apple ID，搭配席位限本机使用。",
+      "steps.l1": "四步自助开通", "steps.l2": "选配、结账、控制台秒连", "steps.you": "你", "steps.us": "系统",
+      "s1.t": "选择区域与方案", "s1.d": "选择新加坡或美国区域、租用周期与台数，进入控制台确认方案。",
+      "s2.t": "在线支付与开票", "s2.d": "纯 Mac 通过 Stripe 即时付款（卡 / 支付宝 / 微信）；组合方案走独立账单确认。",
+      "s3.t": "自动分配并就绪", "s3.d": "纯机器支付后自动从现机池分配并初始化，席位确认后经邮件邀请开通。",
+      "s4.t": "控制台一键直连", "s4.d": "在控制台添加 SSH 公钥（30 秒同步生效），直接复制 Cursor / Remote-SSH 配置或远程桌面接入。",
       "faq.title": "常见问题",
       "faq.q1": "真的是一整台吗？", "faq.a1": "是。每台对应一台新加坡实体 Mac mini M4（10 核 CPU/GPU · 16GB · 256GB），不是虚拟机，也不共用。",
       "faq.q2": "IP 和流量有限制吗？", "faq.a2": "每台机器配有独立出口 IP，租期内不变；机器网络不限流量（不含第三方 AI 工具的使用额度）。",
@@ -1212,9 +1248,9 @@ arm64
       "faq.q10": "为什么严禁把 Claude Code 反代、导出凭证或换到其他设备登录？", "faq.a10": "Team 席位（标准与高级）统一挂靠在 Cloudborne 管理的组织内。提取或抓包 OAuth Token、Session Key、Cookie 搭建反代或接入第三方插件/转发工具、将账号拿回本地或其他 VPS 登录、多人共用或脚本高频刷量与爬取数据，均违反官方服务条款并极易触发风控，不仅会导致单个席位被封，还会连带造成整个 Team 组织受限、支付与发号能力受损。因此一旦发现立即连同机器清退且均不退款。",
       "faq.q11": "纯 Mac 机器有哪些使用限制？会影响正常的远程开发吗？", "faq.a11": "正常的远程编码、Claude Code 自有账号开发、Xcode 构建与 CI/CD 跑批均可自由使用，提供完整管理员权限。但严禁在系统设置、iCloud 或 App Store 登录个人 Apple ID 及开启「查找我的 Mac」激活锁，同时禁止加密货币挖矿、DDoS/端口扫描/垃圾邮件等网络攻击、对外架设公开代理/跳板节点，以及整机转租或违法用途，以保护实体硬件与独立 IP 信誉。",
       "faq.q12": "为什么不能登录自己的 Apple ID？装软件或开发签名怎么办？", "faq.a12": "每台机器均为新加坡实体 Apple Silicon Mac，在系统设置、iCloud 或 App Store 登录个人 Apple ID 极易触发「查找我的 Mac」硬件激活锁，导致退租后整机无法抹盘重装和回收，同时存在账号风控关联风险。因此纯机器与组合套餐均严禁登录个人 Apple ID。日常安装工具请使用 Homebrew、官网 DMG/PKG 安装包或命令行；如需 iOS/macOS 构建签名，请使用 App Store Connect API Key 与导出证书/描述文件，切勿在系统内登录个人 Apple ID。",
-      "final.l1": "写封邮件", "final.l2": "确认你的方案", "final.sub": "写信到 contact@cloudborne.cn，说明要租几台 Mac、周期，或是否搭配 Team 席位（标准 / 高级）。",
-      "final.cta": "咨询组合方案", "final.copy": "复制邮箱地址", "final.copied": "已复制",
-      "foot.tag": "新加坡 Mac mini M4 整机独享租赁，可选 Team 席位配套。", "foot.c1": "了解", "foot.c2": "联系",
+      "final.l1": "进入控制台", "final.l2": "立刻开通你的 Mac", "final.sub": "纯 Mac 支持 Stripe 自助订阅并秒级交付；企业批量采购或组合咨询欢迎写信至 contact@cloudborne.cn。",
+      "final.cta": "打开自助控制台", "final.mail": "企业 / 定制写信咨询", "final.copy": "复制邮箱地址", "final.copied": "已复制",
+      "foot.tag": "新加坡与美国独享 Apple Silicon Mac 托管与自助控制台，可选 Team 席位配套。", "foot.c1": "了解", "foot.cLegal": "合规与条款", "foot.terms": "服务条款与 AUP", "foot.privacy": "隐私政策", "foot.refund": "退款与押金政策", "foot.c2": "入口与联系", "foot.console": "自助控制台",
       "foot.tm": "Mac 和 Mac mini 是 Apple Inc. 的商标，本服务与 Apple 无关联。Claude 是 Anthropic 的商标，本服务由 Cloudborne 独立提供，与 Anthropic 无官方隶属或代理关系。其他商标归各自所有者。",
       "mail.subject": "新加坡 Mac mini M4 纯机器租赁咨询",
       "mail.body": "你好，我想咨询新加坡 Mac mini M4 纯机器租赁。\n\n台数：\n付款周期：{cycle}\n押金与合规：纯机器免押金（$0）；不登个人 Apple ID，不用于挖矿、攻击或公开代理\n结算币种（美元 / 人民币）：\n用途：\n希望开通日期：\n微信 / Telegram（可选）：\n",
@@ -1226,15 +1262,19 @@ arm64
       "mail.host.body": "你好，我想把自己的 Mac 托管在新加坡。\n\n机型和配置：\n台数：\n预计寄送时间：\n用途：\n其他联系方式（微信 / Telegram，可选）：\n",
     },
     en: {
-      "meta.title": "Dedicated Mac in Singapore, Optional Team Seat | Cloudborne",
-      "brand": "Mac Rental · Team Seats",
-      "nav.machine": "Machine", "nav.why": "Highlights", "nav.pricing": "Pricing", "nav.rules": "Rules", "nav.steps": "How it works", "nav.faq": "FAQ", "nav.cta": "Contact",
-      "hero.e1": "Dedicated Mac mini M4 in Singapore", "hero.e2": "Dedicated IP · Unmetered network traffic", "hero.e3": "Optional Claude Team seat",
-      "hero.title": "Dedicated Mac in Singapore,<br>optional Team seats",
-      "hero.sub": "Dedicated Mac mini M4 hardware for remote development and builds. Machine and Standard or Premium Team seats are itemized in USD, with 10% quarterly and 20% yearly discounts on hardware.",
-      "hero.cta1": "View machine pricing", "hero.cta2": "Inquire about bundle",
-      "hero.note": "Mac only <b>$99</b>/mo ($0 deposit) · Bundle from <b>$149</b>/mo (+30% refundable deposit) · USD or CNY",
-      "hero.tag": "Online · Singapore",
+      "meta.title": "Dedicated Cloud Mac with Self-Service Console | Cloudborne",
+      "brand": "Mac Cloud",
+      "nav.machine": "Machine", "nav.why": "Highlights", "nav.pricing": "Pricing", "nav.rules": "Rules", "nav.steps": "How it works", "nav.faq": "FAQ", "nav.cta": "Console",
+      "hero.e1": "Dedicated Mac mini M4 in Singapore", "hero.e2": "Dedicated IP · Unmetered network traffic", "hero.e3": "Self-service Console · Optional Team seat",
+      "hero.title": "Dedicated Cloud Mac,<br>self-service provisioning",
+      "hero.sub": "Dedicated physical Mac mini M4 hardware for solo developers and engineering teams. Instant Stripe checkout for Mac-only, plus optional invoice-settled Team seat bundles.",
+      "hero.cta1": "Explore plans", "hero.cta2": "Deploy Dedicated Mac",
+      "hero.note": "Mac only <b>$99</b>/mo ($0 deposit · Stripe) · Bundle from <b>$149</b>/mo (+30% refundable deposit) · US cluster coming soon",
+      "hero.tag": "Online · Singapore (In stock)",
+      "reg.label": "Region", "reg.sg": "Singapore SG", "reg.us": "United States US", "reg.instant": "In stock", "reg.low": "Low stock", "reg.soon": "Coming soon",
+      "avail.sgDefault": "Singapore ready · instant allocation after payment",
+      "avail.sgLive": "{n} Singapore hosts ready · instant allocation after payment",
+      "avail.usWaitlist": "US cluster launching soon · reserve your slot in Console",
       "stmt.a1": "<span class=\"nw\">Shared machines.</span> <span class=\"nw\">IPs that keep changing.</span> <span class=\"nw\">Metered traffic.</span>", "stmt.a2": "Each one gets in your way.",
       "stmt.b1": "We took all of that away.", "stmt.b2": "One Mac mini in Singapore. Yours alone.",
       "stmt.bad": "Unstable", "stmt.good": "Stable", "stmt.n1": "machines", "stmt.n2": "exit IPs", "stmt.n3": "issues",
@@ -1259,13 +1299,14 @@ arm64
       "plan.kicker": "01 · Dedicated Mac",
       "plan.spec": "10-core CPU · 10-core GPU · 16GB · 256GB", "plan.per": "/ month", "plan.perEq": "/ mo eq.",
       "plan.allcycles": "$0 deposit (Mac-only) · Qtr $267 / Yr $948",
-      "plan.tax": "Excl. tax · Pay in USD or equivalent CNY",
-      "plan.i1": "Dedicated physical Mac in Singapore, not a VM",
+      "plan.tax": "Excl. tax · Stripe Checkout (Card · Alipay · WeChat Pay)",
+      "plan.i1": "Dedicated physical Mac, not a VM — bring your own accounts",
       "plan.i2": "Dedicated exit IP · unmetered machine traffic",
-      "plan.i3": "Full admin access (Screen Sharing · SSH · RustDesk)",
-      "plan.i4": "No deposit · ready within 24h · wiped on exit",
+      "plan.i3": "Self-service SSH key sync, remote desktop & reboot in Console",
+      "plan.i4": "No deposit · instant allocation · wiped on exit",
       "plan.i5": "No personal Apple ID login or Activation Lock",
-      "plan.cta": "Inquire about Mac only", "plan.pay": "Billed from delivery · confirm payment by email",
+      "plan.cta": "Deploy Mac Now (Stripe)", "plan.pay": "Auto-allocated in Console right after Stripe payment",
+      "plan.ctaUs": "Reserve US Cluster Node", "plan.payUs": "Register US cluster capacity in Console for priority launch",
       "cyc.label": "Billing period", "cyc.m": "Monthly", "cyc.q": "Quarterly", "cyc.y": "Yearly",
       "tier.label": "Seat tier", "tier.std": "Standard", "tier.prem": "Premium",
       "bill.m": "Billed monthly · $99 each cycle",
@@ -1301,10 +1342,10 @@ arm64
       "bnd.i3": "Normal exit refunds deposit; violations forfeit all",
       "bnd.i4": "Drop seat if compliant · paired Mac use only",
       "bnd.i5": "No personal Apple ID login or Activation Lock",
-      "bnd.cta": "Inquire about bundle", "bnd.pay": "Emailing is an inquiry only; nothing is charged",
+      "bnd.cta": "Order Bundle in Console", "bnd.pay": "Order online · dedicated invoice settlement before activation",
       "pricing.rulesNote": "Personal Apple ID logins (Activation Lock risk) are strictly prohibited on all Macs; Team seats also require paired-Mac use with no proxying or sharing · <a class=\"lnk\" href=\"#rules\">Read usage rules</a>",
-      "svc.title": "Other services", "svc.ask": "Ask us",
-      "svc.biz.t": "Teams & several machines", "svc.biz.d": "Bulk rental with invoices & contracts; no personal Apple ID login on any Mac, seats carry 30% deposit and usage rules",
+      "svc.title": "Other services", "svc.ask": "Ask us", "svc.bulkOrder": "Order 5+ online",
+      "svc.biz.t": "Teams & several machines", "svc.biz.d": "Bulk rental with invoices & contracts; BYO-Account team hosting supported, no personal Apple ID login on any Mac",
       "svc.host.t": "Host your own Mac", "svc.host.d": "$29 / month · shipping, rack and network by email",
       "cmp.title": "Hardware only: same Mac, side by side", "cmp.sub": "Dedicated M4 · 16GB · 256GB hardware rental only (excludes Team seats) · provider list price/mo · Nov 2026",
       "cmp.us": "Us", "cmp.sg": "Singapore", "cmp.mo": "/mo", "cmp.same": "same as ours", "cmp.more": "more than ours",
@@ -1348,11 +1389,11 @@ arm64
       "rules.v3.k": "Boundary · Compliant Users",
       "rules.v3.t": "Normal exits & Mac-only protected",
       "rules.v3.d": "Mac-only rentals follow Section 02 only (including no personal Apple ID login). Compliant bundle users still receive a full 30% deposit refund on normal exit, and prorated seat refunds while keeping the Mac for non-violation outages.",
-      "steps.l1": "Four steps.", "steps.l2": "Email us, connect, build.", "steps.you": "You", "steps.us": "Us",
-      "s1.t": "Send an inquiry", "s1.d": "Tell us how many Macs, the term, and whether you want a Standard or Premium Team seat.",
-      "s2.t": "Confirm setup & currency", "s2.d": "We reply with specs, rules, period rent and deposit (30% on seat bundles; $0 Mac-only), in USD or CNY.",
-      "s3.t": "Provision & invite", "s3.d": "Mac delivered within 24h of payment; Team seat provisioned via email invite.",
-      "s4.t": "Connect & build", "s4.d": "Connect to your Mac with the emailed details; no personal Apple ID login on any Mac, and bundled seats stay on this Mac only.",
+      "steps.l1": "Four steps.", "steps.l2": "Configure, pay, connect via Console.", "steps.you": "You", "steps.us": "System",
+      "s1.t": "Pick region & plan", "s1.d": "Choose Singapore or US, billing term and quantity, then continue to Console.",
+      "s2.t": "Pay & get invoiced", "s2.d": "Dedicated Macs check out instantly via Stripe (Card / Alipay / WeChat Pay); bundles use dedicated invoicing.",
+      "s3.t": "Auto-provision host", "s3.d": "Paid Mac-only orders allocate automatically from ready stock; bundled seats send an email invite once confirmed.",
+      "s4.t": "Connect in Console", "s4.d": "Add your SSH public key (synced in ~30s) and copy ready-to-use Remote-SSH or remote desktop details.",
       "faq.title": "Questions",
       "faq.q1": "Is it really a whole machine?", "faq.a1": "Yes. Each rental is one physical Mac mini M4 (10-core CPU/GPU, 16GB, 256GB) in Singapore — never a VM or time-shared.",
       "faq.q2": "Are the IP and traffic limited?", "faq.a2": "Each Mac has its own unchanged outbound IP and unmetered machine network traffic (not AI tool usage quotas).",
@@ -1366,9 +1407,9 @@ arm64
       "faq.q10": "Why are Claude Code reverse-proxying, token export, and off-Mac logins strictly banned?", "faq.a10": "Team seats (both Standard and Premium) sit inside Cloudborne-managed organizations. Extracting OAuth tokens, session keys, or cookies to run reverse proxies or third-party wrappers, logging in from local machines or external VPSs, sharing seats, or running automated scraping/farming violates platform terms and triggers risk controls—jeopardizing not only that seat, but the entire Team org, billing standing, and ongoing seat issuance. Violations trigger immediate termination of both the seat and paired Mac with no refund.",
       "faq.q11": "What restrictions apply to Mac-only rentals? Does this limit normal dev work?", "faq.a11": "Normal remote coding, using your own Claude Code account, Xcode builds (with API keys/certificates), and CI/CD runners are unrestricted with full admin access. However, signing into a personal Apple ID (System Settings, iCloud, or App Store) or enabling Find My Mac Activation Lock is strictly prohibited, alongside crypto mining, DDoS/port scanning/spam attacks, public proxy/exit relays, sub-leasing, and unlawful uses.",
       "faq.q12": "Why can't I sign in with my personal Apple ID? How do I install apps or sign builds?", "faq.a12": "Each rental is a physical Apple Silicon Mac in Singapore. Signing into a personal Apple ID in System Settings, iCloud, or the App Store can trigger Find My Mac Activation Lock—preventing us from wiping and reclaiming the hardware on exit—and creates account-linking risks. Personal Apple ID logins are strictly prohibited on both Mac-only and bundle rentals. Install apps via Homebrew, direct DMG/PKG downloads, or CLI installers; for iOS/macOS code signing, use App Store Connect API keys and exported certificates/provisioning profiles rather than a system Apple ID login.",
-      "final.l1": "Send an email.", "final.l2": "Confirm your setup.", "final.sub": "Write to contact@cloudborne.cn with how many Macs, your cycle, or bundle needs.",
-      "final.cta": "Inquire about bundle", "final.copy": "Copy email address", "final.copied": "Copied",
-      "foot.tag": "Dedicated M4 Mac minis in Singapore, with optional Team seats (Standard / Premium).", "foot.c1": "Explore", "foot.c2": "Contact",
+      "final.l1": "Open Console.", "final.l2": "Provision your Mac today.", "final.sub": "Self-service Stripe checkout for dedicated Macs, or email contact@cloudborne.cn for custom team agreements.",
+      "final.cta": "Open Self-Service Console", "final.mail": "Email for team inquiry", "final.copy": "Copy email address", "final.copied": "Copied",
+      "foot.tag": "Dedicated Apple Silicon Mac hosting in Singapore & US with self-service Console and optional Team seats.", "foot.c1": "Explore", "foot.cLegal": "Legal", "foot.terms": "Terms & AUP", "foot.privacy": "Privacy Policy", "foot.refund": "Refund & Deposit", "foot.c2": "Access & Contact", "foot.console": "Self-Service Console",
       "foot.tm": "Mac and Mac mini are trademarks of Apple Inc. This service is not affiliated with Apple. Claude is a trademark of Anthropic; Cloudborne's services are offered independently with no official affiliation with Anthropic. Other trademarks belong to their owners.",
       "mail.subject": "Singapore Mac mini M4 rental inquiry",
       "mail.body": "Hi, I'd like to inquire about renting a dedicated Mac mini M4 in Singapore.\n\nHow many:\nBilling period: {cycle}\nDeposit: $0 (Mac-only rental)\nCompliance confirmation: Legal dev/build use only; no personal Apple ID login, mining, network attacks, or public proxies\nPreferred payment currency (USD / CNY):\nUse case:\nPreferred start date:\nOther contact (WeChat / Telegram, optional):\n",
@@ -1442,15 +1483,110 @@ arm64
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; updateStmt(); }); } }, { passive: true });
   addEventListener("resize", updateStmt);
 
-  /* ---------- billing period, seat tier & bundle calc ---------- */
+  /* ---------- billing period, region, seat tier & console links ---------- */
+  let region = "sg";
   let cycle = "m";
   let seatTier = "std";
+  let liveAvail = null;
+  const CYCLE_QUERY = { m: "monthly", q: "quarterly", y: "yearly" };
   const amt = $("amt"), amtPer = $("amtPer"), bill = $("bill"), cyc = $("cyc");
   const seatBadgeTitle = $("seatBadgeTitle"), seatBadgeMeta = $("seatBadgeMeta");
   const seatTitle = $("seatTitle"), seatSpec = $("seatSpec"), seatPrice = $("seatPrice"), tierS = $("tierS");
   const bndN2 = $("bndN2"), bndN2s = $("bndN2s"), bndTitle = $("bndTitle"), bndI1 = $("bndI1");
   const bundleAmt = $("bundleAmt"), bundlePer = $("bundlePer");
   const bundleBill = $("bundleBill"), bundleDeposit = $("bundleDeposit"), tierB = $("tierB"), cycB = $("cycB");
+  const regSwitch = $("regSwitch"), regTagSg = $("regTagSg"), regTagUs = $("regTagUs");
+  const availDot = $("availDot"), availText = $("availText"), heroAvail = $("heroAvail");
+  const ctaMac = $("ctaMac"), payMac = $("payMac");
+
+  const checkoutHref = (plan, qty = 1, cycOverride = null) => {
+    const q = new URLSearchParams({
+      region,
+      plan,
+      cycle: cycOverride || CYCLE_QUERY[cycle],
+      qty: String(qty),
+      lang,
+    });
+    return `${CONSOLE_URL}/checkout?${q.toString()}`;
+  };
+
+  function renderConsoleLinks(t) {
+    const consoleHome = `${CONSOLE_URL}/?lang=${lang}`;
+    document.querySelectorAll(".js-console").forEach((a) => { a.href = consoleHome; });
+    const macHref = checkoutHref("mac_only", 1);
+    document.querySelectorAll(".js-checkout-mac").forEach((a) => { a.href = macHref; });
+    const bndPlan = seatTier === "prem" ? "prem_bundle" : "std_bundle";
+    const bndHref = checkoutHref(bndPlan, 1);
+    document.querySelectorAll(".js-checkout-bundle").forEach((a) => { a.href = bndHref; });
+    const bulkHref = checkoutHref("mac_only", 5, "quarterly");
+    document.querySelectorAll(".js-checkout-bulk").forEach((a) => { a.href = bulkHref; });
+    if (ctaMac && payMac) {
+      ctaMac.textContent = region === "us" ? t["plan.ctaUs"] : t["plan.cta"];
+      payMac.textContent = region === "us" ? t["plan.payUs"] : t["plan.pay"];
+    }
+  }
+
+  function renderRegion(t) {
+    if (regSwitch) {
+      regSwitch.setAttribute("aria-label", t["reg.label"]);
+      regSwitch.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.r === region)));
+    }
+    const sgInfo = liveAvail && liveAvail.sg;
+    const usInfo = liveAvail && liveAvail.us;
+    if (regTagSg) {
+      const sgLow = sgInfo && sgInfo.status === "low";
+      regTagSg.textContent = sgLow ? t["reg.low"] : t["reg.instant"];
+      regTagSg.classList.toggle("wait", Boolean(sgInfo && sgInfo.status === "waitlist"));
+    }
+    if (regTagUs) {
+      const usReady = usInfo && usInfo.availableCount > 0;
+      regTagUs.textContent = usReady ? t["reg.instant"] : t["reg.soon"];
+      regTagUs.classList.toggle("wait", !usReady);
+    }
+    if (availDot && availText) {
+      if (region === "us" && !(usInfo && usInfo.availableCount > 0)) {
+        availDot.classList.add("wait");
+        availText.textContent = t["avail.usWaitlist"];
+      } else {
+        availDot.classList.remove("wait");
+        if (region === "sg" && sgInfo && typeof sgInfo.availableCount === "number" && sgInfo.availableCount > 0) {
+          availText.textContent = t["avail.sgLive"].replace("{n}", String(sgInfo.availableCount));
+        } else {
+          availText.textContent = t["avail.sgDefault"];
+        }
+      }
+    }
+    if (heroAvail && sgInfo && typeof sgInfo.availableCount === "number" && sgInfo.availableCount > 0) {
+      heroAvail.textContent = lang === "zh"
+        ? `在线 · 新加坡（${sgInfo.availableCount} 台现机可开）`
+        : `Online · Singapore (${sgInfo.availableCount} ready)`;
+    }
+    renderConsoleLinks(t);
+  }
+
+  function setRegion(next) {
+    if (next === region) return;
+    region = next;
+    renderRegion(T[lang]);
+  }
+  if (regSwitch) regSwitch.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setRegion(b.dataset.r)));
+
+  // Non-blocking live availability check (gracefully falls back if console API is offline or unreachable)
+  (async () => {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 2500);
+      const res = await fetch(`${CONSOLE_URL}/api/public/availability`, { signal: ctrl.signal, mode: "cors" });
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.ok && data.regions) {
+          liveAvail = data.regions;
+          renderRegion(T[lang]);
+        }
+      }
+    } catch {}
+  })();
 
   const usd = (n) => "$" + n.toLocaleString("en-US");
 
@@ -1550,6 +1686,7 @@ arm64
     cycle = next;
     renderPlan(T[lang], true);
     renderBundle(T[lang], true);
+    renderConsoleLinks(T[lang]);
     setMail(T[lang]);
   }
   function setTier(next) {
@@ -1557,6 +1694,7 @@ arm64
     seatTier = next;
     renderSeat(T[lang], true);
     renderBundle(T[lang], true);
+    renderConsoleLinks(T[lang]);
     setMail(T[lang]);
   }
   cyc.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setCycle(b.dataset.c)));
@@ -1576,6 +1714,7 @@ arm64
     renderPlan(t, false);
     renderSeat(t, false);
     renderBundle(t, false);
+    renderRegion(t);
     renderCompare(t);
     renderLog();
     if (typeof drawWires === "function" && hub) drawWires();

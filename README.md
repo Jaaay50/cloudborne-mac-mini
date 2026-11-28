@@ -44,6 +44,16 @@ to `contact@cloudborne.cn` (constant `EMAIL`) with prefilled inquiry templates.
     and the joint seat+Mac termination and forfeiture enforcement policy.
   - All storefront prices are listed in USD excl. tax, with settlement accepted in USD or
     equivalent CNY. Update `meta` / `og` descriptions and `T` copy together if pricing changes.
+- Console handoff & compliance subpages (`feat/console-upgrade`):
+  - Primary self-service CTAs route to `https://console.mac.cloudborne.cn/checkout` with
+    synchronized `region`, `plan`, `cycle`, `qty`, and `lang` parameters (Strategy A:
+    pure Mac-only orders settle via Stripe Checkout; bundled Team seat orders submit via
+    Console for dedicated invoice settlement). Secondary `.js-mail` links to
+    `contact@cloudborne.cn` are preserved for team/custom inquiries.
+  - Non-blocking live availability check calls `https://console.mac.cloudborne.cn/api/public/availability`
+    with a 2.5s timeout and graceful static fallback when offline.
+  - Bilingual Stripe-ready compliance pages live at `terms/index.html`, `privacy/index.html`,
+    and `refund/index.html` (`/terms/`, `/privacy/`, `/refund/`).
 - Preview: open `index.html` in a browser, or `python3 -m http.server` in this folder.
 - Unlisted private time-sharing guide (`split/index.html` → `https://mac.cloudborne.cn/split`):
   intentionally unlinked from the main storefront and marked `<meta name="robots" content="noindex, nofollow, noarchive">`.

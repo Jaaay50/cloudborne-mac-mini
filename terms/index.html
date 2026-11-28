@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>服务条款与合规规范 | Cloudborne Mac Cloud</title>
+<meta name="description" content="Cloudborne Mac Cloud 独享 Mac 托管服务条款、硬件与网络合规规范（AUP）、违约处置与责任边界。">
+<meta name="theme-color" content="#eaecf0">
+<link rel="icon" href="../assets/cloudborne-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+:root{
+  --bg:#eaecf0; --inset:#f1f3f6; --card:#fff;
+  --ink:#182333; --ink2:#526174; --mut:#6a7789; --ink3:#8b96a5;
+  --line:rgba(22,43,69,.11); --hair:rgba(22,43,69,.07);
+  --blue:#0865d2; --blue-h:#0a71e8;
+  --red:#b42318; --red-bg:#fdecea;
+  --sh:0 1px 2px rgba(22,34,56,.05),0 10px 28px -14px rgba(22,34,56,.14);
+  --font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --wrap:920px; --nav:56px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.nav{position:sticky;top:0;z-index:50;height:var(--nav);background:rgba(234,236,240,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:600;color:var(--ink);text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand img{width:22px;height:22px;flex:none}
+.brand .sub{font-weight:400;color:var(--ink2);padding-left:9px;border-left:1px solid var(--line)}
+.nav-r{display:flex;align-items:center;gap:14px}
+.nav-r a.back{font-size:13.5px;color:var(--ink2)}
+.nav-r a.back:hover{color:var(--ink);text-decoration:none}
+.lang{display:flex;background:rgba(22,43,69,.07);border-radius:999px;padding:2px;font-size:12px}
+.lang button{border:0;background:none;padding:3px 10px;border-radius:999px;cursor:pointer;color:var(--ink2);font:inherit}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(22,34,56,.14)}
+main{padding:52px 0 84px}
+.doc-head{margin-bottom:28px}
+.eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.03em;margin-bottom:8px}
+h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.2;letter-spacing:-.02em}
+.meta{margin-top:10px;font-size:13.5px;color:var(--ink2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:34px 36px}
+.card h2{margin:28px 0 10px;font-size:19px;line-height:1.35;padding-top:20px;border-top:1px solid var(--hair)}
+.card h2:first-child{margin-top:0;padding-top:0;border-top:0}
+.card p{margin:0 0 12px;color:var(--ink2)}
+.card ul{margin:0 0 14px;padding-left:20px;color:var(--ink2)}
+.card li{margin:6px 0}
+.card b{color:var(--ink)}
+.callout{background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;font-size:14.5px;color:var(--ink2)}
+.callout.warn{background:var(--red-bg);border-color:rgba(180,35,24,.22);color:#7a1a12}
+.callout.warn b{color:var(--red)}
+footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color:var(--ink2)}
+.foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.foot-links{display:flex;flex-wrap:wrap;gap:18px}
+.foot-links a{color:var(--ink2)}
+.foot-links a:hover{color:var(--ink)}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .brand .sub{display:none}
+  .card{padding:24px 20px}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <img src="../assets/cloudborne-mark.svg" width="22" height="22" alt="">
+      <span>Cloudborne</span><span class="sub" data-i18n="brand">Mac Cloud</span>
+    </a>
+    <div class="nav-r">
+      <a class="back" href="../" data-i18n="back">返回首页</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="doc-head">
+      <div class="eyebrow" data-i18n="eye">法律与合规 · Terms of Service</div>
+      <h1 data-i18n="title">服务条款与使用规范</h1>
+      <div class="meta" data-i18n="meta">生效日期：2026 年 11 月 28 日 · 适用域名：mac.cloudborne.cn 与 console.mac.cloudborne.cn</div>
+    </div>
+
+    <article class="card" id="docZh">
+      <h2>1. 服务说明与独立主体声明</h2>
+      <p>Cloudborne Mac Cloud（以下简称「Cloudborne」或「我们」）向个人开发者、研发团队及企业提供实体 Apple Silicon Mac 独享托管主机与可选托管运维配套服务。你通过官网下单、注册控制台账号或实际接入使用任意托管节点，即视为同意本条款。</p>
+      <div class="callout"><b>独立声明：</b>Mac 与 Mac mini 为 Apple Inc. 的注册商标，本服务与 Apple Inc. 无官方隶属或代理关系。若客户在自用或可选配套方案中使用第三方开发工具或 AI 服务（包括但不限于 Anthropic Claude），本服务由 Cloudborne 独立提供，与 Anthropic 等第三方平台无任何官方合作、背书或授权关系。</div>
+
+      <h2>2. 计费、自动续费与到期处置</h2>
+      <ul>
+        <li><b>清晰分项计价：</b>纯 Mac 托管主机按所选周期（月付、季付或年付）预付，单租纯机器免押金（$0）。标价均以美元计且不含适用税费。</li>
+        <li><b>支付渠道区分：</b>纯 Mac 托管与自带账号（BYO-Account）工作站托管通过 Stripe 第三方安全收单（支持国际信用卡、Apple Pay 及适用区域的支付宝/微信支付）完成自动订阅或账单结算；含可选团队席位的组合方案采用独立账单确认并加收当期实付总额 30% 可退押金。</li>
+        <li><b>到期提醒与宽限期：</b>系统将在周期到期前 7 天、3 天及 1 天发送续费通知。若到期未续费，将进入 <b>48 小时宽限期</b>；宽限期满仍未支付，系统将暂停远程接入权限并在通知后回收抹盘。请务必在停租前自行备份重要数据。</li>
+      </ul>
+
+      <h2>3. 硬件与网络可接受使用政策（AUP · 全机型适用）</h2>
+      <p>为保障实体机资产安全与数据中心独立 IP 信誉，所有租户（含纯机器与组合方案）必须遵守以下红线：</p>
+      <ul>
+        <li><b>严禁登录个人 Apple ID 及开启激活锁：</b>禁止在系统设置、iCloud 或 App Store 登录个人 Apple ID，严禁开启「查找我的 Mac（Find My Mac）」激活锁，以防实体硬件锁死无法回收重装。安装软件请使用 Homebrew、官网 DMG/PKG 安装包或命令行；iOS/macOS 代码签名请使用 App Store Connect API Key 与导出证书。</li>
+        <li><b>严禁加密货币挖矿与恶意硬件压榨：</b>禁止运行 PoW/PoS 挖矿程序或持续恶意满载损耗硬件寿命。</li>
+        <li><b>严禁网络攻击、扫描与垃圾发信：</b>禁止 DDoS/DoS 攻击、端口扫描、漏洞探测、暴力破解、批量垃圾邮件（Spam）及恶意软件传播。</li>
+        <li><b>严禁公开代理与流量转售：</b>禁止将托管主机及独立出口 IP 搭建为公开代理、Tor 出口节点或流量转售跳板。</li>
+        <li><b>禁止转租与违法活动：</b>仅限承租人或授权团队内部研发、构建与测试使用，禁止二次分销转租或违反新加坡、美国及适用司法管辖区法律法规的用途。</li>
+      </ul>
+
+      <h2>4. 可选配套席位补充红线（仅适用于带席位组合方案）</h2>
+      <ul>
+        <li>配套 Team 席位严格实行一人一席具名独享，<b>仅限在配套租赁的这台独享 Mac 本机登录使用</b>，严禁拿回本地电脑、其他 VPS 或第三方设备登录。</li>
+        <li>严禁对 Claude Code 或官方客户端进行逆向代理、抓包或导出 OAuth Token / Session Key / Cookie，严禁搭建中转网关、多人拼车共用、自动化刷量或批量爬取模型输出。</li>
+      </ul>
+
+      <h2>5. 合规巡检与违约处置</h2>
+      <div class="callout warn"><b>零容忍违约处置：</b>若节点触发个人 Apple ID / 激活锁红线、挖矿/网络攻击、或配套席位反代/凭证外传/共用等 P0 严重违规，Cloudborne 有权立即留证、阻断违规进程并终止该节点（及关联配套席位）服务。因客户严重违约导致的清退，当期已付租金及 30% 押金（如有）均不予退还，且保留向支付通道提交客观系统审计日志作为抗辩证据的权利。</div>
+      <p>每台托管机运行轻量合规巡检守护进程，仅检测系统健康度、Apple ID/激活锁状态、公开异常监听端口及已知恶意/违约进程，<b>绝不读取或上传客户源代码、仓库内容或聊天文本</b>。</p>
+
+      <h2>6. 责任限制与联系方式</h2>
+      <p>Cloudborne 不对客户自行存储数据的丢失承担间接损失责任，请始终使用 Git 远程仓库或外部存储做好代码备份；我们不保证任何第三方平台的地区政策、审核结果或长期账号状态。如需合同、发票或法律咨询，请联系：<a href="mailto:contact@cloudborne.cn">contact@cloudborne.cn</a>。</p>
+    </article>
+
+    <article class="card" id="docEn" style="display:none">
+      <h2>1. Scope of Service & Independent Operator Notice</h2>
+      <p>Cloudborne Mac Cloud ("Cloudborne", "we", or "us") provides dedicated physical Apple Silicon Mac hosting and optional managed workstation operations for individual developers, engineering teams, and organizations. Placing an order, creating a Console account, or accessing any provisioned host constitutes acceptance of these Terms.</p>
+      <div class="callout"><b>Independent Notice:</b> Mac and Mac mini are trademarks of Apple Inc., and this service is not affiliated with or endorsed by Apple Inc. Where customers run third-party development tools or AI services (including Anthropic Claude), Cloudborne operates independently with no official affiliation, partnership, or authorization from Anthropic or any third-party vendor.</div>
+
+      <h2>2. Billing, Renewal & Expiration</h2>
+      <ul>
+        <li><b>Itemized Pricing:</b> Dedicated Mac hosting is prepaid per selected cycle (Monthly, Quarterly, or Yearly) in USD excluding applicable taxes. Pure Mac-only rentals require <b>$0 deposit</b>.</li>
+        <li><b>Payment Channels:</b> Dedicated Mac hosting and BYO-Account workstation plans are processed securely via Stripe (cards, Apple Pay, and Alipay/WeChat Pay where available). Optional bundled Team seat plans are confirmed via separate invoice settlement and require a 30% refundable security deposit on the upfront period total.</li>
+        <li><b>Reminders & Grace Period:</b> Automated renewal reminders are sent 7, 3, and 1 day before period end. Unpaid renewals enter a <b>48-hour grace period</b>, after which remote tenant access is suspended and hardware is scheduled for secure wipe and reclamation. Customers are solely responsible for backing up data prior to cancellation or expiration.</li>
+      </ul>
+
+      <h2>3. Hardware & Network Acceptable Use Policy (AUP — All Hosts)</h2>
+      <p>To protect physical hardware integrity and dedicated outbound IP reputation, all customers must comply with the following rules:</p>
+      <ul>
+        <li><b>No Personal Apple ID or Activation Lock:</b> Never sign in to a personal Apple ID in System Settings, iCloud, or the App Store, and never enable Find My Mac Activation Lock. Use Homebrew, official DMG/PKG installers, or CLI tools to install software, and use App Store Connect API keys / exported certificates for iOS/macOS signing.</li>
+        <li><b>No Cryptocurrency Mining or Hardware Abuse:</b> PoW/PoS mining and sustained abusive workloads intended to degrade physical hardware are strictly prohibited.</li>
+        <li><b>No Network Attacks or Bulk Spam:</b> DDoS/DoS attacks, port scanning, vulnerability probing, brute-forcing, bulk unsolicited messaging (spam), and malware distribution are prohibited.</li>
+        <li><b>No Public Proxies or Traffic Resale:</b> Operating public proxies, Tor exit nodes, or traffic-resale relays from the host or its dedicated IP is forbidden.</li>
+        <li><b>No Sub-Leasing or Unlawful Activity:</b> Hosts are for your own or your authorized organization's development, CI/CD, and testing only—no sub-leasing or activity unlawful under Singapore, US, or other applicable laws.</li>
+      </ul>
+
+      <h2>4. Supplemental Rules for Optional Bundled Seats</h2>
+      <ul>
+        <li>Optional managed Team seats are strictly one named person per seat and <b>restricted to login on the paired dedicated Mac host only</b>. Off-machine logins on local laptops, external VPSs, or third-party devices are strictly prohibited.</li>
+        <li>Extracting OAuth tokens, session keys, or cookies, building reverse proxies or API relays, sharing/pooling seats, automated farming, or bulk output scraping are strictly prohibited.</li>
+      </ul>
+
+      <h2>5. Compliance Telemetry & Enforcement</h2>
+      <div class="callout warn"><b>Zero-Tolerance Enforcement:</b> Triggering a P0 violation—including personal Apple ID / Activation Lock, crypto mining, network attacks, or bundled seat reverse-proxying/credential theft/sharing—entitles Cloudborne to capture objective forensic evidence, block offending processes, and immediately terminate the host (and any paired seat) with zero refund of prepaid rent or any 30% deposit. Objective system audit records may be submitted to payment processors as dispute evidence.</div>
+      <p>Each managed host runs a lightweight health and compliance agent monitoring system metrics, Activation Lock status, unauthorized public listening ports, and prohibited abuse processes. It <b>never reads or transmits customer source code, repository files, or chat transcripts</b>.</p>
+
+      <h2>6. Limitation of Liability & Contact</h2>
+      <p>Cloudborne is not liable for indirect damages or loss of unbacked customer data stored on leased hardware; maintain external backups via Git or cloud storage at all times. Dedicated hardware and IPs do not guarantee third-party platform eligibility or moderation outcomes. For enterprise agreements, invoicing, or legal notices, contact <a href="mailto:contact@cloudborne.cn">contact@cloudborne.cn</a>.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-links">
+        <a href="../" data-i18n="foot.home">首页</a>
+        <a href="https://console.mac.cloudborne.cn" data-i18n="foot.console">控制台</a>
+        <a href="../terms/" data-i18n="foot.terms">服务条款</a>
+        <a href="../privacy/" data-i18n="foot.privacy">隐私政策</a>
+        <a href="../refund/" data-i18n="foot.refund">退款与押金政策</a>
+        <a href="mailto:contact@cloudborne.cn">contact@cloudborne.cn</a>
+      </div>
+      <div>© 2026 Cloudborne</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const T = {
+    zh: {
+      pageTitle: "服务条款与合规规范 | Cloudborne Mac Cloud",
+      brand: "Mac Cloud", back: "返回首页",
+      eye: "法律与合规 · Terms of Service",
+      title: "服务条款与使用规范",
+      meta: "生效日期：2026 年 11 月 28 日 · 适用域名：mac.cloudborne.cn 与 console.mac.cloudborne.cn",
+      "foot.home": "首页", "foot.console": "控制台", "foot.terms": "服务条款", "foot.privacy": "隐私政策", "foot.refund": "退款与押金政策"
+    },
+    en: {
+      pageTitle: "Terms of Service & AUP | Cloudborne Mac Cloud",
+      brand: "Mac Cloud", back: "Back to Home",
+      eye: "Legal & Compliance · Terms of Service",
+      title: "Terms of Service & Acceptable Use",
+      meta: "Effective Date: November 28, 2026 · Scope: mac.cloudborne.cn & console.mac.cloudborne.cn",
+      "foot.home": "Home", "foot.console": "Console", "foot.terms": "Terms", "foot.privacy": "Privacy", "foot.refund": "Refund & Deposit"
+    }
+  };
+  const params = new URLSearchParams(location.search);
+  const saved = (() => { try { return localStorage.getItem("lang"); } catch { return null; } })();
+  let lang = params.get("lang") || saved || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+  if (!T[lang]) lang = "zh";
+  function apply(next) {
+    lang = next;
+    const t = T[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.title = t.pageTitle;
+    document.querySelectorAll("[data-i18n]").forEach((el) => { const v = t[el.dataset.i18n]; if (v) el.textContent = v; });
+    document.getElementById("docZh").style.display = lang === "zh" ? "" : "none";
+    document.getElementById("docEn").style.display = lang === "en" ? "" : "none";
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("lang", lang); } catch {}
+  }
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+  apply(lang);
+})();
+</script>
+</body>
+</html>
