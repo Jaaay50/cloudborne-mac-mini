@@ -5,66 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>退款与押金政策 | Cloudborne Mac Cloud</title>
 <meta name="description" content="Cloudborne Mac Cloud 退订规则、30% 可退押金返还流程、硬件故障赔付与违规扣留说明。">
-<meta name="theme-color" content="#eaecf0">
+<meta name="theme-color" content="#f7f8fa">
 <link rel="icon" href="../assets/cloudborne-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script>
+/* Theme bootstrap (shared with console): runs before first paint to avoid FOUC. */
+(function(){var d=document.documentElement,m=null;try{m=localStorage.getItem("cb-mac-theme")}catch(e){}if(m!=="dark"&&m!=="system")m="light";var t=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;d.setAttribute("data-theme",t);d.setAttribute("data-theme-mode",m);var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute("content",t==="dark"?"#0b0d11":"#f7f8fa")})();
+</script>
 <style>
 :root{
-  --bg:#eaecf0; --inset:#f1f3f6; --card:#fff;
-  --ink:#182333; --ink2:#526174; --mut:#6a7789; --ink3:#8b96a5;
-  --line:rgba(22,43,69,.11); --hair:rgba(22,43,69,.07);
-  --blue:#0865d2; --green:#137a3f; --green-bg:#e4f5ea;
-  --red:#b42318; --red-bg:#fdecea;
-  --sh:0 1px 2px rgba(22,34,56,.05),0 10px 28px -14px rgba(22,34,56,.14);
+  color-scheme:light;
+  --bg:#f7f8fa; --inset:#f0f2f6; --card:#ffffff; --raise:#ffffff;
+  --line:rgba(15,23,42,.09); --hair:rgba(15,23,42,.06); --line-s:rgba(15,23,42,.15);
+  --ink:#0f172a; --ink2:#475569; --mut:#64748b; --ink3:#94a3b8;
+  --blue:#0a66e0; --blue-h:#0855be;
+  --green:#15803d; --green-bg:#ecf8f0; --green-ln:rgba(21,128,61,.22); --green-ink:#14532d;
+  --red:#b42318; --red-bg:#fdeeec; --red-ln:rgba(180,35,24,.22); --red-ink:#7a1a12;
+  --seg:#eef0f4; --seg-on:#ffffff; --seg-sh:0 1px 2px rgba(15,23,42,.08),0 0 0 .5px rgba(15,23,42,.08);
+  --nav-bg:rgba(255,255,255,.8);
+  --sh:0 1px 2px rgba(15,23,42,.04),0 10px 28px -16px rgba(15,23,42,.14);
+  --r-seg:8px; --r-in:6px; --r-card:14px;
   --font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Segoe UI","Helvetica Neue",Arial,sans-serif;
   --wrap:920px; --nav:56px;
 }
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b0d11; --inset:#0e1118; --card:#12161f; --raise:#171c28;
+  --line:rgba(255,255,255,.08); --hair:rgba(255,255,255,.05); --line-s:rgba(255,255,255,.16);
+  --ink:#eef2f7; --ink2:#94a3b8; --mut:#64748b; --ink3:#64748b;
+  --blue:#3b82f6; --blue-h:#60a5fa;
+  --green:#4ade80; --green-bg:rgba(34,197,94,.08); --green-ln:rgba(74,222,128,.24); --green-ink:#bbf7d0;
+  --red:#f87171; --red-bg:rgba(248,113,113,.08); --red-ln:rgba(248,113,113,.28); --red-ink:#fecaca;
+  --seg:#0e1118; --seg-on:#1f2533; --seg-sh:0 1px 2px rgba(0,0,0,.45),0 0 0 .5px rgba(255,255,255,.08);
+  --nav-bg:rgba(11,13,17,.78);
+  --sh:0 1px 2px rgba(0,0,0,.3),0 12px 30px -18px rgba(0,0,0,.7);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:var(--blue);text-decoration:none}
-a:hover{text-decoration:underline}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.no-tr,.no-tr *{transition:none!important}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-.nav{position:sticky;top:0;z-index:50;height:var(--nav);background:rgba(234,236,240,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:50;height:var(--nav);background:var(--nav-bg);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
 .nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:600;color:var(--ink);text-decoration:none}
+.brand{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:600;color:var(--ink);text-decoration:none;white-space:nowrap}
 .brand:hover{text-decoration:none}
 .brand img{width:22px;height:22px;flex:none}
-.brand .sub{font-weight:400;color:var(--ink2);padding-left:9px;border-left:1px solid var(--line)}
-.nav-r{display:flex;align-items:center;gap:14px}
-.nav-r a.back{font-size:13.5px;color:var(--ink2)}
+html[data-theme="dark"] .brand img{border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}
+.brand .sub{font-weight:400;color:var(--ink2);padding-left:9px;border-left:1px solid var(--line-s)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.nav-r a.back{font-size:13.5px;color:var(--ink2);white-space:nowrap;margin-right:4px;transition:color .2s}
 .nav-r a.back:hover{color:var(--ink);text-decoration:none}
-.lang{display:flex;background:rgba(22,43,69,.07);border-radius:999px;padding:2px;font-size:12px}
-.lang button{border:0;background:none;padding:3px 10px;border-radius:999px;cursor:pointer;color:var(--ink2);font:inherit}
-.lang button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(22,34,56,.14)}
+.seg{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:var(--r-seg);background:var(--seg);border:1px solid var(--line)}
+.seg>button{display:inline-flex;align-items:center;justify-content:center;border:0;background:none;border-radius:var(--r-in);cursor:pointer;color:var(--ink2);font:inherit;transition:background-color .2s,color .2s,box-shadow .2s}
+.seg>button:hover{color:var(--ink)}
+.seg>button[aria-pressed="true"]{background:var(--seg-on);color:var(--ink);box-shadow:var(--seg-sh)}
+.lang{font-size:12px}
+.lang>button{height:26px;padding:0 9px;font-weight:500}
+.theme>button{width:28px;height:26px;padding:0}
+.theme svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 main{padding:52px 0 84px}
 .doc-head{margin-bottom:28px}
 .eyebrow{font-size:13px;font-weight:600;color:var(--blue);letter-spacing:.03em;margin-bottom:8px}
-h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.2;letter-spacing:-.02em}
-.meta{margin-top:10px;font-size:13.5px;color:var(--ink2)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);padding:34px 36px}
+h1{margin:0;font-size:clamp(28px,4vw,42px);line-height:1.2;letter-spacing:-.025em}
+.meta{margin-top:10px;font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh);padding:34px 36px}
 .card h2{margin:28px 0 10px;font-size:19px;line-height:1.35;padding-top:20px;border-top:1px solid var(--hair)}
 .card h2:first-child{margin-top:0;padding-top:0;border-top:0}
 .card p{margin:0 0 12px;color:var(--ink2)}
 .card ul{margin:0 0 14px;padding-left:20px;color:var(--ink2)}
 .card li{margin:6px 0}
+.card li::marker{color:var(--ink3)}
 .card b{color:var(--ink)}
-table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14.5px}
-th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--hair)}
-th{color:var(--ink);background:var(--inset);font-weight:600}
+.callout{background:var(--inset);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:14.5px;color:var(--ink2)}
+.tbl{margin:14px 0 18px;border:1px solid var(--line);border-radius:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+th{color:var(--ink);background:var(--inset);font-weight:600;font-size:13.5px;border-bottom-color:var(--line)}
 td{color:var(--ink2)}
-.callout{background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0;font-size:14.5px;color:var(--ink2)}
-.callout.warn{background:var(--red-bg);border-color:rgba(180,35,24,.22);color:#7a1a12}
+.callout.warn{background:var(--red-bg);border-color:var(--red-ln);color:var(--red-ink)}
 .callout.warn b{color:var(--red)}
 footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color:var(--ink2)}
 .foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
-.foot-links{display:flex;flex-wrap:wrap;gap:18px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}
 .foot-links a{color:var(--ink2)}
 .foot-links a:hover{color:var(--ink)}
 @media (max-width:640px){
   .wrap{padding:0 18px}
   .brand .sub{display:none}
   .card{padding:24px 20px}
+  .nav-r{gap:8px}
   table{font-size:13.5px}
+  th,td{padding:10px 11px}
+}
+@media (max-width:480px){
+  .theme>button:not([aria-pressed="true"]){display:none}
+}
+@media (max-width:400px){
+  .wrap{padding:0 16px}
+  .nav-r a.back{margin-right:0;font-size:13px}
+  .lang>button{padding:0 7px}
 }
 </style>
 </head>
@@ -77,9 +120,14 @@ footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color
     </a>
     <div class="nav-r">
       <a class="back" href="../" data-i18n="back">返回首页</a>
-      <div class="lang" role="group" aria-label="Language">
+      <div class="lang seg" role="group" aria-label="Language">
         <button type="button" data-lang="zh" aria-pressed="true">中</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="theme seg" role="group" aria-label="主题" id="themeSw">
+        <button type="button" data-theme-set="light" aria-pressed="true" title="浅色" aria-label="浅色"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.9"/><path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1.06 1.06M11.44 11.44l1.06 1.06M3.5 12.5l1.06-1.06M11.44 4.56l1.06-1.06"/></svg></button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" title="深色" aria-label="深色"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.4 9.6A5.6 5.6 0 0 1 6.4 2.6a5.6 5.6 0 1 0 7 7z"/></svg></button>
+        <button type="button" data-theme-set="system" aria-pressed="false" title="跟随系统" aria-label="跟随系统"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="2.6" width="12.4" height="8.4" rx="1.4"/><path d="M5.6 13.6h4.8M8 11v2.6"/></svg></button>
       </div>
     </div>
   </div>
@@ -95,7 +143,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color
 
     <article class="card" id="docZh">
       <h2>1. 押金规则总览</h2>
-      <table>
+      <div class="tbl"><table>
         <thead>
           <tr><th>方案类型</th><th>押金比例</th><th>押金退还条件</th></tr>
         </thead>
@@ -104,7 +152,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color
           <tr><td><b>Mac ＋ 标准席位组合</b></td><td>当期租金 30%（月 $45 / 季 $125 / 年 $464）</td><td>合规退订或到期停租后原路全额退还</td></tr>
           <tr><td><b>Mac ＋ 高级席位组合</b></td><td>当期租金 30%（月 $119 / 季 $349 / 年 $1,361）</td><td>合规退订或到期停租后原路全额退还</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h2>2. 取消续费与租金退款</h2>
       <ul>
@@ -129,7 +177,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color
 
     <article class="card" id="docEn" style="display:none">
       <h2>1. Security Deposit Summary</h2>
-      <table>
+      <div class="tbl"><table>
         <thead>
           <tr><th>Plan Type</th><th>Deposit</th><th>Refund Condition</th></tr>
         </thead>
@@ -138,7 +186,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color
           <tr><td><b>Mac + Standard Seat Bundle</b></td><td>30% of period rent ($45 / $125 / $464)</td><td>Full refund via original method upon compliant exit</td></tr>
           <tr><td><b>Mac + Premium Seat Bundle</b></td><td>30% of period rent ($119 / $349 / $1,361)</td><td>Full refund via original method upon compliant exit</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h2>2. Cancellation & Rent Refunds</h2>
       <ul>
@@ -188,7 +236,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color
       eye: "账单与售后 · Refund & Deposit Policy",
       title: "退款与押金政策",
       meta: "生效日期：2026 年 11 月 28 日 · 适用域名：mac.cloudborne.cn 与 console.mac.cloudborne.cn",
-      "foot.home": "首页", "foot.console": "控制台", "foot.terms": "服务条款", "foot.privacy": "隐私政策", "foot.refund": "退款与押金政策"
+      "foot.home": "首页", "foot.console": "控制台", "foot.terms": "服务条款", "foot.privacy": "隐私政策", "foot.refund": "退款与押金政策",
+      "theme.label": "外观主题", "theme.light": "浅色", "theme.dark": "深色", "theme.system": "跟随系统"
     },
     en: {
       pageTitle: "Refund & Deposit Policy | Cloudborne Mac Cloud",
@@ -196,7 +245,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color
       eye: "Billing & Refunds · Refund & Deposit Policy",
       title: "Refund & Deposit Policy",
       meta: "Effective Date: November 28, 2026 · Scope: mac.cloudborne.cn & console.mac.cloudborne.cn",
-      "foot.home": "Home", "foot.console": "Console", "foot.terms": "Terms", "foot.privacy": "Privacy", "foot.refund": "Refund & Deposit"
+      "foot.home": "Home", "foot.console": "Console", "foot.terms": "Terms", "foot.privacy": "Privacy", "foot.refund": "Refund & Deposit",
+      "theme.label": "Appearance", "theme.light": "Light", "theme.dark": "Dark", "theme.system": "System"
     }
   };
   const params = new URLSearchParams(location.search);
@@ -212,9 +262,42 @@ footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color
     document.getElementById("docZh").style.display = lang === "zh" ? "" : "none";
     document.getElementById("docEn").style.display = lang === "en" ? "" : "none";
     document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    const themeSw = document.getElementById("themeSw");
+    if (themeSw) {
+      themeSw.setAttribute("aria-label", t["theme.label"]);
+      themeSw.querySelectorAll("button").forEach((b) => { const v = t["theme." + b.dataset.themeSet]; b.title = v; b.setAttribute("aria-label", v); });
+    }
     try { localStorage.setItem("lang", lang); } catch {}
   }
   document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+
+  /* theme (light / dark / system), shared key with console */
+  const THEME_KEY = "cb-mac-theme", THEME_ORDER = ["light", "dark", "system"];
+  const root = document.documentElement;
+  const mqDark = matchMedia("(prefers-color-scheme: dark)"), mqNarrow = matchMedia("(max-width: 480px)");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const readTheme = () => { try { const m = localStorage.getItem(THEME_KEY); return THEME_ORDER.includes(m) ? m : "light"; } catch { return "light"; } };
+  let themeMode = readTheme();
+  function paintTheme() {
+    const th = themeMode === "system" ? (mqDark.matches ? "dark" : "light") : themeMode;
+    root.classList.add("no-tr");
+    root.dataset.theme = th;
+    root.dataset.themeMode = themeMode;
+    if (themeMeta) themeMeta.setAttribute("content", th === "dark" ? "#0b0d11" : "#f7f8fa");
+    document.querySelectorAll(".theme button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === themeMode)));
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-tr")));
+  }
+  document.querySelectorAll(".theme button").forEach((b) => b.addEventListener("click", () => {
+    let next = b.dataset.themeSet;
+    if (next === themeMode && mqNarrow.matches) next = THEME_ORDER[(THEME_ORDER.indexOf(themeMode) + 1) % THEME_ORDER.length];
+    themeMode = THEME_ORDER.includes(next) ? next : "light";
+    try { localStorage.setItem(THEME_KEY, themeMode); } catch {}
+    paintTheme();
+  }));
+  const onScheme = () => { if (themeMode === "system") paintTheme(); };
+  if (mqDark.addEventListener) mqDark.addEventListener("change", onScheme); else if (mqDark.addListener) mqDark.addListener(onScheme);
+  addEventListener("storage", (e) => { if (e.key === THEME_KEY) { themeMode = readTheme(); paintTheme(); } });
+  paintTheme();
   apply(lang);
 })();
 </script>
