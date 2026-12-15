@@ -4,15 +4,15 @@ Single static page (`index.html`, no build step, zero external assets) for renti
 
 - Chinese / English toggle (`?lang=zh|en`), USD / CNY display reference toggle (`?cur=usd|cny`, `1 USD ≈ ¥7.2` reference, console settles in USD), and Light / Dark / System theme shared with Console via `cb-mac-theme` (with View Transitions circular reveal).
 - All self-service plans require **$0 deposit** and settle online via `https://console.mac.cloudborne.cn/checkout` (Stripe Card & WeChat Pay, auto-allocation upon payment).
-- Pricing (`CATALOG` in `index.html`, USD excl. tax; quarterly -10% and yearly -20% discounts apply to Mac hardware only):
+- Pricing (`CATALOG` in `index.html`, USD excl. tax; quarterly -5% and yearly -8% discounts apply to plan rent, excluding optional cover):
   - **Personal Account** (dedicated Mac + isolated individual subscription + dedicated static IP; starts at Max):
-    - `personal_max` (5×): **$229/mo** ($657/qtr, $2,508/yr); optional Ban-Replacement Cover **+$60/mo** → **$289/mo** ($837/qtr, $3,228/yr)
-    - `personal_ultra` (20×): **$349/mo** ($1,017/qtr, $3,948/yr); optional Ban-Replacement Cover **+$110/mo** → **$459/mo** ($1,347/qtr, $5,268/yr)
+    - `personal_max` (5×): **$229/mo** ($653/qtr, $2,528/yr); optional Ban-Replacement Cover **+$60/mo** → **$289/mo** ($833/qtr, $3,248/yr)
+    - `personal_ultra` (20×): **$349/mo** ($995/qtr, $3,853/yr); optional Ban-Replacement Cover **+$110/mo** → **$459/mo** ($1,325/qtr, $5,173/yr)
   - **Team Seat**:
-    - `std_bundle`: **$149/mo** ($417/qtr, $1,548/yr)
-    - `prem_bundle`: **$398/mo** ($1,164/qtr, $4,536/yr)
+    - `std_bundle`: **$149/mo** ($425/qtr, $1,645/yr)
+    - `prem_bundle`: **$398/mo** ($1,134/qtr, $4,394/yr)
   - **Mac Only (Standard Pool — M4 / M6 16GB / 256GB)**:
-    - `mac_only`: **$99/mo** ($267/qtr, $948/yr)
+    - `mac_only`: **$99/mo** ($282/qtr, $1,093/yr)
 - Live standard-pool and per-spec ready inventory is fetched non-blockingly from `https://console.mac.cloudborne.cn/api/public/availability` (2.8s timeout, graceful fallback to `{ regions }` or static labels) and rendered across the hero cluster pill + popover, metric strip, SG / US region switcher, and multi-spec hardware matrix.
 - Highlights current connection stack (UU Remote, self-hosted Singapore RustDesk relay, on-demand zero-MITM multi-active OpenSSH jump gateway for Cursor / VS Code Remote-SSH & VNC-over-SSH) and enterprise bulk / formal invoicing / `$39/mo` bring-your-own-Mac colocation.
 - Legal pages live at `/terms/`, `/privacy/`, and `/refund/`.

@@ -1270,8 +1270,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
           </div>
           <div class="cyc-seg seg" role="radiogroup" aria-label="付款周期" id="cycSwitch">
             <button type="button" role="radio" aria-checked="true" data-c="m"><span data-i18n="cyc.m">月付</span></button>
-            <button type="button" role="radio" aria-checked="false" data-c="q"><span data-i18n="cyc.q">季付</span><em>−10%</em></button>
-            <button type="button" role="radio" aria-checked="false" data-c="y"><span data-i18n="cyc.y">年付</span><em>−20%</em></button>
+            <button type="button" role="radio" aria-checked="false" data-c="q"><span data-i18n="cyc.q">季付</span><em>−5%</em></button>
+            <button type="button" role="radio" aria-checked="false" data-c="y"><span data-i18n="cyc.y">年付</span><em>−8%</em></button>
           </div>
         </div>
       </div>
@@ -1398,7 +1398,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
             </div>
             <p class="pcard-sub" data-i18n="mac.sub">整台实体 Mac 归你使用，自由登录自有账号</p>
             <div class="pcard-price"><span class="cy" id="cy-mac">$</span><span class="n" id="price-mac">99</span><span class="per" id="per-mac">/ 月</span></div>
-            <div class="pcard-meta" id="meta-mac">免押金 · 季付 $267 / 年付 $948</div>
+            <div class="pcard-meta" id="meta-mac">免押金 · 季付 $282 / 年付 $1,093</div>
             <ul class="plist">
               <li data-i18n="feat.hw">M4 / M6 · 16GB · 256GB 实体独享</li>
               <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
@@ -1421,7 +1421,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       </div>
 
       <div class="pricing-foot rv">
-        <span id="pricingFootText" data-i18n="pricing.foot">全线 $0 押金 · 美元结算 · 季/年付折扣仅适用于 Mac 硬件</span>
+        <span id="pricingFootText" data-i18n="pricing.foot">全线 $0 押金 · 美元结算 · 季付 −5% / 年付 −8%（适用于套餐租金，不含换新险）</span>
         <div class="pricing-foot-links">
           <a class="lnk" href="#enterprise" data-i18n="svc.bulk">企业 5 台起 ›</a>
           <a class="lnk js-mail" data-mail="host" href="mailto:contact@cloudborne.cn" data-i18n="svc.host">自带 Mac 托管 $39/月 ›</a>
@@ -1868,13 +1868,13 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   const FX_CNY = 7.2;
 
   // Canonical plan pricing in USD (excl. tax, $0 deposit everywhere).
-  // Personal Account tiers start at Max and Ultra. Quarterly (-10%) and yearly (-20%) discounts apply to Mac hardware only.
+  // Personal Account tiers start at Max and Ultra. Quarterly (-5%) and yearly (-8%) discounts apply to plan rent (excluding cover).
   const CATALOG = {
-    mac_only:       { base: { m: 99,  q: 267,  y: 948  }, insMo: 0   },
-    personal_max:   { base: { m: 229, q: 657,  y: 2508 }, insMo: 60  },
-    personal_ultra: { base: { m: 349, q: 1017, y: 3948 }, insMo: 110 },
-    std_bundle:     { base: { m: 149, q: 417,  y: 1548 }, insMo: 0   },
-    prem_bundle:    { base: { m: 398, q: 1164, y: 4536 }, insMo: 0   },
+    mac_only:       { base: { m: 99,  q: 282,  y: 1093 }, insMo: 0   },
+    personal_max:   { base: { m: 229, q: 653,  y: 2528 }, insMo: 60  },
+    personal_ultra: { base: { m: 349, q: 995,  y: 3853 }, insMo: 110 },
+    std_bundle:     { base: { m: 149, q: 425,  y: 1645 }, insMo: 0   },
+    prem_bundle:    { base: { m: 398, q: 1134, y: 4394 }, insMo: 0   },
   };
   const MONTHS = { m: 1, q: 3, y: 12 };
   const CYCLE_QUERY = { m: "monthly", q: "quarterly", y: "yearly" };
@@ -1951,8 +1951,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "cta.order": "立即开通", "cta.waitlist": "候补登记",
       "cmp.title": "纯机器月租对比", "cmp.sub": "16GB · 256GB 实体整机",
       "cmp.us": "Cloudborne", "cmp.mo": "/月", "cmp.same": "同价", "cmp.more": "贵",
-      "pricing.foot": "全线 $0 押金 · 美元结算 · 季/年付折扣仅适用于 Mac 硬件",
-      "pricing.footCny": "全线 $0 押金 · 季/年付折扣仅适用于 Mac 硬件 · 人民币按 1 USD ≈ ¥7.2 参考（美元结算）",
+      "pricing.foot": "全线 $0 押金 · 美元结算 · 季付 −5% / 年付 −8%（适用于套餐租金，不含换新险）",
+      "pricing.footCny": "全线 $0 押金 · 季付 −5% / 年付 −8%（不含换新险）· 人民币按 1 USD ≈ ¥7.2 参考（美元结算）",
       "svc.bulk": "企业 5 台起 ›", "svc.host": "自带 Mac 托管 {p}/月 ›",
       "hwmat.eye": "SILICON FLEET · BARE METAL",
       "hwmat.title": "全系 Apple Silicon 实体机型",
@@ -2098,8 +2098,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "cta.order": "Deploy now", "cta.waitlist": "Join waitlist",
       "cmp.title": "Hardware-only monthly comparison", "cmp.sub": "16GB · 256GB dedicated host",
       "cmp.us": "Cloudborne", "cmp.mo": "/mo", "cmp.same": "same price", "cmp.more": "more",
-      "pricing.foot": "$0 deposit across all plans · Billed in USD · Term discounts apply to Mac hardware only",
-      "pricing.footCny": "$0 deposit · Term discounts apply to Mac hardware only · CNY ref 1 USD ≈ ¥7.2 (billed in USD)",
+      "pricing.foot": "$0 deposit across all plans · Billed in USD · Quarterly −5% / Yearly −8% on plan rent (excl. cover)",
+      "pricing.footCny": "$0 deposit · Quarterly −5% / Yearly −8% on plan rent (excl. cover) · CNY ref 1 USD ≈ ¥7.2 (billed in USD)",
       "svc.bulk": "Enterprise 5+ ›", "svc.host": "Host your own Mac ({p}/mo) ›",
       "hwmat.eye": "SILICON FLEET · BARE METAL",
       "hwmat.title": "Apple Silicon Bare-Metal Lineup",
@@ -2639,7 +2639,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   function renderPricing(t, animate) {
     const months = MONTHS[cycle];
     const perText = cycle === "m" ? t["per.m"] : t["per.eq"];
-    const saveUsd = cycle === "q" ? 30 : cycle === "y" ? 240 : 0;
+    const saveFor = (item) => Math.max(0, item.base.m * months - item.base[cycle]);
 
     if (cycSwitch) {
       cycSwitch.setAttribute("aria-label", t["cyc.label"]);
@@ -2692,7 +2692,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         metaEl.innerHTML = t[tplKey]
           .replace("{total}", fmtMoney(totalUsd))
           .replace("{ins}", fmtMoney(item.insMo))
-          .replace("{save}", fmtMoney(saveUsd));
+          .replace("{save}", fmtMoney(saveFor(item)));
       }
       const card = $("card-" + id);
       if (card) card.classList.toggle("insured", insured);
@@ -2719,7 +2719,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       if (metaEl) {
         metaEl.innerHTML = t["meta.team." + cycle]
           .replace("{total}", fmtMoney(totalUsd))
-          .replace("{save}", fmtMoney(saveUsd));
+          .replace("{save}", fmtMoney(saveFor(CATALOG[key])));
       }
     });
 
@@ -2736,7 +2736,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         .replace("{total}", fmtMoney(macTotalUsd))
         .replace("{q}", fmtMoney(CATALOG.mac_only.base.q))
         .replace("{y}", fmtMoney(CATALOG.mac_only.base.y))
-        .replace("{save}", fmtMoney(saveUsd));
+        .replace("{save}", fmtMoney(saveFor(CATALOG.mac_only)));
     }
 
     const footEl = $("pricingFootText");
