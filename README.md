@@ -1,12 +1,11 @@
 # Cloudborne Mac Cloud storefront (`mac.cloudborne.cn`)
 
-Single static page (`index.html`, no build step, zero external assets) for renting dedicated Apple Silicon Mac hosts (M4, M6, upgraded 24GB–32GB workstations, and flagship M4 Max 128GB/2TB) in Singapore and the United States, with Personal Account bundles (Pro / Max / Ultra + optional Ban-Replacement Cover), Claude Team seat bundles, pure hardware rentals, and enterprise bulk / colocation options.
+Single static page (`index.html`, no build step, zero external assets) for renting dedicated Apple Silicon Mac hosts (M4, M6, upgraded 24GB–32GB workstations, and flagship M4 Max 128GB/2TB) in Singapore and the United States, with Personal Account bundles (Max / Ultra + optional Ban-Replacement Cover), Claude Team seat bundles, pure hardware rentals, and enterprise bulk / colocation options.
 
 - Chinese / English toggle (`?lang=zh|en`), USD / CNY display reference toggle (`?cur=usd|cny`, `1 USD ≈ ¥7.2` reference, console settles in USD), and Light / Dark / System theme shared with Console via `cb-mac-theme` (with View Transitions circular reveal).
 - All self-service plans require **$0 deposit** and settle online via `https://console.mac.cloudborne.cn/checkout` (Stripe Card & WeChat Pay, auto-allocation upon payment).
 - Pricing (`CATALOG` in `index.html`, USD excl. tax; quarterly -10% and yearly -20% discounts apply to Mac hardware only):
-  - **Personal Account** (dedicated Mac + isolated individual subscription + dedicated static IP):
-    - `personal_pro`: **$129/mo** ($357/qtr, $1,308/yr); optional Ban-Replacement Cover **+$20/mo** → **$149/mo** ($417/qtr, $1,548/yr)
+  - **Personal Account** (dedicated Mac + isolated individual subscription + dedicated static IP; starts at Max):
     - `personal_max` (5×): **$229/mo** ($657/qtr, $2,508/yr); optional Ban-Replacement Cover **+$60/mo** → **$289/mo** ($837/qtr, $3,228/yr)
     - `personal_ultra` (20×): **$349/mo** ($1,017/qtr, $3,948/yr); optional Ban-Replacement Cover **+$110/mo** → **$459/mo** ($1,347/qtr, $5,268/yr)
   - **Team Seat**:

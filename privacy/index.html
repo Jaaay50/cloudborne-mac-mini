@@ -5,40 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>隐私政策与数据边界 | Cloudborne Mac Cloud</title>
 <meta name="description" content="Cloudborne Mac Cloud 隐私政策、巡检采集边界、凭据加密存储与退租整机抹盘说明。">
-<meta name="theme-color" content="#f7f8fa">
+<meta name="theme-color" content="#fbfbfd">
 <link rel="icon" href="../assets/cloudborne-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script>
 /* Theme bootstrap (shared with console): runs before first paint to avoid FOUC. */
-(function(){var d=document.documentElement,m=null;try{m=localStorage.getItem("cb-mac-theme")}catch(e){}if(m!=="dark"&&m!=="system")m="light";var t=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;d.setAttribute("data-theme",t);d.setAttribute("data-theme-mode",m);var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute("content",t==="dark"?"#0b0d11":"#f7f8fa")})();
+(function(){var d=document.documentElement,m=null;try{m=localStorage.getItem("cb-mac-theme")}catch(e){}if(m!=="dark"&&m!=="system")m="light";var t=m==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;d.setAttribute("data-theme",t);d.setAttribute("data-theme-mode",m);var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute("content",t==="dark"?"#06080c":"#fbfbfd")})();
 </script>
 <style>
 :root{
   color-scheme:light;
-  --bg:#f7f8fa; --inset:#f0f2f6; --card:#ffffff; --raise:#ffffff;
-  --line:rgba(15,23,42,.09); --hair:rgba(15,23,42,.06); --line-s:rgba(15,23,42,.15);
-  --ink:#0f172a; --ink2:#475569; --mut:#64748b; --ink3:#94a3b8;
-  --blue:#0a66e0; --blue-h:#0855be;
-  --green:#15803d; --green-bg:#ecf8f0; --green-ln:rgba(21,128,61,.22); --green-ink:#14532d;
+  --bg:#fbfbfd; --inset:#f2f4f8; --card:#ffffff; --raise:#ffffff;
+  --line:rgba(15,23,42,.085); --hair:rgba(15,23,42,.055); --line-s:rgba(15,23,42,.15);
+  --ink:#0a0c10; --ink2:#4a5568; --mut:#64748b; --ink3:#7c879b;
+  --blue:#0066e5; --blue-h:#0052ba;
+  --green:#147a3a; --green-bg:#ecf8f0; --green-ln:rgba(22,163,74,.22); --green-ink:#14532d;
   --red:#b42318; --red-bg:#fdeeec; --red-ln:rgba(180,35,24,.22); --red-ink:#7a1a12;
-  --seg:#eef0f4; --seg-on:#ffffff; --seg-sh:0 1px 2px rgba(15,23,42,.08),0 0 0 .5px rgba(15,23,42,.08);
-  --nav-bg:rgba(255,255,255,.8);
-  --sh:0 1px 2px rgba(15,23,42,.04),0 10px 28px -16px rgba(15,23,42,.14);
-  --r-seg:8px; --r-in:6px; --r-card:14px;
+  --seg:#eceff5; --seg-on:#ffffff; --seg-sh:0 1px 2px rgba(15,23,42,.08),0 0 0 .5px rgba(15,23,42,.08);
+  --nav-bg:rgba(251,251,253,.80);
+  --sh:0 1px 2px rgba(15,23,42,.03),0 12px 30px -16px rgba(15,23,42,.12);
+  --r-seg:9px; --r-in:6px; --r-card:18px;
   --font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Segoe UI","Helvetica Neue",Arial,sans-serif;
   --wrap:920px; --nav:56px;
 }
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#0b0d11; --inset:#0e1118; --card:#12161f; --raise:#171c28;
+  --bg:#06080c; --inset:#0a0e16; --card:#0d111a; --raise:#141a28;
   --line:rgba(255,255,255,.08); --hair:rgba(255,255,255,.05); --line-s:rgba(255,255,255,.16);
-  --ink:#eef2f7; --ink2:#94a3b8; --mut:#64748b; --ink3:#64748b;
-  --blue:#3b82f6; --blue-h:#60a5fa;
+  --ink:#f5f7fb; --ink2:#94a1b7; --mut:#627087; --ink3:#627087;
+  --blue:#60a5fa; --blue-h:#93c5fd;
   --green:#4ade80; --green-bg:rgba(34,197,94,.08); --green-ln:rgba(74,222,128,.24); --green-ink:#bbf7d0;
   --red:#f87171; --red-bg:rgba(248,113,113,.08); --red-ln:rgba(248,113,113,.28); --red-ink:#fecaca;
-  --seg:#0e1118; --seg-on:#1f2533; --seg-sh:0 1px 2px rgba(0,0,0,.45),0 0 0 .5px rgba(255,255,255,.08);
-  --nav-bg:rgba(11,13,17,.78);
-  --sh:0 1px 2px rgba(0,0,0,.3),0 12px 30px -18px rgba(0,0,0,.7);
+  --seg:#0c1018; --seg-on:#1a2233; --seg-sh:0 1px 2px rgba(0,0,0,.55),0 0 0 .5px rgba(255,255,255,.10);
+  --nav-bg:rgba(6,8,12,.78);
+  --sh:0 1px 2px rgba(0,0,0,.35),0 14px 32px -16px rgba(0,0,0,.75);
 }
 *{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
@@ -267,7 +267,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 42px;font-size:13px;color
     root.classList.add("no-tr");
     root.dataset.theme = th;
     root.dataset.themeMode = themeMode;
-    if (themeMeta) themeMeta.setAttribute("content", th === "dark" ? "#0b0d11" : "#f7f8fa");
+    if (themeMeta) themeMeta.setAttribute("content", th === "dark" ? "#06080c" : "#fbfbfd");
     document.querySelectorAll(".theme button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeSet === themeMode)));
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("no-tr")));
   }
