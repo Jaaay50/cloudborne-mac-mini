@@ -18,7 +18,7 @@ Single static page (`index.html`, no build step, zero external assets) for renti
 - Legal pages live at `/terms/`, `/privacy/`, and `/refund/`.
 - Unlisted private page `split/index.html` remains unlinked and `noindex`.
 - Preview: open `index.html` directly or run `python3 -m http.server` in this folder.
-- Deploy: GitHub Pages from `Jaaay50/cloudborne-mac-mini` `main` root (`CNAME` → `mac.cloudborne.cn`). **Order dependency**: deploy `cloudborne-mac-console` (`v0.11.2+` with spec-level `/api/public/availability`) to SG2 before or together with pushing this storefront to `main`.
+- Deploy: GitHub Pages from `Jaaay50/cloudborne-mac-mini` `main` root (`CNAME` → `mac.cloudborne.cn`). **Order dependency**: deploy `cloudborne-mac-console` (`v0.11.4+` with retired `PERSONAL_PRO`, `-5%/-8%` full-rent term discounts, and spec-level `/api/public/availability`) to SG2 before or together with pushing this storefront to `main`.
 
 ## Acceptance before and after a push
 
