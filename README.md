@@ -4,21 +4,21 @@ Single static page (`index.html`, no build step, zero external assets) for renti
 
 - Chinese / English toggle (`?lang=zh|en`), USD / CNY display reference toggle (`?cur=usd|cny`, `1 USD ≈ ¥7.2` reference, console settles in USD), and Light / Dark / System theme shared with Console via `cb-mac-theme` (with View Transitions circular reveal).
 - All self-service plans require **$0 deposit** and settle online via `https://console.mac.cloudborne.cn/checkout` (Stripe Card & WeChat Pay, auto-allocation upon payment).
-- Pricing (`CATALOG` in `index.html`, USD excl. tax; quarterly -5% and yearly -8% discounts apply to plan rent, excluding optional cover):
+- Pricing (`CATALOG` in `index.html`, USD excl. tax; quarterly -8% and yearly -20% discounts apply to plan rent, excluding optional cover; defaults to Yearly + Cover ON on Personal plans):
   - **Personal Account** (dedicated Mac + isolated individual subscription + dedicated static IP; starts at Max):
-    - `personal_max` (5×): **$229/mo** ($653/qtr, $2,528/yr); optional Ban-Replacement Cover **+$60/mo** → **$289/mo** ($833/qtr, $3,248/yr)
-    - `personal_ultra` (20×): **$349/mo** ($995/qtr, $3,853/yr); optional Ban-Replacement Cover **+$110/mo** → **$459/mo** ($1,325/qtr, $5,173/yr)
+    - `personal_max` (5×): **$229/mo** ($632/qtr, $2,198/yr); optional Ban-Replacement Cover **+$60/mo** → **$289/mo** ($812/qtr, $2,918/yr)
+    - `personal_ultra` (20×): **$349/mo** ($963/qtr, $3,350/yr); optional Ban-Replacement Cover **+$110/mo** → **$459/mo** ($1,293/qtr, $4,670/yr)
   - **Team Seat**:
-    - `std_bundle`: **$149/mo** ($425/qtr, $1,645/yr)
-    - `prem_bundle`: **$398/mo** ($1,134/qtr, $4,394/yr)
+    - `std_bundle`: **$149/mo** ($411/qtr, $1,430/yr)
+    - `prem_bundle`: **$398/mo** ($1,098/qtr, $3,821/yr)
   - **Mac Only (Standard Pool — M4 / M6 16GB / 256GB)**:
-    - `mac_only`: **$99/mo** ($282/qtr, $1,093/yr)
+    - `mac_only`: **$99/mo** ($273/qtr, $950/yr)
 - Live standard-pool and per-spec ready inventory is fetched non-blockingly from `https://console.mac.cloudborne.cn/api/public/availability` (2.8s timeout, graceful fallback to `{ regions }` or static labels) and rendered across the hero cluster pill + popover, metric strip, SG / US region switcher, and multi-spec hardware matrix.
 - Highlights current connection stack (UU Remote, self-hosted Singapore RustDesk relay, on-demand zero-MITM multi-active OpenSSH jump gateway for Cursor / VS Code Remote-SSH & VNC-over-SSH) and enterprise bulk / formal invoicing / `$39/mo` bring-your-own-Mac colocation.
 - Legal pages live at `/terms/`, `/privacy/`, and `/refund/`.
 - Unlisted private page `split/index.html` remains unlinked and `noindex`.
 - Preview: open `index.html` directly or run `python3 -m http.server` in this folder.
-- Deploy: GitHub Pages from `Jaaay50/cloudborne-mac-mini` `main` root (`CNAME` → `mac.cloudborne.cn`). **Order dependency**: deploy `cloudborne-mac-console` (`v0.11.4+` with retired `PERSONAL_PRO`, `-5%/-8%` full-rent term discounts, and spec-level `/api/public/availability`) to SG2 before or together with pushing this storefront to `main`.
+- Deploy: GitHub Pages from `Jaaay50/cloudborne-mac-mini` `main` root (`CNAME` → `mac.cloudborne.cn`). **Order dependency**: deploy `cloudborne-mac-console` (`v0.11.5+` with retired `PERSONAL_PRO`, `-8%/-20%` full-rent term discounts, and spec-level `/api/public/availability`) to SG2 before or together with pushing this storefront to `main`.
 
 ## Acceptance before and after a push
 

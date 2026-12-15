@@ -250,21 +250,30 @@ section{scroll-margin-top:calc(var(--nav) + 12px)}
 
 /* ---------- buttons ---------- */
 .btn{
+  position:relative;overflow:hidden;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   height:46px;padding:0 24px;border-radius:var(--r-btn);border:1px solid transparent;
   background:var(--cta);color:var(--cta-ink);font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer;
   box-shadow:0 1px 2px rgba(10,12,16,.14),inset 0 1px 0 rgba(255,255,255,.14);
-  transition:background-color .18s,border-color .18s,transform .18s var(--ease),box-shadow .24s;
+  transition:background-color .18s,border-color .18s,transform .22s var(--spring),box-shadow .26s var(--ease);
 }
-.btn:hover{background:var(--cta-h);box-shadow:0 10px 26px -10px rgba(10,12,16,.40)}
+.btn::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(120px circle at var(--bx,50%) var(--by,50%),rgba(255,255,255,.22),transparent 70%);
+  transition:opacity .26s var(--ease);
+}
+.btn:hover{background:var(--cta-h);transform:translateY(-1px);box-shadow:0 12px 28px -10px rgba(10,12,16,.42)}
+.btn:hover::before{opacity:1}
 .btn:active{transform:scale(.975)}
-.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s var(--ease)}
-.btn:hover svg.arr{transform:translateX(3px)}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .24s var(--spring)}
+.btn:hover svg.arr{transform:translateX(3.5px)}
 .btn.sm{height:34px;padding:0 14px;font-size:13px}
 .btn.alt{background:var(--raise);color:var(--ink);border-color:var(--line-s);box-shadow:0 1px 2px rgba(15,23,42,.04),inset 0 1px 0 var(--rim)}
+.btn.alt::before{background:radial-gradient(120px circle at var(--bx,50%) var(--by,50%),var(--accent-soft),transparent 70%)}
 .btn.alt:hover{background:var(--surf);border-color:var(--ink3);box-shadow:0 8px 20px -12px rgba(15,23,42,.20)}
-.btn.luminous{background:#ffffff;color:#090c12;box-shadow:0 2px 12px -4px rgba(255,255,255,.32)}
-.btn.luminous:hover{background:#e6edf7;box-shadow:0 10px 28px -10px rgba(147,197,253,.42)}
+.btn.luminous{background:#ffffff;color:#090c12;box-shadow:0 2px 14px -4px rgba(255,255,255,.36)}
+.btn.luminous::before{background:radial-gradient(130px circle at var(--bx,50%) var(--by,50%),rgba(0,102,229,.16),transparent 70%)}
+.btn.luminous:hover{background:#eef4ff;box-shadow:0 12px 30px -10px rgba(147,197,253,.48)}
 .btn.block{width:100%}
 .lnk{color:var(--accent);font-size:14px;font-weight:500;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .lnk:hover{text-decoration:underline;text-underline-offset:3px}
@@ -350,7 +359,9 @@ html[data-theme="dark"] .brand img{border-radius:5px;box-shadow:0 0 0 1px rgba(2
 .hero-aura{
   position:absolute;left:50%;top:-180px;width:min(1080px,140vw);height:560px;transform:translateX(-50%);
   background:radial-gradient(ellipse at center,var(--glow),transparent 68%);pointer-events:none;z-index:0;
+  animation:auraBreath 9s ease-in-out infinite alternate;
 }
+@keyframes auraBreath{0%{opacity:.78;transform:translateX(-50%) scale(1)}100%{opacity:1;transform:translateX(-50%) scale(1.06)}}
 
 /* live cluster pill + hover popover */
 .cluster-anchor{position:relative;display:inline-flex;justify-content:center}
@@ -400,9 +411,15 @@ html[data-theme="dark"] .brand img{border-radius:5px;box-shadow:0 0 0 1px rgba(2
 .stage-glow{
   position:absolute;left:50%;top:-34%;width:min(1040px,134vw);height:148%;
   transform:translateX(-50%);background:radial-gradient(closest-side,var(--glow),transparent 70%);pointer-events:none;
+  animation:auraBreath 11s ease-in-out infinite alternate-reverse;
 }
+.dev-float{
+  position:relative;width:min(458px,80vw);margin:0 auto;will-change:transform;
+  animation:devFloat 6.8s ease-in-out infinite;
+}
+@keyframes devFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-7px,0)}}
 .dev{
-  position:relative;width:min(458px,80vw);margin:0 auto;
+  position:relative;width:100%;margin:0 auto;
   transform-style:preserve-3d;will-change:transform;
   transition:transform .45s var(--ease);
 }
@@ -438,7 +455,9 @@ html[data-theme="dark"] .dev .refl{opacity:.09}
   padding:18px 20px;text-align:left;position:relative;
   border-right:1px solid var(--hair);
   display:flex;flex-direction:column;gap:7px;
+  transition:background-color .22s var(--ease);
 }
+.hmetric:hover{background:var(--surf)}
 .hmetric:last-child{border-right:0}
 .hmetric-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .hmetric-k{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink3);letter-spacing:.05em;text-transform:uppercase}
@@ -468,16 +487,16 @@ html[data-theme="dark"] .dev .refl{opacity:.09}
 .head p{margin-top:13px;font-size:16.5px;color:var(--ink2);line-height:1.62}
 
 /* ---------- 2. pricing & configurator deck ---------- */
-.pricing-stage{max-width:960px;margin:40px auto 0}
+.pricing-stage{max-width:960px;margin:30px auto 0}
 .mode-wrap{display:flex;justify-content:center}
 .mode-seg{padding:4px;border-radius:999px;background:var(--seg);box-shadow:inset 0 1px 2px rgba(15,23,42,.05)}
 .mode-seg .seg-thumb{top:4px;bottom:4px;border-radius:999px}
-.mode-seg>button{height:40px;padding:0 24px;border-radius:999px;font-size:14.5px}
+.mode-seg>button{height:38px;padding:0 24px;border-radius:999px;font-size:14.5px}
 .mode-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
 .controls{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
-  margin-top:24px;padding:10px 12px;border-radius:16px;
+  margin-top:18px;padding:9px 11px;border-radius:16px;
   background:var(--card-grad);border:1px solid var(--line);box-shadow:var(--sh);
 }
 .controls-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -491,50 +510,199 @@ html[data-theme="dark"] .dev .refl{opacity:.09}
 .stock-tag i{width:5px;height:5px;border-radius:50%;background:currentColor}
 .cyc-seg>button{height:36px;padding:0 13px;font-size:13px}
 .cyc-seg>button em{font-style:normal;font-size:11px;font-weight:650;color:var(--green)}
+.cyc-seg>button em.em-best{
+  position:relative;overflow:hidden;display:inline-flex;align-items:center;
+  padding:1.5px 7px;border-radius:999px;font-size:11px;font-weight:700;
+  background:var(--green-bg);color:var(--green);border:1px solid var(--green-ln);
+  transition:background-color .24s var(--ease),color .24s var(--ease),border-color .24s var(--ease),box-shadow .24s var(--ease),transform .24s var(--spring);
+}
+.cyc-seg>button em.em-best::after{
+  content:"";position:absolute;inset:0;transform:translateX(-120%) skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  animation:badgeSheen 3.8s ease-in-out infinite;
+}
+.cyc-seg>button[aria-checked="true"] em.em-best{
+  background:var(--green);color:#fff;border-color:transparent;
+  box-shadow:0 3px 10px -2px rgba(20,122,58,.42);transform:scale(1.04);
+}
+html[data-theme="dark"] .cyc-seg>button[aria-checked="true"] em.em-best{
+  background:#22c55e;color:#052e16;box-shadow:0 3px 12px -2px rgba(34,197,94,.45);
+}
+@keyframes badgeSheen{0%,55%{transform:translateX(-130%) skewX(-18deg)}85%,100%{transform:translateX(150%) skewX(-18deg)}}
 .cur-inline>button{height:36px;padding:0 11px;font-size:12.5px}
 
-/* ---------- insurance toggle bar ---------- */
+/* ---------- contextual savings & cover guidance strip ---------- */
+.deal-strip{
+  margin-top:12px;padding:11px 16px;border-radius:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums;
+  border:1px solid var(--green-ln);
+  background:linear-gradient(95deg,var(--green-bg) 0%,var(--card) 68%);
+  color:var(--ink);box-shadow:var(--sh);
+  transition:border-color .28s var(--ease),background .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease);
+}
+.deal-strip.nudge-yearly{
+  border-color:var(--green-ln);
+  background:linear-gradient(95deg,rgba(22,163,74,.13) 0%,var(--card) 72%);
+}
+.deal-strip.nudge-ins{
+  border-color:var(--amber-ln);
+  background:linear-gradient(95deg,var(--amber-bg) 0%,var(--card) 72%);
+}
+.deal-strip.confirmed{
+  border-color:var(--accent-ln);
+  background:linear-gradient(95deg,var(--green-bg) 0%,var(--accent-soft) 45%,var(--card) 82%);
+}
+.deal-strip.pop-pulse{animation:stripPulse .52s var(--ease)}
+@keyframes stripPulse{0%{transform:scale(.992);opacity:.78}50%{transform:scale(1.006)}100%{transform:none;opacity:1}}
+.deal-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.deal-ico{
+  width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;
+  background:var(--green-bg);color:var(--green);border:1px solid var(--green-ln);
+}
+.deal-strip.nudge-ins .deal-ico{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-ln)}
+.deal-strip.confirmed .deal-ico{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-ln)}
+.deal-ico svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.deal-text{min-width:0;color:var(--ink2)}
+.deal-text b{color:var(--ink);font-weight:650}
+.deal-text .hl-g{color:var(--green);font-weight:650}
+.deal-text .hl-a{color:var(--accent);font-weight:650}
+.deal-act{
+  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:999px;
+  border:1px solid transparent;font-size:12.5px;font-weight:650;cursor:pointer;white-space:nowrap;flex:none;
+  background:var(--green);color:#fff;
+  box-shadow:0 4px 12px -4px rgba(20,122,58,.45);
+  transition:transform .2s var(--spring),background-color .18s,box-shadow .2s;
+}
+html[data-theme="dark"] .deal-act{background:#22c55e;color:#052e16}
+.deal-act:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 6px 16px -4px rgba(20,122,58,.52)}
+.deal-act:active{transform:scale(.97)}
+.deal-strip.nudge-ins .deal-act{background:var(--accent);color:#fff;box-shadow:0 4px 12px -4px rgba(0,102,229,.45)}
+html[data-theme="dark"] .deal-strip.nudge-ins .deal-act{background:#2563eb;color:#fff}
+.deal-strip.confirmed .deal-act{display:none}
+.deal-act svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--spring)}
+.deal-act:hover svg{transform:translateX(2.5px)}
+
+/* ---------- insurance toggle bar (Shield Card) ---------- */
 .ins-bar{
-  margin-top:16px;padding:16px 22px;border-radius:18px;
-  display:flex;align-items:center;justify-content:space-between;gap:18px;
-  cursor:pointer;user-select:none;
+  margin-top:12px;padding:15px 20px;border-radius:18px;
+  display:flex;flex-direction:column;gap:10px;
+  cursor:pointer;user-select:none;overflow:hidden;
 }
 .ins-bar:hover{border-color:var(--line-s)}
 .ins-bar.on{
   border-color:var(--accent-ln);
-  background:linear-gradient(95deg,var(--accent-soft),var(--card) 58%);
-  box-shadow:0 4px 20px -8px rgba(0,102,229,.22),var(--sh);
+  background:linear-gradient(100deg,var(--accent-soft) 0%,var(--card) 58%);
+  box-shadow:0 0 0 1px var(--accent-soft),0 10px 30px -14px rgba(0,102,229,.28),var(--sh);
 }
+.ins-bar.off-warn{
+  border-color:var(--amber-ln);
+  background:linear-gradient(100deg,var(--amber-bg) 0%,var(--card) 56%);
+}
+.ins-bar.shield-burst::before{opacity:1}
+.ins-bar .ins-sweep{
+  position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;
+  background:linear-gradient(105deg,transparent 25%,rgba(96,165,250,.22) 50%,transparent 75%);
+  transform:translateX(-100%);
+}
+.ins-bar.shield-burst .ins-sweep{animation:shieldSweep .72s var(--ease)}
+@keyframes shieldSweep{0%{opacity:1;transform:translateX(-100%)}100%{opacity:0;transform:translateX(120%)}}
+.ins-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .ins-left{display:flex;align-items:center;gap:14px;min-width:0}
 .ins-ico{
-  width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;
+  position:relative;width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;
   background:var(--surf);color:var(--ink);border:1px solid var(--line);
-  transition:background-color .22s,color .22s,border-color .22s,transform .24s var(--spring),box-shadow .24s;
+  transition:background-color .24s,color .24s,border-color .24s,transform .32s var(--spring),box-shadow .28s;
 }
-.ins-bar.on .ins-ico{background:var(--accent);color:#fff;border-color:transparent;transform:scale(1.05);box-shadow:0 6px 18px -6px rgba(0,102,229,.55)}
-.ins-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ins-title{font-size:15px;font-weight:650;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ins-badge{font-size:11.5px;font-weight:650;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-variant-numeric:tabular-nums}
-.ins-desc{font-size:13.5px;color:var(--ink2);margin-top:2px;line-height:1.45}
+.ins-bar.on .ins-ico{
+  background:linear-gradient(145deg,#1d7ef7 0%,#0052ba 100%);color:#fff;border-color:transparent;
+  transform:scale(1.04);box-shadow:0 8px 20px -6px rgba(0,102,229,.58);
+}
+.ins-bar.off-warn .ins-ico{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-ln)}
+.ins-bar.on .ins-ico::after{
+  content:"";position:absolute;inset:-4px;border-radius:16px;border:1.5px solid var(--accent-ln);
+  opacity:0;pointer-events:none;
+}
+.ins-bar.shield-burst .ins-ico::after{animation:icoRing .68s var(--ease)}
+@keyframes icoRing{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.24)}}
+.ins-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.ins-bar.shield-burst .ins-check-path{
+  stroke-dasharray:18;stroke-dashoffset:18;
+  animation:checkDraw .42s .08s var(--ease) forwards;
+}
+@keyframes checkDraw{to{stroke-dashoffset:0}}
+.ins-title{font-size:15.5px;font-weight:660;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ins-rec{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.01em;
+  background:var(--cta);color:var(--cta-ink);
+}
+.ins-bar.on .ins-rec{background:var(--accent);color:#fff}
+html[data-theme="dark"] .ins-bar.on .ins-rec{background:#2563eb;color:#fff}
+.ins-badge{
+  font-size:11.5px;font-weight:650;padding:2px 9px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent);font-variant-numeric:tabular-nums;
+  border:1px solid transparent;transition:all .22s var(--ease);
+}
+.ins-bar.on .ins-badge{background:var(--green-bg);color:var(--green);border-color:var(--green-ln)}
+.ins-bar.off-warn .ins-badge{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-ln)}
+.ins-desc{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.48}
+.ins-bar.off-warn .ins-desc{color:var(--amber)}
+.ins-right{display:flex;align-items:center;gap:10px;flex:none}
+.ins-state-txt{font-size:12.5px;font-weight:650;color:var(--ink3);white-space:nowrap;transition:color .2s}
+.ins-bar.on .ins-state-txt{color:var(--accent)}
+.ins-bar.off-warn .ins-state-txt{color:var(--amber)}
+.ins-perks{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;
+  padding-top:10px;border-top:1px solid var(--hair);
+}
+.ins-perk{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:550;color:var(--ink2);
+  padding:3px 10px;border-radius:999px;background:var(--surf);border:1px solid var(--hair);
+  transition:background-color .22s,border-color .22s,color .22s;
+}
+.ins-perk i{width:5px;height:5px;border-radius:50%;background:var(--ink3);transition:background-color .22s}
+.ins-bar.on .ins-perk{background:var(--card);border-color:var(--accent-ln);color:var(--ink)}
+.ins-bar.on .ins-perk i{background:var(--accent)}
 .switch-btn{
-  position:relative;width:48px;height:28px;border-radius:999px;border:0;padding:0;flex:none;
-  background:var(--bar);cursor:pointer;transition:background-color .22s var(--ease);
+  position:relative;width:50px;height:28px;border-radius:999px;border:0;padding:0;flex:none;
+  background:var(--bar);cursor:pointer;transition:background-color .24s var(--ease),box-shadow .24s;
 }
 .switch-btn::after{
   content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
-  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.24);transition:transform .28s var(--spring);
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.24);transition:transform .32s var(--spring);
 }
-.switch-btn[aria-checked="true"]{background:var(--accent)}
-.switch-btn[aria-checked="true"]::after{transform:translateX(20px)}
+.switch-btn[aria-checked="true"]{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.switch-btn[aria-checked="true"]::after{transform:translateX(22px)}
 
 /* ---------- flagship 2-column plan cards ---------- */
-.panel{margin-top:18px}
+.panel{margin-top:16px}
 .panel[hidden]{display:none}
+.panel.entering .ins-bar,.panel.entering .pcard,.panel.entering .mac-flagship,.panel.entering .cmp{
+  animation:panelCardIn .46s var(--ease) backwards;
+  animation-delay:calc(var(--stagger,0) * 65ms);
+}
+@keyframes panelCardIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.986)}to{opacity:1;transform:none}}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 
-.pcard{padding:34px 32px 30px;display:flex;flex-direction:column}
-.pcard:hover{transform:translateY(-3px);border-color:var(--line-s);box-shadow:var(--sh-hover)}
+.pcard{padding:28px 30px 26px;display:flex;flex-direction:column;overflow:hidden}
+.pcard:hover{transform:translateY(-4px);border-color:var(--line-s);box-shadow:var(--sh-hover)}
 .pcard.insured{border-color:var(--accent-ln);box-shadow:0 0 0 1px var(--accent-ln),var(--sh-lg)}
+.card-fx{
+  position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;
+  transform:translateX(-115%) skewX(-16deg);
+}
+.pcard.sweep-save .card-fx{
+  background:linear-gradient(90deg,transparent,rgba(34,197,94,.16),transparent);
+  animation:cardSweep .72s var(--ease);
+}
+.pcard.flagship.sweep-save .card-fx{
+  background:linear-gradient(90deg,transparent,rgba(74,222,128,.16),transparent);
+}
+.pcard.sweep-ins .card-fx{
+  background:linear-gradient(90deg,transparent,rgba(59,130,246,.20),transparent);
+  animation:cardSweep .72s var(--ease);
+}
+@keyframes cardSweep{0%{opacity:1;transform:translateX(-115%) skewX(-16deg)}100%{opacity:0;transform:translateX(125%) skewX(-16deg)}}
 
 /* Flagship Obsidian Titanium Card (Ultra) */
 .pcard.flagship{
@@ -562,6 +730,10 @@ html[data-theme="dark"] .dev .refl{opacity:.09}
 .pcard.flagship .pcard-meta b{color:#fff}
 .pcard.flagship .pcard-meta .hl-ins{color:#93c5fd}
 .pcard.flagship .pcard-meta .hl-save{color:#4ade80}
+.pcard.flagship .orig-price{color:var(--mono-ink3)}
+.pcard.flagship .save-pill{background:rgba(74,222,128,.16);color:#4ade80;border-color:rgba(74,222,128,.32)}
+.pcard.flagship .ins-quick-btn{background:rgba(96,165,250,.14);color:#93c5fd;border-color:rgba(96,165,250,.32)}
+.pcard.flagship .ins-quick-btn:hover{background:rgba(96,165,250,.24)}
 .pcard.flagship .ptag{background:rgba(255,255,255,.11);color:#f5f7fb;border:1px solid rgba(255,255,255,.16)}
 .pcard.flagship .plist li{color:#e8eef8}
 .pcard.flagship .plist li::before{background:#93c5fd}
@@ -581,22 +753,52 @@ html[data-theme="dark"] .dev .refl{opacity:.09}
 }
 .pcard.pop .ptag{background:var(--cta);color:var(--cta-ink);border-color:transparent}
 .pcard-sub{font-size:14.5px;color:var(--ink2);margin-top:8px;line-height:1.5}
-.pcard-price{display:flex;align-items:baseline;gap:4px;margin-top:26px;font-variant-numeric:tabular-nums}
+.pcard-price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pcard-price{display:flex;align-items:baseline;gap:4px;font-variant-numeric:tabular-nums}
 .pcard-price .cy{font-size:22px;font-weight:550;color:var(--ink2)}
-.pcard-price .n{font-size:54px;font-weight:680;letter-spacing:-.04em;line-height:1}
+.pcard-price .n{
+  font-size:54px;font-weight:680;letter-spacing:-.04em;line-height:1;display:inline-block;
+  transition:color .24s var(--ease);
+}
 .pcard-price .per{font-size:14.5px;color:var(--ink2);margin-left:4px}
-.pcard-price .n.flip{animation:flip .3s var(--ease)}
-@keyframes flip{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+.orig-price{
+  font-size:16px;font-weight:520;color:var(--ink3);text-decoration:line-through;text-decoration-thickness:1.5px;
+  margin-left:8px;opacity:.85;font-variant-numeric:tabular-nums;
+  transition:opacity .24s var(--ease),transform .24s var(--ease);
+}
+.orig-price:empty{display:none}
+.save-pill{
+  display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;
+  font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;
+  background:var(--green-bg);color:var(--green);border:1px solid var(--green-ln);
+  transition:transform .28s var(--spring),opacity .22s;
+}
+.save-pill:empty{display:none}
+.save-pill.pop{animation:pillPop .42s var(--spring)}
+@keyframes pillPop{0%{transform:scale(.82);opacity:.4}65%{transform:scale(1.07)}100%{transform:none;opacity:1}}
+.pcard-price .n.kick{animation:numKick .38s var(--spring)}
+.pcard-price .n.kick-save{animation:numKickSave .42s var(--spring)}
+@keyframes numKick{0%{transform:translateY(5px) scale(.96)}55%{transform:translateY(-2px) scale(1.025)}100%{transform:none}}
+@keyframes numKickSave{0%{transform:translateY(-5px) scale(.96)}55%{transform:translateY(1px) scale(1.03)}100%{transform:none}}
 .pcard-meta{
-  margin-top:12px;padding-bottom:22px;border-bottom:1px solid var(--hair);
+  margin-top:12px;padding-bottom:20px;border-bottom:1px solid var(--hair);
   font-size:13.5px;color:var(--ink2);min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
   font-variant-numeric:tabular-nums;
 }
 .pcard-meta b{color:var(--ink)}
 .pcard-meta .hl-ins{color:var(--accent);font-weight:600}
 .pcard-meta .hl-save{color:var(--green);font-weight:600}
-.plist{list-style:none;margin:22px 0 28px;padding:0;display:grid;gap:12px}
-.plist li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink)}
+.ins-quick-btn{
+  display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:4px 11px;border-radius:999px;
+  border:1px solid var(--accent-ln);background:var(--accent-soft);color:var(--accent);
+  font-size:12px;font-weight:650;cursor:pointer;transition:background-color .18s,transform .2s var(--spring);
+}
+.ins-quick-btn:hover{background:rgba(0,102,229,.15);transform:translateY(-1px)}
+.ins-quick-btn:active{transform:scale(.97)}
+.plist{list-style:none;margin:18px 0 24px;padding:0;display:grid;gap:10px}
+.plist li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink);transition:color .22s var(--ease)}
+.plist li.ins-flash{animation:insLineFlash .55s var(--ease)}
+@keyframes insLineFlash{0%{transform:translateX(-6px);opacity:.45}100%{transform:none;opacity:1}}
 .plist li::before{
   content:"";width:15px;height:15px;flex:none;background:var(--ink);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.4l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
@@ -619,7 +821,7 @@ html[data-theme="dark"] .dev .refl{opacity:.09}
   background:radial-gradient(closest-side at 50% 62%,var(--glow),transparent 72%);pointer-events:none;
 }
 .mac-visual img{width:86%;max-width:340px;position:relative;filter:drop-shadow(0 22px 30px var(--drop))}
-.mac-copy .pcard-price{margin-top:18px}
+.mac-copy .pcard-price-row{margin-top:18px}
 .mac-copy .plist{margin:20px 0 24px}
 .mac-copy-acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .mac-copy-acts .btn{flex:1;min-width:160px}
@@ -728,6 +930,8 @@ html[data-theme="dark"] .dev .refl{opacity:.09}
   padding-bottom:18px;border-bottom:1px solid var(--hair);
 }
 .hw-mem{font-family:var(--mono);font-size:17px;font-weight:660;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hw-mem.swap{animation:specSwap .28s var(--ease)}
+@keyframes specSwap{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
 .hw-price{font-size:16px;font-weight:670;color:var(--ink);font-variant-numeric:tabular-nums}
 .hw-price span{font-size:12.5px;font-weight:500;color:var(--ink2);margin-left:2px}
 .hw-variants{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
@@ -784,7 +988,8 @@ html[data-theme="dark"] .dev .refl{opacity:.09}
   display:inline-flex;align-items:center;gap:.55cqw;padding:.24cqw .75cqw;border-radius:999px;
   background:rgba(34,197,94,.16);border:1px solid rgba(74,222,128,.35);color:#86efac;
 }
-.mb-pill i{width:.58cqw;height:.58cqw;border-radius:50%;background:#4ade80}
+.mb-pill i{width:.58cqw;height:.58cqw;border-radius:50%;background:#4ade80;animation:wbDot 2.2s ease-in-out infinite}
+@keyframes wbDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
 
 /* Scene 1: Claude Code Terminal */
 .term-win{
@@ -1026,15 +1231,20 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   font-size:12px;color:var(--ink3);line-height:1.75;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
 }
 
-/* ---------- reveal ---------- */
+/* ---------- reveal & staggered choreography ---------- */
 .js .rv:not(.in){opacity:0}
-.js .rv.in{animation:rv .74s var(--ease) backwards}
-@keyframes rv{from{opacity:0;transform:translateY(20px)}}
+.js .rv.in{animation:rv .76s cubic-bezier(.16,1,.3,1) backwards}
+.js .rv-stagger:not(.in)>*{opacity:0}
+.js .rv-stagger.in>*{animation:rv .72s cubic-bezier(.16,1,.3,1) backwards}
+.js .rv-stagger.in>*:nth-child(2){animation-delay:75ms}
+.js .rv-stagger.in>*:nth-child(3){animation-delay:150ms}
+.js .rv-stagger.in>*:nth-child(4){animation-delay:225ms}
+@keyframes rv{from{opacity:0;transform:translate3d(0,22px,0)}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js .rv:not(.in){opacity:1}
-  .js .rv.in,.js .hero *,.js .dev,.pcard-price .n.flip,.dot::after,.t-cur{animation:none!important}
-  .craft-card:hover,.pcard:hover,.hw-card:hover,.dev{transform:none!important}
+  .js .rv:not(.in),.js .rv-stagger:not(.in)>*{opacity:1}
+  .js .rv.in,.js .rv-stagger.in>*,.js .hero *,.js .dev,.dev-float,.hero-aura,.stage-glow,.pcard-price .n.kick,.pcard-price .n.kick-save,.save-pill.pop,.deal-strip.pop-pulse,.panel.entering *,.pcard .card-fx,.ins-bar .ins-sweep,.ins-bar .ins-ico::after,.ins-check-path,.cyc-seg em.em-best::after,.dot::after,.t-cur,.mb-pill i,.hw-mem.swap,.plist li.ins-flash{animation:none!important}
+  .craft-card:hover,.pcard:hover,.hw-card:hover,.btn:hover,.dev,.dev-float{transform:none!important}
   .seg-thumb{transition:none!important}
 }
 
@@ -1051,7 +1261,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   .steps,.hw-grid,.grid-2{grid-template-columns:1fr;max-width:600px;margin-left:auto;margin-right:auto}
   .step-arrow{display:none}
   .mac-flagship{grid-template-columns:1fr;max-width:600px;margin:0 auto;padding:24px}
-  .ins-bar,.controls,.pricing-foot{max-width:600px;margin-left:auto;margin-right:auto}
+  .ins-bar,.controls,.deal-strip,.pricing-foot{max-width:600px;margin-left:auto;margin-right:auto}
   .controls{justify-content:center}
   .hero-dock{grid-template-columns:repeat(2,minmax(0,1fr));max-width:600px}
   .hmetric:nth-child(2){border-right:0}
@@ -1076,9 +1286,14 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   .cur-inline>button{height:38px;padding:0 10px;font-size:12.5px}
   .mode-seg,.wb-seg{width:100%;max-width:600px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
   .mode-seg>button,.wb-seg>button{min-width:0;white-space:normal;height:auto;min-height:38px;padding:6px 8px;font-size:12.5px;line-height:1.25;text-align:center}
-  .ins-bar{padding:14px 16px;gap:12px}
+  .ins-bar{padding:15px 16px;gap:10px}
+  .ins-state-txt{display:none}
+  .ins-perks{gap:5px 7px}
+  .ins-perk{font-size:11.5px;padding:2.5px 8px}
+  .deal-strip{padding:11px 13px;font-size:12.5px}
   .pcard,.hw-card{padding:24px 20px}
   .pcard-price .n{font-size:44px}
+  .orig-price{font-size:14.5px}
   .cmp{padding:20px 18px}
   .row{grid-template-columns:96px 1fr 66px;gap:10px}
   .ent-card{padding:30px 22px}
@@ -1181,9 +1396,11 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
 
   <div class="stage" id="heroStage">
     <div class="stage-glow" aria-hidden="true"></div>
-    <div class="dev" id="heroDev">
-      <img src="assets/mini-hero-800.webp" srcset="assets/mini-hero-800.webp 800w, assets/mini-hero.webp 1588w" sizes="(max-width: 700px) 82vw, 536px" width="1588" height="632" alt="Apple Mac mini" fetchpriority="high">
-      <img class="refl" src="assets/mini-hero-800.webp" srcset="assets/mini-hero-800.webp 800w, assets/mini-hero.webp 1588w" sizes="(max-width: 700px) 82vw, 536px" width="1588" height="632" alt="" aria-hidden="true">
+    <div class="dev-float" id="heroFloat">
+      <div class="dev" id="heroDev">
+        <img src="assets/mini-hero-800.webp" srcset="assets/mini-hero-800.webp 800w, assets/mini-hero.webp 1588w" sizes="(max-width: 700px) 82vw, 536px" width="1588" height="632" alt="Apple Mac mini" fetchpriority="high">
+        <img class="refl" src="assets/mini-hero-800.webp" srcset="assets/mini-hero-800.webp 800w, assets/mini-hero.webp 1588w" sizes="(max-width: 700px) 82vw, 536px" width="1588" height="632" alt="" aria-hidden="true">
+      </div>
     </div>
     <div class="stage-horizon" aria-hidden="true"></div>
     <div class="stage-captions" aria-hidden="true">
@@ -1269,70 +1486,104 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
             <button type="button" data-cur="cny" aria-pressed="false">¥ CNY</button>
           </div>
           <div class="cyc-seg seg" role="radiogroup" aria-label="付款周期" id="cycSwitch">
-            <button type="button" role="radio" aria-checked="true" data-c="m"><span data-i18n="cyc.m">月付</span></button>
-            <button type="button" role="radio" aria-checked="false" data-c="q"><span data-i18n="cyc.q">季付</span><em>−5%</em></button>
-            <button type="button" role="radio" aria-checked="false" data-c="y"><span data-i18n="cyc.y">年付</span><em>−8%</em></button>
+            <button type="button" role="radio" aria-checked="false" data-c="m"><span data-i18n="cyc.m">月付</span></button>
+            <button type="button" role="radio" aria-checked="false" data-c="q"><span data-i18n="cyc.q">季付</span><em>−8%</em></button>
+            <button type="button" role="radio" aria-checked="true" data-c="y"><span data-i18n="cyc.y">年付</span><em class="em-best">−20%</em></button>
           </div>
         </div>
       </div>
 
+      <!-- Smart Contextual Savings & Cover Guidance Strip -->
+      <div class="deal-strip confirmed rv" id="dealStrip" role="status" aria-live="polite">
+        <div class="deal-left">
+          <span class="deal-ico" id="dealIco" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>
+          </span>
+          <span class="deal-text" id="dealText">已锁定 <b>年付 −20%</b> ＋ <b>无忧换新保障</b> · 年省 <span class="hl-g">$550 – $838</span>，已抵消大半换新险费用</span>
+        </div>
+        <button type="button" class="deal-act" id="dealAct">
+          <span id="dealActTxt">一键切年付</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg>
+        </button>
+      </div>
+
       <!-- Panel A: Personal Account Plans (Max & Ultra Only) -->
       <div class="panel" id="panel-personal" role="tabpanel">
-        <div class="ins-bar craft-card" id="insBar" role="button" tabindex="0">
-          <div class="ins-left">
-            <span class="ins-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>
-            </span>
-            <div>
-              <div class="ins-title">
-                <span data-i18n="ins.title">加购无忧换新险</span>
-                <span class="ins-badge" id="insBadge" data-i18n="ins.badge">+$60 起 / 月</span>
+        <div class="ins-bar craft-card on" id="insBar" role="button" tabindex="0" style="--stagger:0">
+          <div class="ins-sweep" aria-hidden="true"></div>
+          <div class="ins-row">
+            <div class="ins-left">
+              <span class="ins-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path class="ins-check-path" d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>
+              </span>
+              <div>
+                <div class="ins-title">
+                  <span data-i18n="ins.title">无忧换新险</span>
+                  <span class="ins-rec" data-i18n="ins.rec">推荐必选</span>
+                  <span class="ins-badge" id="insBadge" data-i18n="ins.badgeOn">已开启换新保障</span>
+                </div>
+                <div class="ins-desc" id="insDesc" data-i18n="ins.desc">合规使用中若账号封禁或异常，免费换独立 IP 新机并补齐同规格订阅</div>
               </div>
-              <div class="ins-desc" data-i18n="ins.desc">非违规封号或异常，免费换独立 IP 新机并补齐同规格订阅</div>
+            </div>
+            <div class="ins-right">
+              <span class="ins-state-txt" id="insStateTxt" data-i18n="ins.stateOn">已保障</span>
+              <button type="button" class="switch-btn" id="insToggle" role="switch" aria-checked="true" aria-label="无忧换新险"></button>
             </div>
           </div>
-          <button type="button" class="switch-btn" id="insToggle" role="switch" aria-checked="false" aria-label="加购无忧换新险"></button>
+          <div class="ins-perks" aria-hidden="true">
+            <span class="ins-perk"><i></i><span data-i18n="ins.p1">全新独立 IP 免费换机</span></span>
+            <span class="ins-perk"><i></i><span data-i18n="ins.p2">同规格订阅全额补齐</span></span>
+            <span class="ins-perk"><i></i><span data-i18n="ins.p3">每账单月含 1 次理赔</span></span>
+          </div>
         </div>
 
         <div class="grid-2" style="margin-top:18px">
-          <article class="pcard craft-card pop" id="card-max">
+          <article class="pcard craft-card pop insured" id="card-max" style="--stagger:1">
+            <div class="card-fx" aria-hidden="true"></div>
             <div class="tier-kicker" data-i18n="max.kicker">PERSONAL · 5× TIER</div>
             <div class="pcard-top">
               <h3>Max</h3>
               <span class="ptag" data-i18n="max.tag">推荐主力</span>
             </div>
             <p class="pcard-sub" data-i18n="max.sub">对标个人 Max（5× 用量 · 含 Claude Code &amp; Fable）</p>
-            <div class="pcard-price"><span class="cy" id="cy-max">$</span><span class="n" id="price-max">229</span><span class="per" id="per-max">/ 月</span></div>
-            <div class="pcard-meta" id="meta-max">免押金 · 可加购换新险 +$60/月</div>
+            <div class="pcard-price-row">
+              <div class="pcard-price"><span class="cy" id="cy-max">$</span><span class="n" id="price-max">243</span><span class="per" id="per-max">/ 月（折合）</span><span class="orig-price" id="orig-max">$289</span></div>
+              <span class="save-pill" id="save-max">年省 $550</span>
+            </div>
+            <div class="pcard-meta" id="meta-max">年付 <b>$2,918</b> · <span class="hl-ins">已含换新险 +$60/月</span></div>
             <ul class="plist">
               <li data-i18n="feat.hw">M4 / M6 · 16GB · 256GB 实体独享</li>
               <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
               <li data-i18n="max.feat">单机独享个人 Max，适配全天候日常开发</li>
-              <li id="feat-max-ins" data-i18n="feat.auto">免押金 · 付款后自动分机</li>
+              <li id="feat-max-ins" class="ins-line" data-i18n="feat.insOn">含无忧换新险 · 封号免费换机补号</li>
             </ul>
             <div class="pcard-foot">
-              <a class="btn block js-plan-cta" data-tier="personal_max" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=personal_max&cycle=monthly&ins=0&qty=1&lang=zh" data-i18n="cta.order">立即开通</a>
+              <a class="btn block js-plan-cta" data-tier="personal_max" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=personal_max&cycle=yearly&ins=1&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
             </div>
           </article>
 
-          <article class="pcard craft-card flagship" id="card-ultra">
+          <article class="pcard craft-card flagship insured" id="card-ultra" style="--stagger:2">
             <div class="flagship-glow" aria-hidden="true"></div>
+            <div class="card-fx" aria-hidden="true"></div>
             <div class="tier-kicker" data-i18n="ultra.kicker">PERSONAL · 20× FLAGSHIP</div>
             <div class="pcard-top">
               <h3>Ultra</h3>
               <span class="ptag" data-i18n="ultra.tag">旗舰 20×</span>
             </div>
             <p class="pcard-sub" data-i18n="ultra.sub">对标个人 Ultra（20× 级配额 · 最高优先级）</p>
-            <div class="pcard-price"><span class="cy" id="cy-ultra">$</span><span class="n" id="price-ultra">349</span><span class="per" id="per-ultra">/ 月</span></div>
-            <div class="pcard-meta" id="meta-ultra">免押金 · 可加购换新险 +$110/月</div>
+            <div class="pcard-price-row">
+              <div class="pcard-price"><span class="cy" id="cy-ultra">$</span><span class="n" id="price-ultra">389</span><span class="per" id="per-ultra">/ 月（折合）</span><span class="orig-price" id="orig-ultra">$459</span></div>
+              <span class="save-pill" id="save-ultra">年省 $838</span>
+            </div>
+            <div class="pcard-meta" id="meta-ultra">年付 <b>$4,670</b> · <span class="hl-ins">已含换新险 +$110/月</span></div>
             <ul class="plist">
               <li data-i18n="feat.hw">M4 / M6 · 16GB · 256GB 实体独享</li>
               <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
               <li data-i18n="ultra.feat">20× 超高配额，专为长会话 Agent 与高强度并发打造</li>
-              <li id="feat-ultra-ins" data-i18n="feat.auto">免押金 · 付款后自动分机</li>
+              <li id="feat-ultra-ins" class="ins-line" data-i18n="feat.insOn">含无忧换新险 · 封号免费换机补号</li>
             </ul>
             <div class="pcard-foot">
-              <a class="btn luminous block js-plan-cta" data-tier="personal_ultra" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=personal_ultra&cycle=monthly&ins=0&qty=1&lang=zh" data-i18n="cta.order">立即开通</a>
+              <a class="btn luminous block js-plan-cta" data-tier="personal_ultra" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=personal_ultra&cycle=yearly&ins=1&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
             </div>
           </article>
         </div>
@@ -1341,15 +1592,19 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       <!-- Panel B: Team Seat Plans -->
       <div class="panel" id="panel-team" role="tabpanel" hidden>
         <div class="grid-2">
-          <article class="pcard craft-card">
+          <article class="pcard craft-card" id="card-std" style="--stagger:0">
+            <div class="card-fx" aria-hidden="true"></div>
             <div class="tier-kicker" data-i18n="team.std.kicker">TEAM · STANDARD</div>
             <div class="pcard-top">
               <h3 data-i18n="team.std.name">Team 标准席位</h3>
               <span class="ptag" data-i18n="team.std.tag">团队协作</span>
             </div>
             <p class="pcard-sub" data-i18n="team.std.sub">独享 Mac ＋ Claude Team 标准席位</p>
-            <div class="pcard-price"><span class="cy" id="cy-std">$</span><span class="n" id="price-std">149</span><span class="per" id="per-std">/ 月</span></div>
-            <div class="pcard-meta" id="meta-std">免押金 · 邮件邀请加入</div>
+            <div class="pcard-price-row">
+              <div class="pcard-price"><span class="cy" id="cy-std">$</span><span class="n" id="price-std">119</span><span class="per" id="per-std">/ 月（折合）</span><span class="orig-price" id="orig-std">$149</span></div>
+              <span class="save-pill" id="save-std">年省 $358</span>
+            </div>
+            <div class="pcard-meta" id="meta-std">年付 <b>$1,430</b> · <span class="hl-save">省 $358</span> · 免押金</div>
             <ul class="plist">
               <li data-i18n="feat.hw">M4 / M6 · 16GB · 256GB 实体独享</li>
               <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
@@ -1357,20 +1612,24 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
               <li data-i18n="feat.auto">免押金 · 付款后自动分机</li>
             </ul>
             <div class="pcard-foot">
-              <a class="btn alt block js-plan-cta" data-tier="std_bundle" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=std_bundle&cycle=monthly&qty=1&lang=zh" data-i18n="cta.order">立即开通</a>
+              <a class="btn alt block js-plan-cta" data-tier="std_bundle" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=std_bundle&cycle=yearly&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
             </div>
           </article>
 
-          <article class="pcard craft-card flagship">
+          <article class="pcard craft-card flagship" id="card-prem" style="--stagger:1">
             <div class="flagship-glow" aria-hidden="true"></div>
+            <div class="card-fx" aria-hidden="true"></div>
             <div class="tier-kicker" data-i18n="team.prem.kicker">TEAM · PREMIUM 5×</div>
             <div class="pcard-top">
               <h3 data-i18n="team.prem.name">Team 高级席位</h3>
               <span class="ptag" data-i18n="team.prem.tag">5× 用量</span>
             </div>
             <p class="pcard-sub" data-i18n="team.prem.sub">独享 Mac ＋ Claude Team 高级席位</p>
-            <div class="pcard-price"><span class="cy" id="cy-prem">$</span><span class="n" id="price-prem">398</span><span class="per" id="per-prem">/ 月</span></div>
-            <div class="pcard-meta" id="meta-prem">免押金 · 邮件邀请加入</div>
+            <div class="pcard-price-row">
+              <div class="pcard-price"><span class="cy" id="cy-prem">$</span><span class="n" id="price-prem">318</span><span class="per" id="per-prem">/ 月（折合）</span><span class="orig-price" id="orig-prem">$398</span></div>
+              <span class="save-pill" id="save-prem">年省 $955</span>
+            </div>
+            <div class="pcard-meta" id="meta-prem">年付 <b>$3,821</b> · <span class="hl-save">省 $955</span> · 免押金</div>
             <ul class="plist">
               <li data-i18n="feat.hw">M4 / M6 · 16GB · 256GB 实体独享</li>
               <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
@@ -1378,7 +1637,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
               <li data-i18n="feat.auto">免押金 · 付款后自动分机</li>
             </ul>
             <div class="pcard-foot">
-              <a class="btn luminous block js-plan-cta" data-tier="prem_bundle" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=prem_bundle&cycle=monthly&qty=1&lang=zh" data-i18n="cta.order">立即开通</a>
+              <a class="btn luminous block js-plan-cta" data-tier="prem_bundle" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=prem_bundle&cycle=yearly&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
             </div>
           </article>
         </div>
@@ -1386,7 +1645,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
 
       <!-- Panel C: Pure Dedicated Mac -->
       <div class="panel" id="panel-mac" role="tabpanel" hidden>
-        <div class="mac-flagship craft-card">
+        <div class="mac-flagship craft-card" id="card-mac" style="--stagger:0">
+          <div class="card-fx" aria-hidden="true"></div>
           <div class="mac-visual">
             <img src="assets/mini-front-980.webp" srcset="assets/mini-front-980.webp 980w, assets/mini-front.webp 1960w" sizes="(max-width: 640px) 80vw, 340px" width="1960" height="945" alt="Mac mini" loading="lazy" decoding="async">
           </div>
@@ -1397,21 +1657,24 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
               <span class="ptag" data-i18n="mac.tag">纯机器独享</span>
             </div>
             <p class="pcard-sub" data-i18n="mac.sub">整台实体 Mac 归你使用，自由登录自有账号</p>
-            <div class="pcard-price"><span class="cy" id="cy-mac">$</span><span class="n" id="price-mac">99</span><span class="per" id="per-mac">/ 月</span></div>
-            <div class="pcard-meta" id="meta-mac">免押金 · 季付 $282 / 年付 $1,093</div>
+            <div class="pcard-price-row">
+              <div class="pcard-price"><span class="cy" id="cy-mac">$</span><span class="n" id="price-mac">79</span><span class="per" id="per-mac">/ 月（折合）</span><span class="orig-price" id="orig-mac">$99</span></div>
+              <span class="save-pill" id="save-mac">年省 $238</span>
+            </div>
+            <div class="pcard-meta" id="meta-mac">年付 <b>$950</b> · <span class="hl-save">省 $238</span> · 免押金</div>
             <ul class="plist">
               <li data-i18n="feat.hw">M4 / M6 · 16GB · 256GB 实体独享</li>
               <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
               <li data-i18n="feat.access">UU 远程 · 自建 RustDesk · 按需 SSH</li>
             </ul>
             <div class="mac-copy-acts">
-              <a class="btn js-plan-cta" data-tier="mac_only" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=mac_only&cycle=monthly&qty=1&lang=zh" data-i18n="cta.order">立即开通</a>
+              <a class="btn js-plan-cta" data-tier="mac_only" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=mac_only&cycle=yearly&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
               <a class="lnk" href="#hardware" data-i18n="mac.moreSpecs">查看高配机型 ›</a>
             </div>
           </div>
         </div>
 
-        <article class="cmp craft-card" id="compare">
+        <article class="cmp craft-card" id="compare" style="--stagger:1">
           <div class="cmp-head">
             <h3 data-i18n="cmp.title">纯机器月租对比</h3>
             <span class="s" data-i18n="cmp.sub">16GB · 256GB 实体整机</span>
@@ -1421,7 +1684,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       </div>
 
       <div class="pricing-foot rv">
-        <span id="pricingFootText" data-i18n="pricing.foot">全线 $0 押金 · 美元结算 · 季付 −5% / 年付 −8%（适用于套餐租金，不含换新险）</span>
+        <span id="pricingFootText" data-i18n="pricing.foot">全线 $0 押金 · 美元结算 · 季付 −8% / 年付 −20%（适用于套餐租金，不含换新险）</span>
         <div class="pricing-foot-links">
           <a class="lnk" href="#enterprise" data-i18n="svc.bulk">企业 5 台起 ›</a>
           <a class="lnk js-mail" data-mail="host" href="mailto:contact@cloudborne.cn" data-i18n="svc.host">自带 Mac 托管 $39/月 ›</a>
@@ -1440,7 +1703,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       <p data-i18n="hwmat.sub">从主力 M4、新款 M6 到 128GB 旗舰统一内存，全部物理真机独享。</p>
     </div>
 
-    <div class="hw-grid rv">
+    <div class="hw-grid rv rv-stagger">
       <!-- Tier 1: M4 Standard Pool -->
       <article class="hw-card craft-card">
         <div class="hw-top">
@@ -1674,7 +1937,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       </div>
     </div>
 
-    <div class="eng-rail rv">
+    <div class="eng-rail rv rv-stagger">
       <article class="eng-cell">
         <span class="pillar-ico accent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 9l4 3-4 3M13 15h4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg></span>
         <h3 data-i18n="p1.t">UU 远程 · 自建 RustDesk · 按需 SSH</h3>
@@ -1704,7 +1967,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
           <h2 data-i18n="ent.title">企业团队批量交付与主机托管</h2>
           <p class="ent-sub" data-i18n="ent.sub">面向研发团队、工作室与科技企业的标准化 Apple Silicon 算力集群，多机型灵活组合。</p>
           <div class="ent-acts">
-            <a class="ent-btn js-checkout-bulk" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=mac_only&cycle=quarterly&qty=5&lang=zh" data-i18n="ent.cta1">批量在线下单（5 台起）</a>
+            <a class="ent-btn js-checkout-bulk" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=mac_only&cycle=yearly&qty=5&lang=zh" data-i18n="ent.cta1">批量在线下单（5 台起）</a>
             <a class="ent-btn ghost js-mail" data-mail="enterprise" href="mailto:contact@cloudborne.cn" data-i18n="ent.cta2">咨询定制方案与开票</a>
           </div>
         </div>
@@ -1743,7 +2006,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       <h2 data-i18n="steps.title">三步自助，自动分机</h2>
       <p data-i18n="steps.sub">无需反复沟通等待，全程在线跑通。</p>
     </div>
-    <div class="steps rv">
+    <div class="steps rv rv-stagger">
       <div class="step craft-card">
         <div class="step-head">
           <span class="step-no">01</span>
@@ -1778,7 +2041,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       <div class="eyebrow" data-i18n="rules.eye">SAFEGUARDS · TRANSPARENT</div>
       <h2 data-i18n="rules.title">清晰保障，简单边界</h2>
     </div>
-    <div class="eng-rail rv" style="margin-top:40px">
+    <div class="eng-rail rv rv-stagger" style="margin-top:40px">
       <article class="eng-cell">
         <span class="pillar-ico accent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg></span>
         <h3 data-i18n="r1.t">无忧换新险</h3>
@@ -1828,7 +2091,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     <h2 data-i18n="final.title">几分钟内，启用你的云端 Apple Silicon</h2>
     <p data-i18n="final.sub">全线免押金，在线支付自动交付。</p>
     <div class="final-acts">
-      <a class="btn js-plan-cta" data-tier="personal_max" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=personal_max&cycle=monthly&ins=0&qty=1&lang=zh"><span data-i18n="final.cta">立即在线开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
+      <a class="btn js-plan-cta" data-tier="personal_max" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=personal_max&cycle=yearly&ins=1&qty=1&lang=zh"><span class="cta-txt" data-i18n="final.cta">立即在线开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
       <a class="btn alt js-console" href="https://console.mac.cloudborne.cn/" data-i18n="final.console">打开控制台</a>
       <button type="button" class="lnk js-copy" data-i18n="final.copy">复制联系邮箱</button>
     </div>
@@ -1868,13 +2131,13 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   const FX_CNY = 7.2;
 
   // Canonical plan pricing in USD (excl. tax, $0 deposit everywhere).
-  // Personal Account tiers start at Max and Ultra. Quarterly (-5%) and yearly (-8%) discounts apply to plan rent (excluding cover).
+  // Personal Account tiers start at Max and Ultra. Quarterly (-8%) and yearly (-20%) discounts apply to plan rent (excluding cover).
   const CATALOG = {
-    mac_only:       { base: { m: 99,  q: 282,  y: 1093 }, insMo: 0   },
-    personal_max:   { base: { m: 229, q: 653,  y: 2528 }, insMo: 60  },
-    personal_ultra: { base: { m: 349, q: 995,  y: 3853 }, insMo: 110 },
-    std_bundle:     { base: { m: 149, q: 425,  y: 1645 }, insMo: 0   },
-    prem_bundle:    { base: { m: 398, q: 1134, y: 4394 }, insMo: 0   },
+    mac_only:       { base: { m: 99,  q: 273,  y: 950  }, insMo: 0   },
+    personal_max:   { base: { m: 229, q: 632,  y: 2198 }, insMo: 60  },
+    personal_ultra: { base: { m: 349, q: 963,  y: 3350 }, insMo: 110 },
+    std_bundle:     { base: { m: 149, q: 411,  y: 1430 }, insMo: 0   },
+    prem_bundle:    { base: { m: 398, q: 1098, y: 3821 }, insMo: 0   },
   };
   const MONTHS = { m: 1, q: 3, y: 12 };
   const CYCLE_QUERY = { m: "monthly", q: "quarterly", y: "yearly" };
@@ -1921,10 +2184,27 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "reg.ready": "立即可用", "reg.count": "{n} 台可用", "reg.wait": "候补",
       "cyc.label": "付款周期", "cyc.m": "月付", "cyc.q": "季付", "cyc.y": "年付",
       "mode.label": "套餐类型", "mode.personal": "个人账户", "mode.team": "Team 席位", "mode.mac": "纯独享 Mac",
-      "ins.title": "加购无忧换新险",
+      "ins.title": "无忧换新险",
+      "ins.rec": "推荐必选",
       "ins.badge": "+{p} 起 / 月",
       "ins.badgeOn": "已开启换新保障",
-      "ins.desc": "非违规封号或异常，免费换独立 IP 新机并补齐同规格订阅",
+      "ins.badgeOff": "未开启保障",
+      "ins.stateOn": "已保障",
+      "ins.stateOff": "未开启",
+      "ins.desc": "合规使用中若账号封禁或异常，免费换独立 IP 新机并补齐同规格订阅",
+      "ins.descOff": "未投保时账号风控须自担 · 搭配年付 −20%，开启保障后 Max 折合仅比无险月付多 {delta}/月",
+      "ins.p1": "全新独立 IP 免费换机",
+      "ins.p2": "同规格订阅全额补齐",
+      "ins.p3": "每账单月含 1 次理赔",
+      "ins.quickAdd": "+ 开启无忧换新险（+{ins}/月）",
+      "deal.nudgeYearly": "升级 <b>年付 −20%</b>，本区最多立省 <span class=\"hl-g\">{maxSave}/年</span>（相当于免费送 2.4 个月）",
+      "deal.nudgeYearlyBtn": "一键切年付",
+      "deal.nudgeIns": "年付已为你省下 <span class=\"hl-g\">{saveRange}/年</span> · 建议顺手开启 <b>无忧换新险</b>，封号免费换新机补号",
+      "deal.nudgeInsBtn": "开启换新险",
+      "deal.okPersonal": "已锁定 <b>年付 −20%</b> ＋ <b>无忧换新保障</b> · 年省 <span class=\"hl-g\">{saveRange}</span>，已抵消大半换新险费用",
+      "deal.okOther": "已锁定 <b>年付 −20%</b> 最高优惠 · 立省 <span class=\"hl-g\">{saveRange}/年</span>（相当于免付 2.4 个月）",
+      "save.q": "季省 {save}",
+      "save.y": "年省 {save}",
       "max.kicker": "PERSONAL · 5× TIER", "max.tag": "推荐主力", "max.sub": "对标个人 Max（5× 用量 · 含 Claude Code & Fable）", "max.feat": "单机独享个人 Max，适配全天候日常开发",
       "ultra.kicker": "PERSONAL · 20× FLAGSHIP", "ultra.tag": "旗舰 20×", "ultra.sub": "对标个人 Ultra（20× 级配额 · 最高优先级）", "ultra.feat": "20× 超高配额，专为长会话 Agent 与高强度并发打造",
       "team.std.kicker": "TEAM · STANDARD", "team.std.name": "Team 标准席位", "team.std.tag": "团队协作", "team.std.sub": "独享 Mac ＋ Claude Team 标准席位", "team.std.i2": "Team 标准席位 · 含 Claude Code",
@@ -1936,12 +2216,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "feat.access": "UU 远程 · 自建 RustDesk · 按需 SSH",
       "feat.insOn": "含无忧换新险 · 封号免费换机补号",
       "per.m": "/ 月", "per.eq": "/ 月（折合）",
-      "meta.personalOff.m": "免押金 · 可加购换新险 +{ins}/月",
-      "meta.personalOff.q": "季付 <b>{total}</b> · <span class=\"hl-save\">省 {save}</span>",
-      "meta.personalOff.y": "年付 <b>{total}</b> · <span class=\"hl-save\">省 {save}</span>",
+      "meta.personalOff.m": "免押金 · 未含换新险（风控自担）",
+      "meta.personalOff.q": "季付 <b>{total}</b> · 未含换新险",
+      "meta.personalOff.y": "年付 <b>{total}</b> · 未含换新险",
       "meta.personalOn.m": "<span class=\"hl-ins\">已含换新险 +{ins}/月</span> · 免押金",
-      "meta.personalOn.q": "季付 <b>{total}</b> · <span class=\"hl-ins\">含换新险</span>",
-      "meta.personalOn.y": "年付 <b>{total}</b> · <span class=\"hl-ins\">含换新险</span>",
+      "meta.personalOn.q": "季付 <b>{total}</b> · <span class=\"hl-ins\">已含换新险 +{ins}/月</span>",
+      "meta.personalOn.y": "年付 <b>{total}</b> · <span class=\"hl-ins\">已含换新险 +{ins}/月</span>",
       "meta.team.m": "免押金 · 邮件邀请加入",
       "meta.team.q": "季付 <b>{total}</b> · <span class=\"hl-save\">省 {save}</span> · 免押金",
       "meta.team.y": "年付 <b>{total}</b> · <span class=\"hl-save\">省 {save}</span> · 免押金",
@@ -1949,10 +2229,15 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "meta.mac.q": "季付 <b>{total}</b> · <span class=\"hl-save\">省 {save}</span> · 免押金",
       "meta.mac.y": "年付 <b>{total}</b> · <span class=\"hl-save\">省 {save}</span> · 免押金",
       "cta.order": "立即开通", "cta.waitlist": "候补登记",
+      "cta.orderYearIns": "年付开通 · 含换新险",
+      "cta.orderQtrIns": "季付开通 · 含换新险",
+      "cta.orderMoIns": "立即开通 · 含换新险",
+      "cta.orderYearSave": "年付开通 · 省 {save}",
+      "cta.orderQtrSave": "季付开通 · 省 {save}",
       "cmp.title": "纯机器月租对比", "cmp.sub": "16GB · 256GB 实体整机",
       "cmp.us": "Cloudborne", "cmp.mo": "/月", "cmp.same": "同价", "cmp.more": "贵",
-      "pricing.foot": "全线 $0 押金 · 美元结算 · 季付 −5% / 年付 −8%（适用于套餐租金，不含换新险）",
-      "pricing.footCny": "全线 $0 押金 · 季付 −5% / 年付 −8%（不含换新险）· 人民币按 1 USD ≈ ¥7.2 参考（美元结算）",
+      "pricing.foot": "全线 $0 押金 · 美元结算 · 季付 −8% / 年付 −20%（适用于套餐租金，不含换新险）",
+      "pricing.footCny": "全线 $0 押金 · 季付 −8% / 年付 −20%（不含换新险）· 人民币按 1 USD ≈ ¥7.2 参考（美元结算）",
       "svc.bulk": "企业 5 台起 ›", "svc.host": "自带 Mac 托管 {p}/月 ›",
       "hwmat.eye": "SILICON FLEET · BARE METAL",
       "hwmat.title": "全系 Apple Silicon 实体机型",
@@ -2068,10 +2353,27 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "reg.ready": "Ready", "reg.count": "{n} ready", "reg.wait": "Waitlist",
       "cyc.label": "Billing cycle", "cyc.m": "Monthly", "cyc.q": "Quarterly", "cyc.y": "Yearly",
       "mode.label": "Plan category", "mode.personal": "Personal Account", "mode.team": "Team Seat", "mode.mac": "Mac Only",
-      "ins.title": "Add Ban-Replacement Cover",
+      "ins.title": "Ban-Replacement Cover",
+      "ins.rec": "Recommended",
       "ins.badge": "From +{p} / mo",
       "ins.badgeOn": "Cover active",
+      "ins.badgeOff": "Unprotected",
+      "ins.stateOn": "Protected",
+      "ins.stateOff": "Off",
       "ins.desc": "Free replacement Mac with a fresh dedicated IP + same-tier subscription if banned during compliant use",
+      "ins.descOff": "Account bans are self-borne without cover · With Yearly −20%, covered Max is only +{delta}/mo above uninsured monthly",
+      "ins.p1": "Fresh dedicated IP swap",
+      "ins.p2": "Same-tier plan restored",
+      "ins.p3": "1 full claim / billing mo",
+      "ins.quickAdd": "+ Enable cover (+{ins}/mo)",
+      "deal.nudgeYearly": "Switch to <b>Yearly −20%</b> to save up to <span class=\"hl-g\">{maxSave}/yr</span> (2.4 months free)",
+      "deal.nudgeYearlyBtn": "Switch to Yearly",
+      "deal.nudgeIns": "Yearly already saves <span class=\"hl-g\">{saveRange}/yr</span> — add <b>Ban-Replacement Cover</b> for full continuity",
+      "deal.nudgeInsBtn": "Enable Cover",
+      "deal.okPersonal": "<b>Yearly −20%</b> + <b>Ban-Replacement Cover</b> active · Saving <span class=\"hl-g\">{saveRange}/yr</span> offsets most of your cover",
+      "deal.okOther": "Best <b>Yearly −20%</b> rate locked · Saving <span class=\"hl-g\">{saveRange}/yr</span> (2.4 months free)",
+      "save.q": "Save {save}/qtr",
+      "save.y": "Save {save}/yr",
       "max.kicker": "PERSONAL · 5× TIER", "max.tag": "Recommended", "max.sub": "Aligned with Max (5× usage · Claude Code & Fable)", "max.feat": "Isolated Personal Max built for daily engineering workflows",
       "ultra.kicker": "PERSONAL · 20× FLAGSHIP", "ultra.tag": "Flagship 20×", "ultra.sub": "Aligned with Ultra (20× tier · highest priority limits)", "ultra.feat": "20× ceiling for long-running agents and sustained throughput",
       "team.std.kicker": "TEAM · STANDARD", "team.std.name": "Team Standard", "team.std.tag": "Team", "team.std.sub": "Dedicated Mac + Claude Team Standard seat", "team.std.i2": "Standard seat · includes Claude Code",
@@ -2083,12 +2385,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "feat.access": "UU Remote · Self-hosted RustDesk · On-demand SSH",
       "feat.insOn": "Ban-replacement cover included",
       "per.m": "/ mo", "per.eq": "/ mo eq.",
-      "meta.personalOff.m": "$0 deposit · optional cover +{ins}/mo",
-      "meta.personalOff.q": "<b>{total}</b> / qtr · <span class=\"hl-save\">save {save}</span>",
-      "meta.personalOff.y": "<b>{total}</b> / yr · <span class=\"hl-save\">save {save}</span>",
+      "meta.personalOff.m": "$0 deposit · cover off (self-borne)",
+      "meta.personalOff.q": "<b>{total}</b> / qtr · cover off",
+      "meta.personalOff.y": "<b>{total}</b> / yr · cover off",
       "meta.personalOn.m": "<span class=\"hl-ins\">Includes +{ins}/mo cover</span> · $0 deposit",
-      "meta.personalOn.q": "<b>{total}</b> / qtr · <span class=\"hl-ins\">cover included</span>",
-      "meta.personalOn.y": "<b>{total}</b> / yr · <span class=\"hl-ins\">cover included</span>",
+      "meta.personalOn.q": "<b>{total}</b> / qtr · <span class=\"hl-ins\">incl. +{ins}/mo cover</span>",
+      "meta.personalOn.y": "<b>{total}</b> / yr · <span class=\"hl-ins\">incl. +{ins}/mo cover</span>",
       "meta.team.m": "$0 deposit · email invite",
       "meta.team.q": "<b>{total}</b> / qtr · <span class=\"hl-save\">save {save}</span> · $0 deposit",
       "meta.team.y": "<b>{total}</b> / yr · <span class=\"hl-save\">save {save}</span> · $0 deposit",
@@ -2096,10 +2398,15 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "meta.mac.q": "<b>{total}</b> / qtr · <span class=\"hl-save\">save {save}</span> · $0 deposit",
       "meta.mac.y": "<b>{total}</b> / yr · <span class=\"hl-save\">save {save}</span> · $0 deposit",
       "cta.order": "Deploy now", "cta.waitlist": "Join waitlist",
+      "cta.orderYearIns": "Deploy Yearly + Cover",
+      "cta.orderQtrIns": "Deploy Quarterly + Cover",
+      "cta.orderMoIns": "Deploy with Cover",
+      "cta.orderYearSave": "Deploy Yearly · Save {save}",
+      "cta.orderQtrSave": "Deploy Quarterly · Save {save}",
       "cmp.title": "Hardware-only monthly comparison", "cmp.sub": "16GB · 256GB dedicated host",
       "cmp.us": "Cloudborne", "cmp.mo": "/mo", "cmp.same": "same price", "cmp.more": "more",
-      "pricing.foot": "$0 deposit across all plans · Billed in USD · Quarterly −5% / Yearly −8% on plan rent (excl. cover)",
-      "pricing.footCny": "$0 deposit · Quarterly −5% / Yearly −8% on plan rent (excl. cover) · CNY ref 1 USD ≈ ¥7.2 (billed in USD)",
+      "pricing.foot": "$0 deposit across all plans · Billed in USD · Quarterly −8% / Yearly −20% on plan rent (excl. cover)",
+      "pricing.footCny": "$0 deposit · Quarterly −8% / Yearly −20% on plan rent (excl. cover) · CNY ref 1 USD ≈ ¥7.2 (billed in USD)",
       "svc.bulk": "Enterprise 5+ ›", "svc.host": "Host your own Mac ({p}/mo) ›",
       "hwmat.eye": "SILICON FLEET · BARE METAL",
       "hwmat.title": "Apple Silicon Bare-Metal Lineup",
@@ -2217,9 +2524,13 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   };
 
   let region = params.get("region")?.toLowerCase() === "us" ? "us" : "sg";
-  let cycle = "m";
+  const urlCycle = (params.get("cycle") || "").toLowerCase();
+  let cycle = (urlCycle === "monthly" || urlCycle === "m") ? "m"
+    : (urlCycle === "quarterly" || urlCycle === "q") ? "q"
+    : "y";
   let mode = "personal";
-  let insured = false;
+  const urlIns = (params.get("ins") || "").toLowerCase();
+  let insured = (urlIns === "0" || urlIns === "false") ? false : true;
   let wbScene = "claude";
   let selectedHighSpec = "m4-24-512";
   let liveAvail = null;
@@ -2232,6 +2543,15 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   const insBar = $("insBar");
   const insToggle = $("insToggle");
   const insBadge = $("insBadge");
+  const insDesc = $("insDesc");
+  const insStateTxt = $("insStateTxt");
+  const dealStrip = $("dealStrip");
+  const dealIco = $("dealIco");
+  const dealText = $("dealText");
+  const dealAct = $("dealAct");
+  const dealActTxt = $("dealActTxt");
+  const heroStage = $("heroStage");
+  const heroFloat = $("heroFloat");
   const heroDot = $("heroDot");
   const heroAvail = $("heroAvail");
   const regTagSg = $("regTagSg");
@@ -2239,7 +2559,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   const cmpRows = $("cmpRows");
   const tip = $("tip");
 
-  /* ---------- Precision Scroll Progress Rail & Active Nav Link ---------- */
+  /* ---------- Precision Scroll Progress Rail, Active Nav Link & Subtle Hero Depth ---------- */
   const scrollRail = $("scrollRail");
   const navAnchors = Array.from(document.querySelectorAll("#navLinks a"));
   const navSections = navAnchors.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
@@ -2255,6 +2575,11 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       if (sec.offsetTop <= mid) activeId = sec.id;
     }
     navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + activeId));
+    if (!reduce && heroStage) {
+      const y = Math.min(scrollY, 720);
+      const shift = (y * 0.045).toFixed(1);
+      heroStage.style.transform = y > 2 ? `translate3d(0,${shift}px,0)` : "";
+    }
   };
   addEventListener("scroll", () => { if (!scrollRaf) scrollRaf = requestAnimationFrame(syncScrollChrome); }, { passive: true });
   addEventListener("resize", () => { if (!scrollRaf) scrollRaf = requestAnimationFrame(syncScrollChrome); }, { passive: true });
@@ -2301,34 +2626,51 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     document.querySelectorAll(".seg").forEach((s) => ro.observe(s));
   }
 
-  /* ---------- Pointer-Tracking Specular Rim & Velvet Sheen ---------- */
+  /* ---------- Pointer-Tracking Specular Rim, Velvet Sheen & Magnetic Button Glow ---------- */
   if (finePointer && !reduce) {
     let activeCard = null;
     let pending = null;
-    const paintSpot = () => {
-      if (!pending) return;
-      const { card, x, y } = pending;
-      pending = null;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", (x - r.left).toFixed(1) + "px");
-      card.style.setProperty("--my", (y - r.top).toFixed(1) + "px");
+    let pendingBtn = null;
+    const paintPointer = () => {
+      if (pending) {
+        const { card, x, y } = pending;
+        pending = null;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (x - r.left).toFixed(1) + "px");
+        card.style.setProperty("--my", (y - r.top).toFixed(1) + "px");
+      }
+      if (pendingBtn) {
+        const { btn, x, y } = pendingBtn;
+        pendingBtn = null;
+        const r = btn.getBoundingClientRect();
+        btn.style.setProperty("--bx", (x - r.left).toFixed(1) + "px");
+        btn.style.setProperty("--by", (y - r.top).toFixed(1) + "px");
+      }
     };
     document.addEventListener("pointermove", (e) => {
       if (e.pointerType !== "mouse") return;
-      const card = e.target && e.target.closest ? e.target.closest(".craft-card") : null;
+      const target = e.target && e.target.closest ? e.target : null;
+      const card = target ? target.closest(".craft-card") : null;
+      const btn = target ? target.closest(".btn") : null;
       if (activeCard && activeCard !== card) activeCard.classList.remove("lit");
       activeCard = card;
-      if (!card) return;
-      card.classList.add("lit");
-      pending = { card, x: e.clientX, y: e.clientY };
-      requestAnimationFrame(paintSpot);
+      let queued = false;
+      if (card) {
+        card.classList.add("lit");
+        pending = { card, x: e.clientX, y: e.clientY };
+        queued = true;
+      }
+      if (btn) {
+        pendingBtn = { btn, x: e.clientX, y: e.clientY };
+        queued = true;
+      }
+      if (queued) requestAnimationFrame(paintPointer);
     }, { passive: true });
     document.addEventListener("pointerleave", () => {
       if (activeCard) { activeCard.classList.remove("lit"); activeCard = null; }
     });
 
     /* Subtle Hero 3D hardware parallax */
-    const heroStage = $("heroStage");
     const heroDev = $("heroDev");
     if (heroStage && heroDev) {
       let rafTilt = 0;
@@ -2384,15 +2726,67 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     });
   }
 
-  const flipNum = (el, val, animate) => {
+  /* ---------- Silky Odometer Number Roll & Visual Sweeps ---------- */
+  const rollJobs = new WeakMap();
+  const rollNum = (el, targetVal, animate, isDrop = false) => {
     if (!el) return;
-    const text = fmtInt(val);
-    if (animate && !reduce && el.textContent !== text) {
-      el.classList.remove("flip");
-      void el.offsetWidth;
-      el.classList.add("flip");
+    const prevJob = rollJobs.get(el);
+    if (prevJob) cancelAnimationFrame(prevJob);
+    const prevNum = Number.parseInt((el.dataset.numVal || el.textContent || "").replace(/[^\d]/g, ""), 10);
+    el.dataset.numVal = String(targetVal);
+    const finalText = fmtInt(targetVal);
+    if (!animate || reduce || !Number.isFinite(prevNum) || prevNum === targetVal) {
+      el.textContent = finalText;
+      return;
     }
-    el.textContent = text;
+    el.classList.remove("kick", "kick-save");
+    void el.offsetWidth;
+    el.classList.add(isDrop ? "kick-save" : "kick");
+    const start = performance.now();
+    const duration = 420;
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const ease = p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+      const cur = Math.round(prevNum + (targetVal - prevNum) * ease);
+      el.textContent = fmtInt(cur);
+      if (p < 1) {
+        rollJobs.set(el, requestAnimationFrame(tick));
+      } else {
+        rollJobs.delete(el);
+        el.textContent = finalText;
+      }
+    };
+    rollJobs.set(el, requestAnimationFrame(tick));
+  };
+
+  const restartClass = (el, cls) => {
+    if (!el || reduce) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  };
+
+  const triggerCardSweep = (cls) => {
+    if (reduce) return;
+    document.querySelectorAll(`#panel-${mode} .pcard, #panel-${mode} .mac-flagship`).forEach((card) => {
+      card.classList.remove("sweep-save", "sweep-ins");
+      void card.offsetWidth;
+      card.classList.add(cls);
+    });
+  };
+
+  const triggerInsBurst = () => {
+    if (reduce) return;
+    restartClass(insBar, "shield-burst");
+    triggerCardSweep("sweep-ins");
+    ["feat-max-ins", "feat-ultra-ins"].forEach((id) => restartClass($(id), "ins-flash"));
+  };
+
+  const enterActivePanel = () => {
+    if (reduce) return;
+    const panel = $("panel-" + mode);
+    if (!panel) return;
+    restartClass(panel, "entering");
   };
 
   function checkoutHref(tier, qty = 1, cycOverride = null, regionOverride = null) {
@@ -2475,15 +2869,33 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     }
 
     const activeCount = liveAvail ? liveAvail[region] : null;
-    const ctaText = activeCount === 0 ? t["cta.waitlist"] : t["cta.order"];
+    const months = MONTHS[cycle];
+    const saveFor = (item) => Math.max(0, item.base.m * months - item.base[cycle]);
+    const ctaLabelFor = (tier) => {
+      if (activeCount === 0) return t["cta.waitlist"];
+      const item = CATALOG[tier];
+      const isPers = tier && tier.startsWith("personal_");
+      if (isPers && insured) {
+        if (cycle === "y") return t["cta.orderYearIns"];
+        if (cycle === "q") return t["cta.orderQtrIns"];
+        return t["cta.orderMoIns"];
+      }
+      if (item && cycle === "y") return t["cta.orderYearSave"].replace("{save}", fmtMoney(saveFor(item)));
+      if (item && cycle === "q") return t["cta.orderQtrSave"].replace("{save}", fmtMoney(saveFor(item)));
+      return t["cta.order"];
+    };
     document.querySelectorAll(".js-plan-cta").forEach((a) => {
       const tier = a.dataset.tier;
       a.href = checkoutHref(tier, 1);
-      if (a.closest("#pricing")) a.textContent = ctaText;
+      if (a.closest("#pricing")) {
+        const txt = a.querySelector(".cta-txt");
+        if (txt) txt.textContent = ctaLabelFor(tier);
+        else a.textContent = ctaLabelFor(tier);
+      }
     });
     const consoleHome = `${CONSOLE_URL}/?lang=${lang}`;
     document.querySelectorAll(".js-console").forEach((a) => { a.href = consoleHome; });
-    document.querySelectorAll(".js-checkout-bulk").forEach((a) => { a.href = checkoutHref("mac_only", 5, "quarterly"); });
+    document.querySelectorAll(".js-checkout-bulk").forEach((a) => { a.href = checkoutHref("mac_only", 5, "yearly"); });
 
     renderHardwareMatrix(t);
     requestAnimationFrame(() => positionAllThumbs(false));
@@ -2502,8 +2914,9 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   function renderHardwareMatrix(t) {
     const m4Price = $("hwPriceM4");
     const m6Price = $("hwPriceM6");
-    if (m4Price) m4Price.innerHTML = `${fmtMoney(99)}<span>${t["hw.price.from"]}</span>`;
-    if (m6Price) m6Price.innerHTML = `${fmtMoney(99)}<span>${t["hw.price.from"]}</span>`;
+    const macMoEq = Math.round(CATALOG.mac_only.base[cycle] / MONTHS[cycle]);
+    if (m4Price) m4Price.innerHTML = `${fmtMoney(macMoEq)}<span>${t["hw.price.from"]}</span>`;
+    if (m6Price) m6Price.innerHTML = `${fmtMoney(macMoEq)}<span>${t["hw.price.from"]}</span>`;
 
     const hsInfo = HIGH_SPECS[selectedHighSpec] || HIGH_SPECS["m4-24-512"];
     const highMemEl = $("hwHighMem");
@@ -2666,12 +3079,67 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
 
     if (insBar && insToggle && insBadge) {
       insBar.classList.toggle("on", insured);
+      insBar.classList.toggle("off-warn", !insured);
       insToggle.setAttribute("aria-checked", String(insured));
       insToggle.setAttribute("aria-label", t["ins.title"]);
       insBadge.textContent = insured ? t["ins.badgeOn"] : t["ins.badge"].replace("{p}", fmtMoney(60));
+      if (insStateTxt) insStateTxt.textContent = insured ? t["ins.stateOn"] : t["ins.stateOff"];
+      if (insDesc) {
+        const deltaUsd = Math.round((CATALOG.personal_max.base.y + CATALOG.personal_max.insMo * 12) / 12) - CATALOG.personal_max.base.m;
+        insDesc.textContent = insured
+          ? t["ins.desc"]
+          : t["ins.descOff"].replace("{delta}", fmtMoney(Math.max(1, deltaUsd)));
+      }
+    }
+
+    // Smart contextual deal guidance strip
+    if (dealStrip && dealText && dealAct && dealActTxt) {
+      const saveY = (k) => Math.max(0, CATALOG[k].base.m * 12 - CATALOG[k].base.y);
+      const maxSaveUsd = mode === "personal" ? saveY("personal_ultra") : mode === "team" ? saveY("prem_bundle") : saveY("mac_only");
+      const saveRangeStr = mode === "personal"
+        ? `${fmtMoney(saveY("personal_max"))} – ${fmtMoney(saveY("personal_ultra"))}`
+        : mode === "team"
+          ? `${fmtMoney(saveY("std_bundle"))} – ${fmtMoney(saveY("prem_bundle"))}`
+          : fmtMoney(saveY("mac_only"));
+      const icoShield = '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>';
+      const icoBolt = '<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z"/></svg>';
+      dealStrip.classList.remove("nudge-yearly", "nudge-ins", "confirmed");
+      if (cycle !== "y") {
+        dealStrip.classList.add("nudge-yearly");
+        dealStrip.dataset.action = "yearly";
+        if (dealIco) dealIco.innerHTML = icoBolt;
+        dealText.innerHTML = t["deal.nudgeYearly"].replace("{maxSave}", fmtMoney(maxSaveUsd));
+        dealActTxt.textContent = t["deal.nudgeYearlyBtn"];
+      } else if (mode === "personal" && !insured) {
+        dealStrip.classList.add("nudge-ins");
+        dealStrip.dataset.action = "insure";
+        if (dealIco) dealIco.innerHTML = icoShield;
+        dealText.innerHTML = t["deal.nudgeIns"].replace("{saveRange}", saveRangeStr);
+        dealActTxt.textContent = t["deal.nudgeInsBtn"];
+      } else {
+        dealStrip.classList.add("confirmed");
+        dealStrip.dataset.action = "";
+        if (dealIco) dealIco.innerHTML = icoShield;
+        dealText.innerHTML = (mode === "personal" ? t["deal.okPersonal"] : t["deal.okOther"]).replace("{saveRange}", saveRangeStr);
+      }
+      if (animate) restartClass(dealStrip, "pop-pulse");
     }
 
     const curSym = sym();
+    const isDrop = cycle === "y" || cycle === "q";
+    const paintSavePill = (id, item) => {
+      const pill = $("save-" + id);
+      if (!pill) return;
+      if (cycle === "m") {
+        pill.textContent = "";
+      } else {
+        const nextTxt = t["save." + cycle].replace("{save}", fmtMoney(saveFor(item)));
+        const changed = pill.textContent !== nextTxt;
+        pill.textContent = nextTxt;
+        if (animate && changed) restartClass(pill, "pop");
+      }
+    };
+
     // Personal cards (Max & Ultra)
     [
       { key: "personal_max", id: "max" },
@@ -2681,18 +3149,25 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       const insTotal = insured ? item.insMo * months : 0;
       const totalUsd = item.base[cycle] + insTotal;
       const moEqUsd = Math.round(totalUsd / months);
+      const listMoUsd = item.base.m + (insured ? item.insMo : 0);
       const cyEl = $("cy-" + id);
       if (cyEl) cyEl.textContent = curSym;
-      flipNum($("price-" + id), moneyVal(moEqUsd), animate);
+      rollNum($("price-" + id), moneyVal(moEqUsd), animate, isDrop);
       const perEl = $("per-" + id);
       if (perEl) perEl.textContent = perText;
+      const origEl = $("orig-" + id);
+      if (origEl) origEl.textContent = cycle === "m" ? "" : fmtMoney(listMoUsd);
+      paintSavePill(id, item);
       const metaEl = $("meta-" + id);
       if (metaEl) {
         const tplKey = (insured ? "meta.personalOn." : "meta.personalOff.") + cycle;
-        metaEl.innerHTML = t[tplKey]
+        const baseMeta = t[tplKey]
           .replace("{total}", fmtMoney(totalUsd))
           .replace("{ins}", fmtMoney(item.insMo))
           .replace("{save}", fmtMoney(saveFor(item)));
+        metaEl.innerHTML = insured
+          ? baseMeta
+          : `${baseMeta}<button type="button" class="ins-quick-btn js-ins-quick">${t["ins.quickAdd"].replace("{ins}", fmtMoney(item.insMo))}</button>`;
       }
       const card = $("card-" + id);
       if (card) card.classList.toggle("insured", insured);
@@ -2708,35 +3183,43 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       { key: "std_bundle", id: "std" },
       { key: "prem_bundle", id: "prem" },
     ].forEach(({ key, id }) => {
-      const totalUsd = CATALOG[key].base[cycle];
+      const item = CATALOG[key];
+      const totalUsd = item.base[cycle];
       const moEqUsd = Math.round(totalUsd / months);
       const cyEl = $("cy-" + id);
       if (cyEl) cyEl.textContent = curSym;
-      flipNum($("price-" + id), moneyVal(moEqUsd), animate);
+      rollNum($("price-" + id), moneyVal(moEqUsd), animate, isDrop);
       const perEl = $("per-" + id);
       if (perEl) perEl.textContent = perText;
+      const origEl = $("orig-" + id);
+      if (origEl) origEl.textContent = cycle === "m" ? "" : fmtMoney(item.base.m);
+      paintSavePill(id, item);
       const metaEl = $("meta-" + id);
       if (metaEl) {
         metaEl.innerHTML = t["meta.team." + cycle]
           .replace("{total}", fmtMoney(totalUsd))
-          .replace("{save}", fmtMoney(saveFor(CATALOG[key])));
+          .replace("{save}", fmtMoney(saveFor(item)));
       }
     });
 
     // Pure Mac card
-    const macTotalUsd = CATALOG.mac_only.base[cycle];
+    const macItem = CATALOG.mac_only;
+    const macTotalUsd = macItem.base[cycle];
     const cyMac = $("cy-mac");
     if (cyMac) cyMac.textContent = curSym;
-    flipNum($("price-mac"), moneyVal(Math.round(macTotalUsd / months)), animate);
+    rollNum($("price-mac"), moneyVal(Math.round(macTotalUsd / months)), animate, isDrop);
     const perMac = $("per-mac");
     if (perMac) perMac.textContent = perText;
+    const origMac = $("orig-mac");
+    if (origMac) origMac.textContent = cycle === "m" ? "" : fmtMoney(macItem.base.m);
+    paintSavePill("mac", macItem);
     const metaMac = $("meta-mac");
     if (metaMac) {
       metaMac.innerHTML = t["meta.mac." + cycle]
         .replace("{total}", fmtMoney(macTotalUsd))
-        .replace("{q}", fmtMoney(CATALOG.mac_only.base.q))
-        .replace("{y}", fmtMoney(CATALOG.mac_only.base.y))
-        .replace("{save}", fmtMoney(saveFor(CATALOG.mac_only)));
+        .replace("{q}", fmtMoney(macItem.base.q))
+        .replace("{y}", fmtMoney(macItem.base.y))
+        .replace("{save}", fmtMoney(saveFor(macItem)));
     }
 
     const footEl = $("pricingFootText");
@@ -2808,8 +3291,10 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   }));
   if (cycSwitch) cycSwitch.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.c === cycle) return;
-    cycle = b.dataset.c;
+    const next = b.dataset.c;
+    cycle = next;
     renderPricing(T[lang], true);
+    if (next === "y") triggerCardSweep("sweep-save");
   }));
   function wireArrowNav(container, onPick) {
     if (!container) return;
@@ -2828,16 +3313,14 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     }));
   }
   if (modeSwitch) {
-    modeSwitch.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    const pickMode = (b) => {
       if (b.dataset.mode === mode) return;
       mode = b.dataset.mode;
       renderPricing(T[lang], false);
-    }));
-    wireArrowNav(modeSwitch, (b) => {
-      if (b.dataset.mode === mode) return;
-      mode = b.dataset.mode;
-      renderPricing(T[lang], false);
-    });
+      enterActivePanel();
+    };
+    modeSwitch.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => pickMode(b)));
+    wireArrowNav(modeSwitch, pickMode);
   }
   document.querySelectorAll(".js-cur-seg button").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.cur === currency) return;
@@ -2861,16 +3344,21 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   const highVarGroup = $("highVarGroup");
   if (highVarGroup) {
     highVarGroup.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.spec === selectedHighSpec) return;
       selectedHighSpec = b.dataset.spec;
       highVarGroup.querySelectorAll("button").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.spec === selectedHighSpec)));
       renderHardwareMatrix(T[lang]);
+      restartClass($("hwHighMem"), "swap");
     }));
   }
 
-  const toggleIns = () => {
-    insured = !insured;
+  const setInsured = (next) => {
+    if (insured === next) return;
+    insured = next;
     renderPricing(T[lang], true);
+    if (insured) triggerInsBurst();
   };
+  const toggleIns = () => setInsured(!insured);
   if (insBar) {
     insBar.addEventListener("click", (e) => {
       if (e.target === insToggle) return;
@@ -2881,6 +3369,56 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     });
   }
   if (insToggle) insToggle.addEventListener("click", (e) => { e.stopPropagation(); toggleIns(); });
+  if (dealAct && dealStrip) {
+    dealAct.addEventListener("click", () => {
+      const act = dealStrip.dataset.action;
+      if (act === "yearly" && cycle !== "y") {
+        cycle = "y";
+        renderPricing(T[lang], true);
+        triggerCardSweep("sweep-save");
+      } else if (act === "insure" && !insured) {
+        setInsured(true);
+      }
+    });
+  }
+  const pricingSec = $("pricing");
+  if (pricingSec) {
+    pricingSec.addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest(".js-ins-quick") : null;
+      if (btn) {
+        e.preventDefault();
+        setInsured(true);
+      }
+    });
+  }
+
+  /* ---------- Smooth FAQ Accordion Motion ---------- */
+  if (!reduce && typeof Element.prototype.animate === "function") {
+    document.querySelectorAll(".faq details").forEach((det) => {
+      const sum = det.querySelector("summary");
+      const body = det.querySelector("p");
+      if (!sum || !body) return;
+      let anim = null;
+      sum.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (anim) anim.cancel();
+        const startH = det.offsetHeight;
+        if (det.open) {
+          det.style.overflow = "hidden";
+          const endH = sum.offsetHeight;
+          anim = det.animate({ height: [`${startH}px`, `${endH}px`] }, { duration: 250, easing: "cubic-bezier(.22,1,.36,1)" });
+          anim.onfinish = () => { det.open = false; det.style.height = ""; det.style.overflow = ""; anim = null; };
+        } else {
+          det.style.overflow = "hidden";
+          det.open = true;
+          const endH = det.offsetHeight;
+          body.animate({ opacity: [0, 1], transform: ["translateY(-4px)", "none"] }, { duration: 280, easing: "cubic-bezier(.22,1,.36,1)" });
+          anim = det.animate({ height: [`${startH}px`, `${endH}px`] }, { duration: 290, easing: "cubic-bezier(.22,1,.36,1)" });
+          anim.onfinish = () => { det.style.height = ""; det.style.overflow = ""; anim = null; };
+        }
+      });
+    });
+  }
 
   /* ---------- Live Availability & Spec Fetch (non-blocking with graceful fallback) ---------- */
   (async () => {
