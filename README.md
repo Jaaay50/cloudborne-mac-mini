@@ -11,14 +11,15 @@ Single static page (`index.html`, no build step, zero external assets) for renti
   - **Team Seat**:
     - `std_bundle`: **$149/mo** ($411/qtr, $1,430/yr)
     - `prem_bundle`: **$398/mo** ($1,098/qtr, $3,821/yr)
-  - **Mac Only (Standard Pool — M4 / M6 16GB / 256GB)**:
-    - `mac_only`: **$99/mo** ($273/qtr, $950/yr)
+  - **Mac Only**:
+    - `mac_only` (Standard Pool — M4 16GB / 256GB): **$99/mo** ($273/qtr, $950/yr)
+    - `mac_only_m6` (Dedicated M6 Pool — M6 16GB / 256GB): **$115/mo** ($317/qtr, $1,104/yr)
 - Live standard-pool and per-spec ready inventory is fetched non-blockingly from `https://console.mac.cloudborne.cn/api/public/availability` (2.8s timeout, graceful fallback to `{ regions }` or static labels) and rendered across the hero cluster pill + popover, metric strip, SG / US region switcher, and multi-spec hardware matrix.
 - Highlights current connection stack (UU Remote, self-hosted Singapore RustDesk relay, on-demand zero-MITM multi-active OpenSSH jump gateway for Cursor / VS Code Remote-SSH & VNC-over-SSH) and enterprise bulk / formal invoicing / `$39/mo` bring-your-own-Mac colocation.
 - Legal pages live at `/terms/`, `/privacy/`, and `/refund/`.
 - Unlisted private page `split/index.html` remains unlinked and `noindex`.
 - Preview: open `index.html` directly or run `python3 -m http.server` in this folder.
-- Deploy: GitHub Pages from `Jaaay50/cloudborne-mac-mini` `main` root (`CNAME` → `mac.cloudborne.cn`). **Order dependency**: deploy `cloudborne-mac-console` (`v0.11.5+` with retired `PERSONAL_PRO`, `-8%/-20%` full-rent term discounts, and spec-level `/api/public/availability`) to SG2 before or together with pushing this storefront to `main`.
+- Deploy: GitHub Pages from `Jaaay50/cloudborne-mac-mini` `main` root (`CNAME` → `mac.cloudborne.cn`). **Order dependency**: deploy `cloudborne-mac-console` (`v0.11.10+` with `MAC_ONLY_M6` independent tier & M6 pool isolation, retired `PERSONAL_PRO`, `-8%/-20%` full-rent term discounts, and spec-level `/api/public/availability`) to SG2 before or together with pushing this storefront to `main`.
 
 ## Acceptance before and after a push
 

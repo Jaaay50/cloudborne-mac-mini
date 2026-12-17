@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>独享云端 Apple Silicon Mac · 个人账户、Team 与多规格实体机 | Cloudborne</title>
-<meta name="description" content="Cloudborne 新加坡与北美实体 Apple Silicon Mac 独享租赁：M4 / 新款 M6 / 大内存高配与 M4 Max 旗舰算力，个人账户 Max $229 / Ultra $349（可选无忧换新险），Team 席位 $149/月起，纯机器 $99/月起。支持 UU 远程、自建 RustDesk 与按需 OpenSSH（Cursor Remote-SSH），全线免押金在线自动交付。">
+<meta name="description" content="Cloudborne 新加坡与北美实体 Apple Silicon Mac 独享租赁：M4 / 新款 M6 / 大内存高配与 M4 Max 旗舰算力，个人账户 Max $229 / Ultra $349（可选无忧换新险），Team 席位 $149/月起，纯机器 M4 $99/月 · M6 $115/月（年付 8 折）。支持 UU 远程、自建 RustDesk 与按需 OpenSSH（Cursor Remote-SSH），全线免押金在线自动交付。">
 <meta name="theme-color" content="#fbfbfd">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cloudborne">
@@ -828,7 +828,8 @@ html[data-theme="dark"] .ins-bar.on .ins-rec{background:#2563eb;color:#fff}
 
 /* ---------- compare bars ---------- */
 .cmp{margin-top:18px;padding:28px 32px}
-.cmp-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cmp-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+.cmp-head .s{margin-right:auto}
 .cmp h3{font-size:17px;font-weight:650}
 .cmp .s{font-size:13px;color:var(--ink3);font-family:var(--mono)}
 #cmpRows{margin-top:16px;display:flex;flex-direction:column}
@@ -1552,7 +1553,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
             </div>
             <div class="pcard-meta" id="meta-max">年付 <b>$2,918</b> · <span class="hl-ins">已含换新险 +$60/月</span></div>
             <ul class="plist">
-              <li data-i18n="feat.hw">M4 / M6 · 16GB · 256GB 实体独享</li>
+              <li data-i18n="feat.hw">M4 · 16GB · 256GB 实体独享</li>
               <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
               <li data-i18n="max.feat">单机独享个人 Max，适配全天候日常开发</li>
               <li id="feat-max-ins" class="ins-line" data-i18n="feat.insOn">含无忧换新险 · 封号免费换机补号</li>
@@ -1577,7 +1578,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
             </div>
             <div class="pcard-meta" id="meta-ultra">年付 <b>$4,670</b> · <span class="hl-ins">已含换新险 +$110/月</span></div>
             <ul class="plist">
-              <li data-i18n="feat.hw">M4 / M6 · 16GB · 256GB 实体独享</li>
+              <li data-i18n="feat.hw">M4 · 16GB · 256GB 实体独享</li>
               <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
               <li data-i18n="ultra.feat">20× 超高配额，专为长会话 Agent 与高强度并发打造</li>
               <li id="feat-ultra-ins" class="ins-line" data-i18n="feat.insOn">含无忧换新险 · 封号免费换机补号</li>
@@ -1606,7 +1607,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
             </div>
             <div class="pcard-meta" id="meta-std">年付 <b>$1,430</b> · <span class="hl-save">省 $358</span> · 免押金</div>
             <ul class="plist">
-              <li data-i18n="feat.hw">M4 / M6 · 16GB · 256GB 实体独享</li>
+              <li data-i18n="feat.hw">M4 · 16GB · 256GB 实体独享</li>
               <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
               <li data-i18n="team.std.i2">Team 标准席位 · 含 Claude Code</li>
               <li data-i18n="feat.auto">免押金 · 付款后自动分机</li>
@@ -1631,7 +1632,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
             </div>
             <div class="pcard-meta" id="meta-prem">年付 <b>$3,821</b> · <span class="hl-save">省 $955</span> · 免押金</div>
             <ul class="plist">
-              <li data-i18n="feat.hw">M4 / M6 · 16GB · 256GB 实体独享</li>
+              <li data-i18n="feat.hw">M4 · 16GB · 256GB 实体独享</li>
               <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
               <li data-i18n="team.prem.i2">5× 标准用量 · 含 Fable 优先配额</li>
               <li data-i18n="feat.auto">免押金 · 付款后自动分机</li>
@@ -1643,41 +1644,64 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         </div>
       </div>
 
-      <!-- Panel C: Pure Dedicated Mac -->
+      <!-- Panel C: Pure Dedicated Mac (M4 & M6) -->
       <div class="panel" id="panel-mac" role="tabpanel" hidden>
-        <div class="mac-flagship craft-card" id="card-mac" style="--stagger:0">
-          <div class="card-fx" aria-hidden="true"></div>
-          <div class="mac-visual">
-            <img src="assets/mini-front-980.webp" srcset="assets/mini-front-980.webp 980w, assets/mini-front.webp 1960w" sizes="(max-width: 640px) 80vw, 340px" width="1960" height="945" alt="Mac mini" loading="lazy" decoding="async">
-          </div>
-          <div class="mac-copy">
-            <div class="tier-kicker" data-i18n="mac.kicker">BARE METAL · HARDWARE ONLY</div>
+        <div class="grid-2">
+          <article class="pcard craft-card pop" id="card-mac" style="--stagger:0">
+            <div class="card-fx" aria-hidden="true"></div>
+            <div class="tier-kicker" data-i18n="mac.m4.kicker">BARE METAL · STANDARD</div>
             <div class="pcard-top">
-              <h3>Mac mini M4 / M6</h3>
-              <span class="ptag" data-i18n="mac.tag">纯机器独享</span>
+              <h3>Mac mini M4</h3>
+              <span class="ptag" data-i18n="mac.m4.tag">主力标配</span>
             </div>
-            <p class="pcard-sub" data-i18n="mac.sub">整台实体 Mac 归你使用，自由登录自有账号</p>
+            <p class="pcard-sub" data-i18n="mac.m4.sub">M4 实体整机独享，新加坡与北美双区现货</p>
             <div class="pcard-price-row">
               <div class="pcard-price"><span class="cy" id="cy-mac">$</span><span class="n" id="price-mac">79</span><span class="per" id="per-mac">/ 月（折合）</span><span class="orig-price" id="orig-mac">$99</span></div>
               <span class="save-pill" id="save-mac">年省 $238</span>
             </div>
             <div class="pcard-meta" id="meta-mac">年付 <b>$950</b> · <span class="hl-save">省 $238</span> · 免押金</div>
             <ul class="plist">
-              <li data-i18n="feat.hw">M4 / M6 · 16GB · 256GB 实体独享</li>
+              <li data-i18n="feat.hw">M4 · 16GB · 256GB 实体独享</li>
+              <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
+              <li data-i18n="feat.access">UU 远程 · 自建 RustDesk · 按需 SSH</li>
+              <li data-i18n="feat.auto">免押金 · 付款后自动分机</li>
+            </ul>
+            <div class="pcard-foot">
+              <a class="btn block js-plan-cta" data-tier="mac_only" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=mac_only&cycle=yearly&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="pcard craft-card flagship" id="card-mac-m6" style="--stagger:1">
+            <div class="flagship-glow" aria-hidden="true"></div>
+            <div class="card-fx" aria-hidden="true"></div>
+            <div class="tier-kicker" data-i18n="mac.m6.kicker">BARE METAL · NEXT-GEN</div>
+            <div class="pcard-top">
+              <h3>Mac mini M6</h3>
+              <span class="ptag" data-i18n="mac.m6.tag">新款 M6</span>
+            </div>
+            <p class="pcard-sub" data-i18n="mac.m6.sub">新款 M6 实体整机独享，独立现货池直出</p>
+            <div class="pcard-price-row">
+              <div class="pcard-price"><span class="cy" id="cy-mac-m6">$</span><span class="n" id="price-mac-m6">92</span><span class="per" id="per-mac-m6">/ 月（折合）</span><span class="orig-price" id="orig-mac-m6">$115</span></div>
+              <span class="save-pill" id="save-mac-m6">年省 $276</span>
+            </div>
+            <div class="pcard-meta" id="meta-mac-m6">年付 <b>$1,104</b> · <span class="hl-save">省 $276</span> · 免押金</div>
+            <ul class="plist">
+              <li data-i18n="feat.hwM6">M6 · 16GB · 256GB 实体独享</li>
+              <li id="feat-mac-m6-pool">独立 M6 池 · 美国 US</li>
               <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
               <li data-i18n="feat.access">UU 远程 · 自建 RustDesk · 按需 SSH</li>
             </ul>
-            <div class="mac-copy-acts">
-              <a class="btn js-plan-cta" data-tier="mac_only" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=mac_only&cycle=yearly&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
-              <a class="lnk" href="#hardware" data-i18n="mac.moreSpecs">查看高配机型 ›</a>
+            <div class="pcard-foot">
+              <a class="btn luminous block js-plan-cta" data-tier="mac_only_m6" href="https://console.mac.cloudborne.cn/checkout?region=us&plan=mac_only_m6&cycle=yearly&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
             </div>
-          </div>
+          </article>
         </div>
 
-        <article class="cmp craft-card" id="compare" style="--stagger:1">
+        <article class="cmp craft-card" id="compare" style="--stagger:2">
           <div class="cmp-head">
             <h3 data-i18n="cmp.title">纯机器月租对比</h3>
-            <span class="s" data-i18n="cmp.sub">16GB · 256GB 实体整机</span>
+            <span class="s" data-i18n="cmp.sub">M4 16GB · 256GB 实体整机</span>
+            <a class="lnk" href="#hardware" data-i18n="mac.moreSpecs">查看高配机型 ›</a>
           </div>
           <div id="cmpRows"></div>
         </article>
@@ -1731,7 +1755,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         </div>
       </article>
 
-      <!-- Tier 2: M6 Standard Pool -->
+      <!-- Tier 2: M6 Dedicated Pool -->
       <article class="hw-card craft-card">
         <div class="hw-top">
           <div class="hw-head-left">
@@ -1745,12 +1769,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         </div>
         <div class="hw-spec-line">
           <span class="hw-mem">16GB RAM · 256GB SSD</span>
-          <span class="hw-price" id="hwPriceM6">$99<span>/ 月起</span></span>
+          <span class="hw-price" id="hwPriceM6">$115<span>/ 月起</span></span>
         </div>
         <ul class="plist">
           <li data-i18n="hw.m6.i1">新款 Apple M6 物理实体整机</li>
           <li data-i18n="hw.m6.i2">适合高频编译构建与新架构适配验证</li>
-          <li data-i18n="hw.m6.i3">北美标配池同价自动分配，亦可预约指定</li>
+          <li data-i18n="hw.m6.i3">独立 M6 自助现货池，在线付款自动分配</li>
         </ul>
         <div class="hw-foot">
           <span class="hw-reg" id="hwRegM6" data-i18n="hw.reg.us">美国 US</span>
@@ -2076,7 +2100,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     <div class="faq craft-card rv">
       <details><summary data-i18n="faq.q1">个人账户、Team 席位和纯 Mac 有什么区别？</summary><p data-i18n="faq.a1">纯 Mac 仅提供实体主机，您自由登录自有账号；个人账户为单机独享的独立个人订阅（Max / Ultra），彼此隔离且可选无忧换新险；Team 席位通过邮件邀请加入团队空间，适合习惯 Team 模式的客户。</p></details>
       <details><summary data-i18n="faq.q2">「无忧换新险」具体保什么？</summary><p data-i18n="faq.a2">加购后，合规本机使用期间若个人订阅被封或异常，我们为您免费更换一台拥有全新独立 IP 的 Mac mini，并补上同规格订阅（每个账单月含 1 次全额换新保障）。反代、导出凭证、多人共用或离机登录等违规行为不在理赔范围内。</p></details>
-      <details><summary data-i18n="faq.q3">有哪些硬件机型可选？M6 和大内存高配怎么买？</summary><p data-i18n="faq.a3">标准自助池覆盖 M4 16GB/256GB（新加坡与北美）及新款 M6 16GB/256GB（北美），在线支付秒级自动分配；24GB/32GB 大内存高配与 128GB/2TB M4 Max 旗舰机型采用专属人工配机，点击上方「机型」区即可预约档期。</p></details>
+      <details><summary data-i18n="faq.q3">有哪些硬件机型可选？M6 和大内存高配怎么买？</summary><p data-i18n="faq.a3">标准自助池覆盖 M4 16GB/256GB（新加坡与北美，$99/月）；新款 M6 16GB/256GB 采用独立自助池（美国，$115/月、季付 $317、年付 $1,104 折合 $92/月），均支持在线支付秒级自动分配；24GB/32GB 大内存高配与 128GB/2TB M4 Max 旗舰机型采用专属人工配机，点击上方「机型」区即可预约档期。</p></details>
       <details><summary data-i18n="faq.q4">支持哪些远程连接方式？可以用 Cursor / VS Code Remote-SSH 吗？</summary><p data-i18n="faq.a4">每台主机标配 UU 远程原生桌面与自建新加坡双节点 RustDesk。开发者还可按需向支持申请开启原生 OpenSSH 跳板网关（新加坡双活 + 美西节点），通过一次性领取链接直接接入终端、Cursor / VS Code Remote-SSH 与 VNC-over-SSH。</p></details>
       <details><summary data-i18n="faq.q5">付款后多久拿到机器？支持哪些支付方式？</summary><p data-i18n="faq.a5">全线套餐均为 $0 押金，支持 Stripe 国际银行卡与微信支付（自动续费或单期预付）。现货充足时付款后几十秒自动分配主机并在控制台展示凭据；带订阅套餐也会先立即交付主机并同步配置订阅。</p></details>
       <details><summary data-i18n="faq.q6">为什么不能登录个人 Apple ID？</summary><p data-i18n="faq.a6">登录个人 Apple ID 可能触发「查找我的 Mac」硬件激活锁，导致退租无法重装回收。安装软件请使用 Homebrew 或官网安装包，iOS/macOS 开发签名请使用 App Store Connect API Key。</p></details>
@@ -2134,6 +2158,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   // Personal Account tiers start at Max and Ultra. Quarterly (-8%) and yearly (-20%) discounts apply to plan rent (excluding cover).
   const CATALOG = {
     mac_only:       { base: { m: 99,  q: 273,  y: 950  }, insMo: 0   },
+    mac_only_m6:    { base: { m: 115, q: 317,  y: 1104 }, insMo: 0   },
     personal_max:   { base: { m: 229, q: 632,  y: 2198 }, insMo: 60  },
     personal_ultra: { base: { m: 349, q: 963,  y: 3350 }, insMo: 110 },
     std_bundle:     { base: { m: 149, q: 411,  y: 1430 }, insMo: 0   },
@@ -2209,8 +2234,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "ultra.kicker": "PERSONAL · 20× FLAGSHIP", "ultra.tag": "旗舰 20×", "ultra.sub": "对标个人 Ultra（20× 级配额 · 最高优先级）", "ultra.feat": "20× 超高配额，专为长会话 Agent 与高强度并发打造",
       "team.std.kicker": "TEAM · STANDARD", "team.std.name": "Team 标准席位", "team.std.tag": "团队协作", "team.std.sub": "独享 Mac ＋ Claude Team 标准席位", "team.std.i2": "Team 标准席位 · 含 Claude Code",
       "team.prem.kicker": "TEAM · PREMIUM 5×", "team.prem.name": "Team 高级席位", "team.prem.tag": "5× 用量", "team.prem.sub": "独享 Mac ＋ Claude Team 高级席位", "team.prem.i2": "5× 标准用量 · 含 Fable 优先配额",
-      "mac.kicker": "BARE METAL · HARDWARE ONLY", "mac.tag": "纯机器独享", "mac.sub": "整台实体 Mac 归你使用，自由登录自有账号", "mac.moreSpecs": "查看高配机型 ›",
-      "feat.hw": "M4 / M6 · 16GB · 256GB 实体独享",
+      "mac.m4.kicker": "BARE METAL · STANDARD", "mac.m4.tag": "主力标配", "mac.m4.sub": "M4 实体整机独享，新加坡与北美双区现货",
+      "mac.m6.kicker": "BARE METAL · NEXT-GEN", "mac.m6.tag": "新款 M6", "mac.m6.sub": "新款 M6 实体整机独享，独立现货池直出",
+      "mac.moreSpecs": "查看高配机型 ›",
+      "feat.hw": "M4 · 16GB · 256GB 实体独享",
+      "feat.hwM6": "M6 · 16GB · 256GB 实体独享",
+      "feat.m6Pool": "独立 M6 池 · {reg}",
       "feat.ip": "独立静态出口 IP · 不限流量",
       "feat.auto": "免押金 · 付款后自动分机",
       "feat.access": "UU 远程 · 自建 RustDesk · 按需 SSH",
@@ -2234,7 +2263,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "cta.orderMoIns": "立即开通 · 含换新险",
       "cta.orderYearSave": "年付开通 · 省 {save}",
       "cta.orderQtrSave": "季付开通 · 省 {save}",
-      "cmp.title": "纯机器月租对比", "cmp.sub": "16GB · 256GB 实体整机",
+      "cmp.title": "纯机器月租对比", "cmp.sub": "M4 16GB · 256GB 实体整机",
       "cmp.us": "Cloudborne", "cmp.mo": "/月", "cmp.same": "同价", "cmp.more": "贵",
       "pricing.foot": "全线 $0 押金 · 美元结算 · 季付 −8% / 年付 −20%（适用于套餐租金，不含换新险）",
       "pricing.footCny": "全线 $0 押金 · 季付 −8% / 年付 −20%（不含换新险）· 人民币按 1 USD ≈ ¥7.2 参考（美元结算）",
@@ -2249,7 +2278,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "hw.m6.name": "新款 M6 芯片",
       "hw.m6.i1": "新款 Apple M6 物理实体整机",
       "hw.m6.i2": "适合高频编译构建与新架构适配验证",
-      "hw.m6.i3": "北美标配池同价自动分配，亦可预约指定",
+      "hw.m6.i3": "独立 M6 自助现货池，在线付款自动分配",
       "hw.high.name": "大内存高配主机",
       "hw.high.i1": "大型 Xcode 工程、多容器联调与高并发编译",
       "hw.high.i2": "支持纯硬件或搭配个人账户 / Team 定制交付",
@@ -2302,7 +2331,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "faq.q2": "「无忧换新险」具体保什么？",
       "faq.a2": "加购后，合规本机使用期间若个人订阅被封或异常，我们为您免费更换一台拥有全新独立 IP 的 Mac mini，并补上同规格订阅（每个账单月含 1 次全额换新保障）。反代、导出凭证、多人共用或离机登录等违规行为不在理赔范围内。",
       "faq.q3": "有哪些硬件机型可选？M6 和大内存高配怎么买？",
-      "faq.a3": "标准自助池覆盖 M4 16GB/256GB（新加坡与北美）及新款 M6 16GB/256GB（北美），在线支付秒级自动分配；24GB/32GB 大内存高配与 128GB/2TB M4 Max 旗舰机型采用专属人工配机，点击上方「机型」区即可预约档期。",
+      "faq.a3": "标准自助池覆盖 M4 16GB/256GB（新加坡与北美，$99/月）；新款 M6 16GB/256GB 采用独立自助池（美国，$115/月、季付 $317、年付 $1,104 折合 $92/月），均支持在线支付秒级自动分配；24GB/32GB 大内存高配与 128GB/2TB M4 Max 旗舰机型采用专属人工配机，点击上方「机型」区即可预约档期。",
       "faq.q4": "支持哪些远程连接方式？可以用 Cursor / VS Code Remote-SSH 吗？",
       "faq.a4": "每台主机标配 UU 远程原生桌面与自建新加坡双节点 RustDesk。开发者还可按需向支持申请开启原生 OpenSSH 跳板网关（新加坡双活 + 美西节点），通过一次性领取链接直接接入终端、Cursor / VS Code Remote-SSH 与 VNC-over-SSH。",
       "faq.q5": "付款后多久拿到机器？支持哪些支付方式？",
@@ -2378,8 +2407,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "ultra.kicker": "PERSONAL · 20× FLAGSHIP", "ultra.tag": "Flagship 20×", "ultra.sub": "Aligned with Ultra (20× tier · highest priority limits)", "ultra.feat": "20× ceiling for long-running agents and sustained throughput",
       "team.std.kicker": "TEAM · STANDARD", "team.std.name": "Team Standard", "team.std.tag": "Team", "team.std.sub": "Dedicated Mac + Claude Team Standard seat", "team.std.i2": "Standard seat · includes Claude Code",
       "team.prem.kicker": "TEAM · PREMIUM 5×", "team.prem.name": "Team Premium", "team.prem.tag": "5× usage", "team.prem.sub": "Dedicated Mac + Claude Team Premium seat", "team.prem.i2": "5× Standard usage · Fable included",
-      "mac.kicker": "BARE METAL · HARDWARE ONLY", "mac.tag": "Hardware only", "mac.sub": "A dedicated physical Mac mini — bring your own accounts", "mac.moreSpecs": "Explore upgraded specs ›",
-      "feat.hw": "M4 / M6 · 16GB · 256GB physical Mac",
+      "mac.m4.kicker": "BARE METAL · STANDARD", "mac.m4.tag": "Standard", "mac.m4.sub": "Dedicated M4 Mac mini — ready across SG & US",
+      "mac.m6.kicker": "BARE METAL · NEXT-GEN", "mac.m6.tag": "New M6", "mac.m6.sub": "Dedicated Apple M6 Mac mini — separate instant pool",
+      "mac.moreSpecs": "Explore upgraded specs ›",
+      "feat.hw": "M4 · 16GB · 256GB physical Mac",
+      "feat.hwM6": "M6 · 16GB · 256GB physical Mac",
+      "feat.m6Pool": "Dedicated M6 pool · {reg}",
       "feat.ip": "Dedicated static exit IP · unmetered",
       "feat.auto": "$0 deposit · auto-allocated on payment",
       "feat.access": "UU Remote · Self-hosted RustDesk · On-demand SSH",
@@ -2403,7 +2436,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "cta.orderMoIns": "Deploy with Cover",
       "cta.orderYearSave": "Deploy Yearly · Save {save}",
       "cta.orderQtrSave": "Deploy Quarterly · Save {save}",
-      "cmp.title": "Hardware-only monthly comparison", "cmp.sub": "16GB · 256GB dedicated host",
+      "cmp.title": "Hardware-only monthly comparison", "cmp.sub": "M4 16GB · 256GB dedicated host",
       "cmp.us": "Cloudborne", "cmp.mo": "/mo", "cmp.same": "same price", "cmp.more": "more",
       "pricing.foot": "$0 deposit across all plans · Billed in USD · Quarterly −8% / Yearly −20% on plan rent (excl. cover)",
       "pricing.footCny": "$0 deposit · Quarterly −8% / Yearly −20% on plan rent (excl. cover) · CNY ref 1 USD ≈ ¥7.2 (billed in USD)",
@@ -2418,7 +2451,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "hw.m6.name": "New M6 Silicon",
       "hw.m6.i1": "Latest Apple M6 bare-metal Mac mini",
       "hw.m6.i2": "Built for fast compiles and next-gen silicon validation",
-      "hw.m6.i3": "Same standard-pool pricing in US, or reserve directly",
+      "hw.m6.i3": "Dedicated M6 self-service pool, auto-allocated on payment",
       "hw.high.name": "High-Memory Workstations",
       "hw.high.i1": "Heavy Xcode builds, multi-container stacks & CI matrices",
       "hw.high.i2": "Available as hardware-only or paired with Personal / Team",
@@ -2471,7 +2504,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "faq.q2": "What does Ban-Replacement Cover include?",
       "faq.a2": "If a compliant Personal Account is banned or disrupted, we move you to a replacement Mac mini with a brand-new dedicated IP and restore the same subscription tier (1 replacement per billing month). Reverse-proxying, credential export, sharing, or off-host logins are excluded.",
       "faq.q3": "Which hardware specs are available? How do I order M6 or high-memory Macs?",
-      "faq.a3": "The instant self-service pool covers M4 16GB/256GB (SG & US) and new M6 16GB/256GB (US). Upgraded 24GB/32GB workstations and the flagship M4 Max 128GB/2TB are allocated directly by our ops team — use the Hardware section above to reserve.",
+      "faq.a3": "The standard self-service pool covers M4 16GB/256GB (SG & US, $99/mo list); new M6 16GB/256GB runs in its own dedicated self-service pool (US, $115/mo, $317/qtr, $1,104/yr or $92/mo eq.), both auto-allocated within seconds. Upgraded 24GB/32GB workstations and the flagship M4 Max 128GB/2TB are allocated directly by our ops team — use the Hardware section above to reserve.",
       "faq.q4": "How do I connect? Is Cursor / VS Code Remote-SSH supported?",
       "faq.a4": "Every Mac comes ready for UU Remote and our self-hosted dual-node Singapore RustDesk relay. Developers can also request on-demand OpenSSH jump gateway access (SG dual-active + US West) with a one-time burn-on-read invite link for native SSH, Cursor / VS Code Remote-SSH, and VNC-over-SSH.",
       "faq.q5": "How fast is provisioning? What payment methods work?",
@@ -2868,11 +2901,18 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       }
     }
 
-    const activeCount = liveAvail ? liveAvail[region] : null;
+    const stdCount = liveAvail ? liveAvail[region] : null;
+    const m6Spec = liveSpecs ? liveSpecs.get("m6-16-256") : null;
+    const m6Sg = m6Spec ? (m6Spec.available.SG || 0) : null;
+    const m6Us = m6Spec ? (m6Spec.available.US || 0) : null;
+    const m6PoolEl = $("feat-mac-m6-pool");
+    if (m6PoolEl) {
+      m6PoolEl.textContent = t["feat.m6Pool"].replace("{reg}", formatRegionsLabel(m6Spec ? m6Spec.deployedRegions : null, "hw.reg.us", t));
+    }
     const months = MONTHS[cycle];
     const saveFor = (item) => Math.max(0, item.base.m * months - item.base[cycle]);
-    const ctaLabelFor = (tier) => {
-      if (activeCount === 0) return t["cta.waitlist"];
+    const ctaLabelFor = (tier, availCount) => {
+      if (availCount === 0) return t["cta.waitlist"];
       const item = CATALOG[tier];
       const isPers = tier && tier.startsWith("personal_");
       if (isPers && insured) {
@@ -2886,11 +2926,36 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     };
     document.querySelectorAll(".js-plan-cta").forEach((a) => {
       const tier = a.dataset.tier;
-      a.href = checkoutHref(tier, 1);
+      let targetReg = region;
+      let availCount = stdCount;
+      let labelOverride = null;
+      if (tier === "mac_only_m6") {
+        if (m6Spec === null) {
+          targetReg = "us";
+          availCount = null;
+        } else {
+          const curM6 = region === "sg" ? m6Sg : m6Us;
+          const otherReg = region === "sg" ? "us" : "sg";
+          const otherM6 = otherReg === "sg" ? m6Sg : m6Us;
+          if (curM6 > 0) {
+            targetReg = region;
+            availCount = curM6;
+          } else if (otherM6 > 0) {
+            targetReg = otherReg;
+            availCount = otherM6;
+            labelOverride = otherReg === "us" ? t["hw.cta.deployUs"] : t["hw.cta.deploySg"];
+          } else {
+            targetReg = region;
+            availCount = 0;
+          }
+        }
+      }
+      a.href = checkoutHref(tier, 1, null, targetReg);
       if (a.closest("#pricing")) {
+        const label = labelOverride || ctaLabelFor(tier, availCount);
         const txt = a.querySelector(".cta-txt");
-        if (txt) txt.textContent = ctaLabelFor(tier);
-        else a.textContent = ctaLabelFor(tier);
+        if (txt) txt.textContent = label;
+        else a.textContent = label;
       }
     });
     const consoleHome = `${CONSOLE_URL}/?lang=${lang}`;
@@ -2915,8 +2980,9 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     const m4Price = $("hwPriceM4");
     const m6Price = $("hwPriceM6");
     const macMoEq = Math.round(CATALOG.mac_only.base[cycle] / MONTHS[cycle]);
+    const m6MoEq = Math.round(CATALOG.mac_only_m6.base[cycle] / MONTHS[cycle]);
     if (m4Price) m4Price.innerHTML = `${fmtMoney(macMoEq)}<span>${t["hw.price.from"]}</span>`;
-    if (m6Price) m6Price.innerHTML = `${fmtMoney(macMoEq)}<span>${t["hw.price.from"]}</span>`;
+    if (m6Price) m6Price.innerHTML = `${fmtMoney(m6MoEq)}<span>${t["hw.price.from"]}</span>`;
 
     const hsInfo = HIGH_SPECS[selectedHighSpec] || HIGH_SPECS["m4-24-512"];
     const highMemEl = $("hwHighMem");
@@ -3007,7 +3073,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
           const targetReg = (region === "sg" && m6Sg > 0) ? "sg" : (m6Us > 0 ? "us" : "sg");
           ctaM6.textContent = targetReg === "sg" ? t["hw.cta.deploySg"] : t["hw.cta.deployUs"];
           ctaM6.classList.remove("alt");
-          ctaM6.href = checkoutHref("mac_only", 1, null, targetReg);
+          ctaM6.href = checkoutHref("mac_only_m6", 1, null, targetReg);
         }
       } else {
         setHwBadge("hwStatM6", "", t["hw.stat.full"]);
@@ -3095,12 +3161,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     // Smart contextual deal guidance strip
     if (dealStrip && dealText && dealAct && dealActTxt) {
       const saveY = (k) => Math.max(0, CATALOG[k].base.m * 12 - CATALOG[k].base.y);
-      const maxSaveUsd = mode === "personal" ? saveY("personal_ultra") : mode === "team" ? saveY("prem_bundle") : saveY("mac_only");
+      const maxSaveUsd = mode === "personal" ? saveY("personal_ultra") : mode === "team" ? saveY("prem_bundle") : saveY("mac_only_m6");
       const saveRangeStr = mode === "personal"
         ? `${fmtMoney(saveY("personal_max"))} – ${fmtMoney(saveY("personal_ultra"))}`
         : mode === "team"
           ? `${fmtMoney(saveY("std_bundle"))} – ${fmtMoney(saveY("prem_bundle"))}`
-          : fmtMoney(saveY("mac_only"));
+          : `${fmtMoney(saveY("mac_only"))} – ${fmtMoney(saveY("mac_only_m6"))}`;
       const icoShield = '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>';
       const icoBolt = '<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z"/></svg>';
       dealStrip.classList.remove("nudge-yearly", "nudge-ins", "confirmed");
@@ -3202,25 +3268,30 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       }
     });
 
-    // Pure Mac card
-    const macItem = CATALOG.mac_only;
-    const macTotalUsd = macItem.base[cycle];
-    const cyMac = $("cy-mac");
-    if (cyMac) cyMac.textContent = curSym;
-    rollNum($("price-mac"), moneyVal(Math.round(macTotalUsd / months)), animate, isDrop);
-    const perMac = $("per-mac");
-    if (perMac) perMac.textContent = perText;
-    const origMac = $("orig-mac");
-    if (origMac) origMac.textContent = cycle === "m" ? "" : fmtMoney(macItem.base.m);
-    paintSavePill("mac", macItem);
-    const metaMac = $("meta-mac");
-    if (metaMac) {
-      metaMac.innerHTML = t["meta.mac." + cycle]
-        .replace("{total}", fmtMoney(macTotalUsd))
-        .replace("{q}", fmtMoney(macItem.base.q))
-        .replace("{y}", fmtMoney(macItem.base.y))
-        .replace("{save}", fmtMoney(saveFor(macItem)));
-    }
+    // Pure Mac cards (M4 & M6)
+    [
+      { key: "mac_only", id: "mac" },
+      { key: "mac_only_m6", id: "mac-m6" },
+    ].forEach(({ key, id }) => {
+      const macItem = CATALOG[key];
+      const macTotalUsd = macItem.base[cycle];
+      const cyMac = $("cy-" + id);
+      if (cyMac) cyMac.textContent = curSym;
+      rollNum($("price-" + id), moneyVal(Math.round(macTotalUsd / months)), animate, isDrop);
+      const perMac = $("per-" + id);
+      if (perMac) perMac.textContent = perText;
+      const origMac = $("orig-" + id);
+      if (origMac) origMac.textContent = cycle === "m" ? "" : fmtMoney(macItem.base.m);
+      paintSavePill(id, macItem);
+      const metaMac = $("meta-" + id);
+      if (metaMac) {
+        metaMac.innerHTML = t["meta.mac." + cycle]
+          .replace("{total}", fmtMoney(macTotalUsd))
+          .replace("{q}", fmtMoney(macItem.base.q))
+          .replace("{y}", fmtMoney(macItem.base.y))
+          .replace("{save}", fmtMoney(saveFor(macItem)));
+      }
+    });
 
     const footEl = $("pricingFootText");
     if (footEl) footEl.textContent = currency === "cny" ? t["pricing.footCny"] : t["pricing.foot"];
