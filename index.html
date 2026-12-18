@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>独享云端 Apple Silicon Mac · 个人账户、Team 与多规格实体机 | Cloudborne</title>
-<meta name="description" content="Cloudborne 新加坡与北美实体 Apple Silicon Mac 独享租赁：M4 / 新款 M6 / 大内存高配与 M4 Max 旗舰算力，个人账户 Max $229 / Ultra $349（可选无忧换新险），Team 席位 $149/月起，纯机器 M4 $99/月 · M6 $115/月（年付 8 折）。支持 UU 远程、自建 RustDesk 与按需 OpenSSH（Cursor Remote-SSH），全线免押金在线自动交付。">
+<meta name="description" content="Cloudborne 新加坡与北美实体 Apple Silicon Mac 独享租赁：M4 / 新款 M6 / 大内存高配与 M4 Max 旗舰算力，个人账户 Pro $167 / Max $229 / Ultra $349（可选无忧换新险），Team 席位 $149/月起，纯机器 M4 $99/月 · M6 $115/月（年付 8 折）。支持 UU 远程、自建 RustDesk 与按需 OpenSSH（Cursor Remote-SSH），全线免押金在线自动交付。">
 <meta name="theme-color" content="#fbfbfd">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cloudborne">
 <meta property="og:url" content="https://mac.cloudborne.cn/">
 <meta property="og:title" content="独享云端 Apple Silicon Mac · 个人账户、Team 与多规格实体机 | Cloudborne">
-<meta property="og:description" content="新加坡与北美实体 Mac 集群（M4 / M6 / 高配大内存），独立静态 IP，个人账户 Max / Ultra、Team 席位与纯机器独享，全线免押金自动分机。">
+<meta property="og:description" content="新加坡与北美实体 Mac 集群（M4 / M6 / 高配大内存），独立静态 IP，个人账户 Pro / Max / Ultra、Team 席位与纯机器独享，全线免押金自动分机。">
 <meta property="og:image" content="https://mac.cloudborne.cn/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -487,7 +487,7 @@ html[data-theme="dark"] .dev .refl{opacity:.09}
 .head p{margin-top:13px;font-size:16.5px;color:var(--ink2);line-height:1.62}
 
 /* ---------- 2. pricing & configurator deck ---------- */
-.pricing-stage{max-width:960px;margin:30px auto 0}
+.pricing-stage{max-width:1104px;margin:30px auto 0}
 .mode-wrap{display:flex;justify-content:center}
 .mode-seg{padding:4px;border-radius:999px;background:var(--seg);box-shadow:inset 0 1px 2px rgba(15,23,42,.05)}
 .mode-seg .seg-thumb{top:4px;bottom:4px;border-radius:999px}
@@ -683,6 +683,16 @@ html[data-theme="dark"] .ins-bar.on .ins-rec{background:#2563eb;color:#fff}
 }
 @keyframes panelCardIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.986)}to{opacity:1;transform:none}}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid-3 .pcard{padding:26px 24px 24px}
+.grid-3 .pcard-sub{font-size:13.5px;min-height:40px}
+.grid-3 .pcard-price{flex-wrap:wrap;gap:2px 6px}
+.grid-3 .pcard-price .cy{font-size:19px}
+.grid-3 .pcard-price .n{font-size:44px}
+.grid-3 .pcard-price .per{font-size:13.5px;margin-left:0}
+.grid-3 .orig-price{font-size:14.5px;margin-left:2px}
+.grid-3 .pcard-meta{font-size:13px;min-height:48px}
+.grid-3 .plist li{font-size:14px}
 
 .pcard{padding:28px 30px 26px;display:flex;flex-direction:column;overflow:hidden}
 .pcard:hover{transform:translateY(-4px);border-color:var(--line-s);box-shadow:var(--sh-hover)}
@@ -1250,6 +1260,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
 }
 
 /* ---------- responsive ---------- */
+@media (max-width:1080px){
+  .grid-3{gap:14px}
+  .grid-3 .pcard{padding:22px 18px 20px}
+  .grid-3 .pcard-price .n{font-size:38px}
+  .grid-3 .orig-price{margin-left:0}
+}
 @media (max-width:1024px){
   .nav .wrap{grid-template-columns:1fr auto}
   .links{display:none}
@@ -1259,7 +1275,15 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   .eng-rail{grid-template-columns:1fr;max-width:600px;margin-left:auto;margin-right:auto}
   .eng-cell{border-right:0;border-bottom:1px solid var(--hair)}
   .eng-cell:last-child{border-bottom:0}
-  .steps,.hw-grid,.grid-2{grid-template-columns:1fr;max-width:600px;margin-left:auto;margin-right:auto}
+  .steps,.hw-grid,.grid-2,.grid-3{grid-template-columns:1fr;max-width:600px;margin-left:auto;margin-right:auto}
+  .grid-3 .pcard{padding:28px 30px 26px}
+  .grid-3 .pcard-sub{font-size:14.5px;min-height:0}
+  .grid-3 .pcard-price .cy{font-size:22px}
+  .grid-3 .pcard-price .n{font-size:50px}
+  .grid-3 .pcard-price .per{font-size:14.5px}
+  .grid-3 .orig-price{font-size:16px}
+  .grid-3 .pcard-meta{font-size:13.5px}
+  .grid-3 .plist li{font-size:14.5px}
   .step-arrow{display:none}
   .mac-flagship{grid-template-columns:1fr;max-width:600px;margin:0 auto;padding:24px}
   .ins-bar,.controls,.deal-strip,.pricing-foot{max-width:600px;margin-left:auto;margin-right:auto}
@@ -1292,8 +1316,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   .ins-perks{gap:5px 7px}
   .ins-perk{font-size:11.5px;padding:2.5px 8px}
   .deal-strip{padding:11px 13px;font-size:12.5px}
-  .pcard,.hw-card{padding:24px 20px}
-  .pcard-price .n{font-size:44px}
+  .pcard,.hw-card,.grid-3 .pcard{padding:24px 20px}
+  .pcard-price .n,.grid-3 .pcard-price .n{font-size:44px}
   .orig-price{font-size:14.5px}
   .cmp{padding:20px 18px}
   .row{grid-template-columns:96px 1fr 66px;gap:10px}
@@ -1388,7 +1412,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     </div>
 
     <h1 data-i18n-html="hero.title">独享云端 Apple Silicon<br>真机在架，即付即连</h1>
-    <p class="hero-sub" data-i18n="hero.sub">新加坡与北美实体 Mac 集群，独立静态 IP，支持个人 Max / Ultra、Team 席位或纯机器。全线免押金，在线支付自动分机。</p>
+    <p class="hero-sub" data-i18n="hero.sub">新加坡与北美实体 Mac 集群，独立静态 IP，支持个人 Pro / Max / Ultra、Team 席位或纯机器。全线免押金，在线支付自动分机。</p>
     <div class="hero-cta">
       <a class="btn" href="#pricing"><span data-i18n="hero.cta1">选择方案</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
       <a class="btn alt js-console" href="https://console.mac.cloudborne.cn/" data-i18n="hero.cta2">打开控制台</a>
@@ -1500,7 +1524,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
           <span class="deal-ico" id="dealIco" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>
           </span>
-          <span class="deal-text" id="dealText">已锁定 <b>年付 −20%</b> ＋ <b>无忧换新保障</b> · 年省 <span class="hl-g">$550 – $838</span>，已抵消大半换新险费用</span>
+          <span class="deal-text" id="dealText">已锁定 <b>年付 −20%</b> ＋ <b>无忧换新保障</b> · 年省 <span class="hl-g">$401 – $838</span>，已抵消大半换新险费用</span>
         </div>
         <button type="button" class="deal-act" id="dealAct">
           <span id="dealActTxt">一键切年付</span>
@@ -1508,7 +1532,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         </button>
       </div>
 
-      <!-- Panel A: Personal Account Plans (Max & Ultra Only) -->
+      <!-- Panel A: Personal Account Plans (Pro, Max & Ultra) -->
       <div class="panel" id="panel-personal" role="tabpanel">
         <div class="ins-bar craft-card on" id="insBar" role="button" tabindex="0" style="--stagger:0">
           <div class="ins-sweep" aria-hidden="true"></div>
@@ -1538,8 +1562,32 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
           </div>
         </div>
 
-        <div class="grid-2" style="margin-top:18px">
-          <article class="pcard craft-card pop insured" id="card-max" style="--stagger:1">
+        <div class="grid-3" style="margin-top:18px">
+          <article class="pcard craft-card insured" id="card-pro" style="--stagger:1">
+            <div class="card-fx" aria-hidden="true"></div>
+            <div class="tier-kicker" data-i18n="pro.kicker">PERSONAL · PRO TIER</div>
+            <div class="pcard-top">
+              <h3>Pro</h3>
+              <span class="ptag" data-i18n="pro.tag">入门首选</span>
+            </div>
+            <p class="pcard-sub" data-i18n="pro.sub">对标个人 Pro（含 Claude Code · 独享 M4）</p>
+            <div class="pcard-price-row">
+              <div class="pcard-price"><span class="cy" id="cy-pro">$</span><span class="n" id="price-pro">154</span><span class="per" id="per-pro">/ 月（折合）</span><span class="orig-price" id="orig-pro">$187</span></div>
+              <span class="save-pill" id="save-pro">年省 $401</span>
+            </div>
+            <div class="pcard-meta" id="meta-pro">年付 <b>$1,843</b> · <span class="hl-ins">已含换新险 +$20/月</span></div>
+            <ul class="plist">
+              <li data-i18n="feat.hw">M4 · 16GB · 256GB 实体独享</li>
+              <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
+              <li data-i18n="pro.feat">单机独享个人 Pro，适配日常轻中度开发</li>
+              <li id="feat-pro-ins" class="ins-line" data-i18n="feat.insOn">含无忧换新险 · 封号免费换机补号</li>
+            </ul>
+            <div class="pcard-foot">
+              <a class="btn alt block js-plan-cta" data-tier="personal_pro" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=personal_pro&cycle=yearly&ins=1&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
+            </div>
+          </article>
+
+          <article class="pcard craft-card pop insured" id="card-max" style="--stagger:2">
             <div class="card-fx" aria-hidden="true"></div>
             <div class="tier-kicker" data-i18n="max.kicker">PERSONAL · 5× TIER</div>
             <div class="pcard-top">
@@ -1563,7 +1611,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
             </div>
           </article>
 
-          <article class="pcard craft-card flagship insured" id="card-ultra" style="--stagger:2">
+          <article class="pcard craft-card flagship insured" id="card-ultra" style="--stagger:3">
             <div class="flagship-glow" aria-hidden="true"></div>
             <div class="card-fx" aria-hidden="true"></div>
             <div class="tier-kicker" data-i18n="ultra.kicker">PERSONAL · 20× FLAGSHIP</div>
@@ -2037,7 +2085,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
           <svg class="step-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h10M10.5 5.5L14 9l-3.5 3.5"/></svg>
         </div>
         <h3 data-i18n="s1.t">选好区域与方案</h3>
-        <p data-i18n="s1.d">选择新加坡或北美现机，挑好个人 Max / Ultra（可选换新险）、Team 或纯 Mac。</p>
+        <p data-i18n="s1.d">选择新加坡或北美现机，挑好个人 Pro / Max / Ultra（可选换新险）、Team 或纯 Mac。</p>
       </div>
       <div class="step craft-card">
         <div class="step-head">
@@ -2069,7 +2117,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       <article class="eng-cell">
         <span class="pillar-ico accent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg></span>
         <h3 data-i18n="r1.t">无忧换新险</h3>
-        <p data-i18n="r1.d">个人账户（Max / Ultra）可选加购。合规使用中若账号被封或异常，免费换一台独立 IP 新机并补齐同规格订阅（每账单月含 1 次）。</p>
+        <p data-i18n="r1.d">个人账户（Pro / Max / Ultra）可选加购。合规使用中若账号被封或异常，免费换一台独立 IP 新机并补齐同规格订阅（每账单月含 1 次）。</p>
       </article>
       <article class="eng-cell">
         <span class="pillar-ico green" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span>
@@ -2098,7 +2146,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       <h2 data-i18n="faq.title">常见问题</h2>
     </div>
     <div class="faq craft-card rv">
-      <details><summary data-i18n="faq.q1">个人账户、Team 席位和纯 Mac 有什么区别？</summary><p data-i18n="faq.a1">纯 Mac 仅提供实体主机，您自由登录自有账号；个人账户为单机独享的独立个人订阅（Max / Ultra），彼此隔离且可选无忧换新险；Team 席位通过邮件邀请加入团队空间，适合习惯 Team 模式的客户。</p></details>
+      <details><summary data-i18n="faq.q1">个人账户、Team 席位和纯 Mac 有什么区别？</summary><p data-i18n="faq.a1">纯 Mac 仅提供实体主机，您自由登录自有账号；个人账户为单机独享的独立个人订阅（Pro / Max / Ultra），彼此隔离且可选无忧换新险；Team 席位通过邮件邀请加入团队空间，适合习惯 Team 模式的客户。</p></details>
       <details><summary data-i18n="faq.q2">「无忧换新险」具体保什么？</summary><p data-i18n="faq.a2">加购后，合规本机使用期间若个人订阅被封或异常，我们为您免费更换一台拥有全新独立 IP 的 Mac mini，并补上同规格订阅（每个账单月含 1 次全额换新保障）。反代、导出凭证、多人共用或离机登录等违规行为不在理赔范围内。</p></details>
       <details><summary data-i18n="faq.q3">有哪些硬件机型可选？M6 和大内存高配怎么买？</summary><p data-i18n="faq.a3">标准自助池覆盖 M4 16GB/256GB（新加坡与北美，$99/月）；新款 M6 16GB/256GB 采用独立自助池（美国，$115/月、季付 $317、年付 $1,104 折合 $92/月），均支持在线支付秒级自动分配；24GB/32GB 大内存高配与 128GB/2TB M4 Max 旗舰机型采用专属人工配机，点击上方「机型」区即可预约档期。</p></details>
       <details><summary data-i18n="faq.q4">支持哪些远程连接方式？可以用 Cursor / VS Code Remote-SSH 吗？</summary><p data-i18n="faq.a4">每台主机标配 UU 远程原生桌面与自建新加坡双节点 RustDesk。开发者还可按需向支持申请开启原生 OpenSSH 跳板网关（新加坡双活 + 美西节点），通过一次性领取链接直接接入终端、Cursor / VS Code Remote-SSH 与 VNC-over-SSH。</p></details>
@@ -2155,10 +2203,11 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   const FX_CNY = 7.2;
 
   // Canonical plan pricing in USD (excl. tax, $0 deposit everywhere).
-  // Personal Account tiers start at Max and Ultra. Quarterly (-8%) and yearly (-20%) discounts apply to plan rent (excluding cover).
+  // Personal Account tiers include Pro, Max, and Ultra. Quarterly (-8%) and yearly (-20%) discounts apply to plan rent (excluding cover).
   const CATALOG = {
     mac_only:       { base: { m: 99,  q: 273,  y: 950  }, insMo: 0   },
     mac_only_m6:    { base: { m: 115, q: 317,  y: 1104 }, insMo: 0   },
+    personal_pro:   { base: { m: 167, q: 461,  y: 1603 }, insMo: 20  },
     personal_max:   { base: { m: 229, q: 632,  y: 2198 }, insMo: 60  },
     personal_ultra: { base: { m: 349, q: 963,  y: 3350 }, insMo: 110 },
     std_bundle:     { base: { m: 149, q: 411,  y: 1430 }, insMo: 0   },
@@ -2198,7 +2247,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "cpop.specsK": "在架芯片", "cpop.specsV": "M4 · M6 · M4 Max",
       "cpop.accessK": "接入方式", "cpop.accessV": "UU 远程 · RustDesk · 按需 SSH",
       "hero.title": "独享云端 Apple Silicon<br>真机在架，即付即连",
-      "hero.sub": "新加坡与北美实体 Mac 集群，独立静态 IP，支持个人 Max / Ultra、Team 席位或纯机器。全线免押金，在线支付自动分机。",
+      "hero.sub": "新加坡与北美实体 Mac 集群，独立静态 IP，支持个人 Pro / Max / Ultra、Team 席位或纯机器。全线免押金，在线支付自动分机。",
       "hero.cta1": "选择方案", "hero.cta2": "打开控制台",
       "strip.sgK": "SG · 新加坡", "strip.usK": "US · 北美", "strip.hwK": "实体机型", "strip.hwV": "M4 · M6 · M4 Max",
       "strip.payK": "交付方式", "strip.payV": "$0 押金 · 秒级分机",
@@ -2230,6 +2279,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "deal.okOther": "已锁定 <b>年付 −20%</b> 最高优惠 · 立省 <span class=\"hl-g\">{saveRange}/年</span>（相当于免付 2.4 个月）",
       "save.q": "季省 {save}",
       "save.y": "年省 {save}",
+      "pro.kicker": "PERSONAL · PRO TIER", "pro.tag": "入门首选", "pro.sub": "对标个人 Pro（含 Claude Code · 独享 M4）", "pro.feat": "单机独享个人 Pro，适配日常轻中度开发",
       "max.kicker": "PERSONAL · 5× TIER", "max.tag": "推荐主力", "max.sub": "对标个人 Max（5× 用量 · 含 Claude Code & Fable）", "max.feat": "单机独享个人 Max，适配全天候日常开发",
       "ultra.kicker": "PERSONAL · 20× FLAGSHIP", "ultra.tag": "旗舰 20×", "ultra.sub": "对标个人 Ultra（20× 级配额 · 最高优先级）", "ultra.feat": "20× 超高配额，专为长会话 Agent 与高强度并发打造",
       "team.std.kicker": "TEAM · STANDARD", "team.std.name": "Team 标准席位", "team.std.tag": "团队协作", "team.std.sub": "独享 Mac ＋ Claude Team 标准席位", "team.std.i2": "Team 标准席位 · 含 Claude Code",
@@ -2315,19 +2365,19 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "ent.c4.t": "团队交接一键抹盘", "ent.c4.d": "人员变动或退租支持整机深度擦除重装，自动轮换密码与远程验证码。",
       "steps.eye": "PROVISIONING · AUTOMATED",
       "steps.title": "三步自助，自动分机", "steps.sub": "无需反复沟通等待，全程在线跑通。",
-      "s1.t": "选好区域与方案", "s1.d": "选择新加坡或北美现机，挑好个人 Max / Ultra（可选换新险）、Team 或纯 Mac。",
+      "s1.t": "选好区域与方案", "s1.d": "选择新加坡或北美现机，挑好个人 Pro / Max / Ultra（可选换新险）、Team 或纯 Mac。",
       "s2.t": "在线支付，免押金", "s2.d": "支持国际银行卡与微信支付，可选自动续费或单期预付，无任何押金。",
       "s3.t": "控制台取机直连", "s3.d": "付款后系统自动分配现机，在控制台获取 UU 远程、RustDesk 或按需开通 SSH。",
       "rules.eye": "SAFEGUARDS · TRANSPARENT",
       "rules.title": "清晰保障，简单边界",
-      "r1.t": "无忧换新险", "r1.d": "个人账户（Max / Ultra）可选加购。合规使用中若账号被封或异常，免费换一台独立 IP 新机并补齐同规格订阅（每账单月含 1 次）。",
+      "r1.t": "无忧换新险", "r1.d": "个人账户（Pro / Max / Ultra）可选加购。合规使用中若账号被封或异常，免费换一台独立 IP 新机并补齐同规格订阅（每账单月含 1 次）。",
       "r2.t": "零押金，随时可停", "r2.d": "所有套餐均免押金，无隐形费用，可随时在控制台关闭续费；未加购保险的账号风控由用户自担。",
       "r3.t": "合规使用红线", "r3.d": "全机型严禁登录个人 Apple ID（防硬件激活锁）；配套账号限本机合规使用，严禁反代、导凭证或多人共用。",
       "rules.terms": "查看完整服务条款 ›", "rules.refund": "退款与换新保障说明 ›",
       "faq.eye": "FAQ · ANSWERS",
       "faq.title": "常见问题",
       "faq.q1": "个人账户、Team 席位和纯 Mac 有什么区别？",
-      "faq.a1": "纯 Mac 仅提供实体主机，您自由登录自有账号；个人账户为单机独享的独立个人订阅（Max / Ultra），彼此隔离且可选无忧换新险；Team 席位通过邮件邀请加入团队空间，适合习惯 Team 模式的客户。",
+      "faq.a1": "纯 Mac 仅提供实体主机，您自由登录自有账号；个人账户为单机独享的独立个人订阅（Pro / Max / Ultra），彼此隔离且可选无忧换新险；Team 席位通过邮件邀请加入团队空间，适合习惯 Team 模式的客户。",
       "faq.q2": "「无忧换新险」具体保什么？",
       "faq.a2": "加购后，合规本机使用期间若个人订阅被封或异常，我们为您免费更换一台拥有全新独立 IP 的 Mac mini，并补上同规格订阅（每个账单月含 1 次全额换新保障）。反代、导出凭证、多人共用或离机登录等违规行为不在理赔范围内。",
       "faq.q3": "有哪些硬件机型可选？M6 和大内存高配怎么买？",
@@ -2346,13 +2396,13 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "foot.console": "控制台", "foot.terms": "服务条款", "foot.privacy": "隐私政策", "foot.refund": "退款与保障",
       "foot.tm": "Mac 与 Mac mini 是 Apple Inc. 的商标，Claude 是 Anthropic 的商标；本服务由 Cloudborne 独立提供，与 Apple 及 Anthropic 无官方隶属关系。",
       "mail.default.subject": "Cloudborne Mac Cloud 咨询",
-      "mail.default.body": "你好，我想咨询 Cloudborne 独享 Mac 服务。\n\n区域（SG / US）：\n方案（个人账户 Max/Ultra · Team · 纯机器）：\n机型偏好（M4 / M6 / 高配大内存）：\n台数与周期：\n",
+      "mail.default.body": "你好，我想咨询 Cloudborne 独享 Mac 服务。\n\n区域（SG / US）：\n方案（个人账户 Pro/Max/Ultra · Team · 纯机器）：\n机型偏好（M4 / M6 / 高配大内存）：\n台数与周期：\n",
       "mail.host.subject": "自带 Mac 托管咨询（$39/月）",
       "mail.host.body": "你好，我想把自己的 Mac 托管在新加坡机房（$39/月）。\n\n机型与配置：\n台数：\n预计寄送时间：\n",
       "mail.m6.subject": "预约新款 Mac mini M6（北美机房）",
-      "mail.m6.body": "你好，我想预约北美机房新款 Mac mini M6（16GB/256GB）。\n\n方案（纯机器 / 个人账户 Max 或 Ultra / Team）：\n台数与租期：\n期望启用时间：\n",
+      "mail.m6.body": "你好，我想预约北美机房新款 Mac mini M6（16GB/256GB）。\n\n方案（纯机器 / 个人账户 Pro、Max 或 Ultra / Team）：\n台数与租期：\n期望启用时间：\n",
       "mail.high.subject": "预约大内存高配 Mac（{spec}）",
-      "mail.high.body": "你好，我想预约高配 Mac 机型：{spec}。\n\n偏好区域（SG / US）：\n方案（纯机器 / 个人账户 Max 或 Ultra / Team）：\n台数与租期：\n",
+      "mail.high.body": "你好，我想预约高配 Mac 机型：{spec}。\n\n偏好区域（SG / US）：\n方案（纯机器 / 个人账户 Pro、Max 或 Ultra / Team）：\n台数与租期：\n",
       "mail.flagship.subject": "咨询旗舰 M4 Max（128GB / 2TB）档期",
       "mail.flagship.body": "你好，我想咨询北美机房旗舰 M4 Max（128GB 统一内存 / 2TB SSD）档期与报价。\n\n使用场景（推理 / 编译 / 渲染）：\n预计租期：\n是否需要合同/开票：\n",
       "mail.enterprise.subject": "企业团队批量 Mac 租赁 / 合同开票咨询",
@@ -2371,7 +2421,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "cpop.specsK": "Silicon fleet", "cpop.specsV": "M4 · M6 · M4 Max",
       "cpop.accessK": "Access stack", "cpop.accessV": "UU Remote · RustDesk · On-demand SSH",
       "hero.title": "Dedicated Apple Silicon.<br>Bare metal, ready in seconds.",
-      "hero.sub": "Physical Mac clusters in Singapore and the US with dedicated static IPs — Personal Max / Ultra, Team seat, or hardware only. $0 deposit, instant auto-allocation.",
+      "hero.sub": "Physical Mac clusters in Singapore and the US with dedicated static IPs — Personal Pro / Max / Ultra, Team seat, or hardware only. $0 deposit, instant auto-allocation.",
       "hero.cta1": "Choose a plan", "hero.cta2": "Open Console",
       "strip.sgK": "SG · Singapore", "strip.usK": "US · North America", "strip.hwK": "Fleet Silicon", "strip.hwV": "M4 · M6 · M4 Max",
       "strip.payK": "Provisioning", "strip.payV": "$0 Deposit · Instant",
@@ -2403,6 +2453,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "deal.okOther": "Best <b>Yearly −20%</b> rate locked · Saving <span class=\"hl-g\">{saveRange}/yr</span> (2.4 months free)",
       "save.q": "Save {save}/qtr",
       "save.y": "Save {save}/yr",
+      "pro.kicker": "PERSONAL · PRO TIER", "pro.tag": "Starter", "pro.sub": "Aligned with Pro (Claude Code · dedicated M4 host)", "pro.feat": "Isolated Personal Pro for everyday engineering tasks",
       "max.kicker": "PERSONAL · 5× TIER", "max.tag": "Recommended", "max.sub": "Aligned with Max (5× usage · Claude Code & Fable)", "max.feat": "Isolated Personal Max built for daily engineering workflows",
       "ultra.kicker": "PERSONAL · 20× FLAGSHIP", "ultra.tag": "Flagship 20×", "ultra.sub": "Aligned with Ultra (20× tier · highest priority limits)", "ultra.feat": "20× ceiling for long-running agents and sustained throughput",
       "team.std.kicker": "TEAM · STANDARD", "team.std.name": "Team Standard", "team.std.tag": "Team", "team.std.sub": "Dedicated Mac + Claude Team Standard seat", "team.std.i2": "Standard seat · includes Claude Code",
@@ -2488,19 +2539,19 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "ent.c4.t": "One-click offboard wipe", "ent.c4.d": "Clean device erasure and credential rotation whenever teammates rotate.",
       "steps.eye": "PROVISIONING · AUTOMATED",
       "steps.title": "Three steps. Fully automated.", "steps.sub": "No back-and-forth emails or manual setup delays.",
-      "s1.t": "Pick region & plan", "s1.d": "Choose Singapore or US stock, then select Personal Max / Ultra (with optional cover), Team, or Mac only.",
+      "s1.t": "Pick region & plan", "s1.d": "Choose Singapore or US stock, then select Personal Pro / Max / Ultra (with optional cover), Team, or Mac only.",
       "s2.t": "Pay online, $0 deposit", "s2.d": "Pay by Card or WeChat Pay via Stripe — auto-renew or one-time prepaid, zero deposit.",
       "s3.t": "Connect in Console", "s3.d": "Your host is allocated right after payment. Connect via UU Remote, RustDesk, or request on-demand SSH.",
       "rules.eye": "SAFEGUARDS · TRANSPARENT",
       "rules.title": "Clear protection. Simple rules.",
-      "r1.t": "Ban-Replacement Cover", "r1.d": "Optional add-on for Personal Account (Max / Ultra) plans. If a compliant account is banned or disrupted, we replace the host with a fresh dedicated IP and restore the same tier (1 claim per billing month).",
+      "r1.t": "Ban-Replacement Cover", "r1.d": "Optional add-on for Personal Account (Pro / Max / Ultra) plans. If a compliant account is banned or disrupted, we replace the host with a fresh dedicated IP and restore the same tier (1 claim per billing month).",
       "r2.t": "Zero deposit, cancel anytime", "r2.d": "No deposit on any plan. Cancel auto-renewal anytime in Console. Uninsured or bring-your-own accounts remain self-managed.",
       "r3.t": "Core boundaries", "r3.d": "Never sign in to a personal Apple ID (prevents hardware Activation Lock). Keep paired accounts on-host — no proxying, token export, or sharing.",
       "rules.terms": "Full Terms of Service ›", "rules.refund": "Refund & Replacement Cover Policy ›",
       "faq.eye": "FAQ · ANSWERS",
       "faq.title": "Questions",
       "faq.q1": "What's the difference between Personal Account, Team, and Mac Only?",
-      "faq.a1": "Mac Only gives you a clean dedicated host for your own accounts. Personal Account pairs an isolated individual subscription (Max / Ultra) with optional ban-replacement cover. Team adds a member seat via email invite.",
+      "faq.a1": "Mac Only gives you a clean dedicated host for your own accounts. Personal Account pairs an isolated individual subscription (Pro / Max / Ultra) with optional ban-replacement cover. Team adds a member seat via email invite.",
       "faq.q2": "What does Ban-Replacement Cover include?",
       "faq.a2": "If a compliant Personal Account is banned or disrupted, we move you to a replacement Mac mini with a brand-new dedicated IP and restore the same subscription tier (1 replacement per billing month). Reverse-proxying, credential export, sharing, or off-host logins are excluded.",
       "faq.q3": "Which hardware specs are available? How do I order M6 or high-memory Macs?",
@@ -2519,13 +2570,13 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "foot.console": "Console", "foot.terms": "Terms", "foot.privacy": "Privacy", "foot.refund": "Refund & Cover",
       "foot.tm": "Mac and Mac mini are trademarks of Apple Inc. Claude is a trademark of Anthropic. Cloudborne operates independently with no official affiliation with Apple or Anthropic.",
       "mail.default.subject": "Cloudborne Mac Cloud inquiry",
-      "mail.default.body": "Hi, I'd like to inquire about Cloudborne dedicated Mac hosting.\n\nRegion (SG / US):\nPlan (Personal Max/Ultra, Team, or Mac Only):\nSpec preference (M4 / M6 / High-memory):\nQuantity & cycle:\n",
+      "mail.default.body": "Hi, I'd like to inquire about Cloudborne dedicated Mac hosting.\n\nRegion (SG / US):\nPlan (Personal Pro/Max/Ultra, Team, or Mac Only):\nSpec preference (M4 / M6 / High-memory):\nQuantity & cycle:\n",
       "mail.host.subject": "Hosting my own Mac ($39/mo)",
       "mail.host.body": "Hi, I'd like to host my own Mac in Singapore ($39/mo).\n\nModel & specs:\nQuantity:\nEstimated shipping date:\n",
       "mail.m6.subject": "Reserve new Mac mini M6 (US cluster)",
-      "mail.m6.body": "Hi, I'd like to reserve a new Apple M6 Mac mini (16GB/256GB) in the US cluster.\n\nPlan (Mac Only / Personal Max or Ultra / Team):\nQuantity & term:\nTarget start date:\n",
+      "mail.m6.body": "Hi, I'd like to reserve a new Apple M6 Mac mini (16GB/256GB) in the US cluster.\n\nPlan (Mac Only / Personal Pro, Max or Ultra / Team):\nQuantity & term:\nTarget start date:\n",
       "mail.high.subject": "Reserve high-memory Mac ({spec})",
-      "mail.high.body": "Hi, I'd like to reserve an upgraded Mac workstation: {spec}.\n\nPreferred region (SG / US):\nPlan (Mac Only / Personal Max or Ultra / Team):\nQuantity & term:\n",
+      "mail.high.body": "Hi, I'd like to reserve an upgraded Mac workstation: {spec}.\n\nPreferred region (SG / US):\nPlan (Mac Only / Personal Pro, Max or Ultra / Team):\nQuantity & term:\n",
       "mail.flagship.subject": "M4 Max (128GB / 2TB) flagship availability",
       "mail.flagship.body": "Hi, I'd like to check availability and pricing for the flagship M4 Max (128GB RAM / 2TB SSD) in the US cluster.\n\nWorkload (LLM / Builds / Render):\nEstimated term:\nContract / invoice needed:\n",
       "mail.enterprise.subject": "Enterprise bulk Mac fleet & invoicing inquiry",
@@ -2812,7 +2863,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     if (reduce) return;
     restartClass(insBar, "shield-burst");
     triggerCardSweep("sweep-ins");
-    ["feat-max-ins", "feat-ultra-ins"].forEach((id) => restartClass($(id), "ins-flash"));
+    ["feat-pro-ins", "feat-max-ins", "feat-ultra-ins"].forEach((id) => restartClass($(id), "ins-flash"));
   };
 
   const enterActivePanel = () => {
@@ -3148,7 +3199,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       insBar.classList.toggle("off-warn", !insured);
       insToggle.setAttribute("aria-checked", String(insured));
       insToggle.setAttribute("aria-label", t["ins.title"]);
-      insBadge.textContent = insured ? t["ins.badgeOn"] : t["ins.badge"].replace("{p}", fmtMoney(60));
+      insBadge.textContent = insured ? t["ins.badgeOn"] : t["ins.badge"].replace("{p}", fmtMoney(CATALOG.personal_pro.insMo));
       if (insStateTxt) insStateTxt.textContent = insured ? t["ins.stateOn"] : t["ins.stateOff"];
       if (insDesc) {
         const deltaUsd = Math.round((CATALOG.personal_max.base.y + CATALOG.personal_max.insMo * 12) / 12) - CATALOG.personal_max.base.m;
@@ -3163,7 +3214,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       const saveY = (k) => Math.max(0, CATALOG[k].base.m * 12 - CATALOG[k].base.y);
       const maxSaveUsd = mode === "personal" ? saveY("personal_ultra") : mode === "team" ? saveY("prem_bundle") : saveY("mac_only_m6");
       const saveRangeStr = mode === "personal"
-        ? `${fmtMoney(saveY("personal_max"))} – ${fmtMoney(saveY("personal_ultra"))}`
+        ? `${fmtMoney(saveY("personal_pro"))} – ${fmtMoney(saveY("personal_ultra"))}`
         : mode === "team"
           ? `${fmtMoney(saveY("std_bundle"))} – ${fmtMoney(saveY("prem_bundle"))}`
           : `${fmtMoney(saveY("mac_only"))} – ${fmtMoney(saveY("mac_only_m6"))}`;
@@ -3206,8 +3257,9 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       }
     };
 
-    // Personal cards (Max & Ultra)
+    // Personal cards (Pro, Max & Ultra)
     [
+      { key: "personal_pro", id: "pro" },
       { key: "personal_max", id: "max" },
       { key: "personal_ultra", id: "ultra" },
     ].forEach(({ key, id }) => {
