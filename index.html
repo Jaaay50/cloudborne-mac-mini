@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>独享云端 Apple Silicon Mac · 个人账户与多规格实体机 | Cloudborne</title>
-<meta name="description" content="Cloudborne 新加坡与北美实体 Apple Silicon Mac 独享租赁：M4 / 新款 M6 / 大内存高配与 M4 Max 旗舰算力，个人账户 Pro $167 / Max $229 / Ultra $349（可选无忧换新险），纯机器 M4 $129/月 · M6 $150/月（年付 8 折）。支持 UU 远程、自建 RustDesk 与按需 OpenSSH（Cursor Remote-SSH），全线免押金在线自动交付。">
+<title>独享云端 Apple Silicon Mac · 多规格实体机租赁 | Cloudborne</title>
+<meta name="description" content="Cloudborne 新加坡与北美实体 Apple Silicon Mac 独享租赁：M4 $129/月 · 新款 M6 $150/月（年付 8 折）、大内存高配与 M4 Max 旗舰算力。独立静态 IP，支持 UU 远程、自建 RustDesk 与按需 OpenSSH（Cursor Remote-SSH），全线免押金在线自动交付。">
 <meta name="theme-color" content="#fbfbfd">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cloudborne">
 <meta property="og:url" content="https://mac.cloudborne.cn/">
-<meta property="og:title" content="独享云端 Apple Silicon Mac · 个人账户与多规格实体机 | Cloudborne">
-<meta property="og:description" content="新加坡与北美实体 Mac 集群（M4 / M6 / 高配大内存），独立静态 IP，个人账户 Pro / Max / Ultra 与纯机器独享，全线免押金自动分机。">
+<meta property="og:title" content="独享云端 Apple Silicon Mac · 多规格实体机租赁 | Cloudborne">
+<meta property="og:description" content="新加坡与北美实体 Mac 集群（M4 / M6 / 高配大内存 / M4 Max），独立静态 IP，纯物理独享，全线免押金自动分机。">
 <meta property="og:image" content="https://mac.cloudborne.cn/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -488,15 +488,10 @@ html[data-theme="dark"] .dev .refl{opacity:.09}
 
 /* ---------- 2. pricing & configurator deck ---------- */
 .pricing-stage{max-width:1104px;margin:30px auto 0}
-.mode-wrap{display:flex;justify-content:center}
-.mode-seg{padding:4px;border-radius:999px;background:var(--seg);box-shadow:inset 0 1px 2px rgba(15,23,42,.05)}
-.mode-seg .seg-thumb{top:4px;bottom:4px;border-radius:999px}
-.mode-seg>button{height:38px;padding:0 24px;border-radius:999px;font-size:14.5px}
-.mode-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
 .controls{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
-  margin-top:18px;padding:9px 11px;border-radius:16px;
+  padding:9px 11px;border-radius:16px;
   background:var(--card-grad);border:1px solid var(--line);box-shadow:var(--sh);
 }
 .controls-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -531,7 +526,7 @@ html[data-theme="dark"] .cyc-seg>button[aria-checked="true"] em.em-best{
 @keyframes badgeSheen{0%,55%{transform:translateX(-130%) skewX(-18deg)}85%,100%{transform:translateX(150%) skewX(-18deg)}}
 .cur-inline>button{height:36px;padding:0 11px;font-size:12.5px}
 
-/* ---------- contextual savings & cover guidance strip ---------- */
+/* ---------- contextual savings guidance strip ---------- */
 .deal-strip{
   margin-top:12px;padding:11px 16px;border-radius:14px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
@@ -545,10 +540,6 @@ html[data-theme="dark"] .cyc-seg>button[aria-checked="true"] em.em-best{
   border-color:var(--green-ln);
   background:linear-gradient(95deg,rgba(22,163,74,.13) 0%,var(--card) 72%);
 }
-.deal-strip.nudge-ins{
-  border-color:var(--amber-ln);
-  background:linear-gradient(95deg,var(--amber-bg) 0%,var(--card) 72%);
-}
 .deal-strip.confirmed{
   border-color:var(--accent-ln);
   background:linear-gradient(95deg,var(--green-bg) 0%,var(--accent-soft) 45%,var(--card) 82%);
@@ -560,7 +551,6 @@ html[data-theme="dark"] .cyc-seg>button[aria-checked="true"] em.em-best{
   width:26px;height:26px;border-radius:8px;flex:none;display:grid;place-items:center;
   background:var(--green-bg);color:var(--green);border:1px solid var(--green-ln);
 }
-.deal-strip.nudge-ins .deal-ico{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-ln)}
 .deal-strip.confirmed .deal-ico{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-ln)}
 .deal-ico svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .deal-text{min-width:0;color:var(--ink2)}
@@ -577,126 +567,16 @@ html[data-theme="dark"] .cyc-seg>button[aria-checked="true"] em.em-best{
 html[data-theme="dark"] .deal-act{background:#22c55e;color:#052e16}
 .deal-act:hover{transform:translateY(-1px) scale(1.02);box-shadow:0 6px 16px -4px rgba(20,122,58,.52)}
 .deal-act:active{transform:scale(.97)}
-.deal-strip.nudge-ins .deal-act{background:var(--accent);color:#fff;box-shadow:0 4px 12px -4px rgba(0,102,229,.45)}
-html[data-theme="dark"] .deal-strip.nudge-ins .deal-act{background:#2563eb;color:#fff}
 .deal-strip.confirmed .deal-act{display:none}
 .deal-act svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--spring)}
 .deal-act:hover svg{transform:translateX(2.5px)}
 
-/* ---------- insurance toggle bar (Shield Card) ---------- */
-.ins-bar{
-  margin-top:12px;padding:15px 20px;border-radius:18px;
-  display:flex;flex-direction:column;gap:10px;
-  cursor:pointer;user-select:none;overflow:hidden;
-}
-.ins-bar:hover{border-color:var(--line-s)}
-.ins-bar.on{
-  border-color:var(--accent-ln);
-  background:linear-gradient(100deg,var(--accent-soft) 0%,var(--card) 58%);
-  box-shadow:0 0 0 1px var(--accent-soft),0 10px 30px -14px rgba(0,102,229,.28),var(--sh);
-}
-.ins-bar.off-warn{
-  border-color:var(--amber-ln);
-  background:linear-gradient(100deg,var(--amber-bg) 0%,var(--card) 56%);
-}
-.ins-bar.shield-burst::before{opacity:1}
-.ins-bar .ins-sweep{
-  position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;
-  background:linear-gradient(105deg,transparent 25%,rgba(96,165,250,.22) 50%,transparent 75%);
-  transform:translateX(-100%);
-}
-.ins-bar.shield-burst .ins-sweep{animation:shieldSweep .72s var(--ease)}
-@keyframes shieldSweep{0%{opacity:1;transform:translateX(-100%)}100%{opacity:0;transform:translateX(120%)}}
-.ins-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.ins-left{display:flex;align-items:center;gap:14px;min-width:0}
-.ins-ico{
-  position:relative;width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;
-  background:var(--surf);color:var(--ink);border:1px solid var(--line);
-  transition:background-color .24s,color .24s,border-color .24s,transform .32s var(--spring),box-shadow .28s;
-}
-.ins-bar.on .ins-ico{
-  background:linear-gradient(145deg,#1d7ef7 0%,#0052ba 100%);color:#fff;border-color:transparent;
-  transform:scale(1.04);box-shadow:0 8px 20px -6px rgba(0,102,229,.58);
-}
-.ins-bar.off-warn .ins-ico{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-ln)}
-.ins-bar.on .ins-ico::after{
-  content:"";position:absolute;inset:-4px;border-radius:16px;border:1.5px solid var(--accent-ln);
-  opacity:0;pointer-events:none;
-}
-.ins-bar.shield-burst .ins-ico::after{animation:icoRing .68s var(--ease)}
-@keyframes icoRing{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.24)}}
-.ins-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
-.ins-bar.shield-burst .ins-check-path{
-  stroke-dasharray:18;stroke-dashoffset:18;
-  animation:checkDraw .42s .08s var(--ease) forwards;
-}
-@keyframes checkDraw{to{stroke-dashoffset:0}}
-.ins-title{font-size:15.5px;font-weight:660;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ins-rec{
-  font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;letter-spacing:.01em;
-  background:var(--cta);color:var(--cta-ink);
-}
-.ins-bar.on .ins-rec{background:var(--accent);color:#fff}
-html[data-theme="dark"] .ins-bar.on .ins-rec{background:#2563eb;color:#fff}
-.ins-badge{
-  font-size:11.5px;font-weight:650;padding:2px 9px;border-radius:999px;
-  background:var(--accent-soft);color:var(--accent);font-variant-numeric:tabular-nums;
-  border:1px solid transparent;transition:all .22s var(--ease);
-}
-.ins-bar.on .ins-badge{background:var(--green-bg);color:var(--green);border-color:var(--green-ln)}
-.ins-bar.off-warn .ins-badge{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-ln)}
-.ins-desc{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.48}
-.ins-bar.off-warn .ins-desc{color:var(--amber)}
-.ins-right{display:flex;align-items:center;gap:10px;flex:none}
-.ins-state-txt{font-size:12.5px;font-weight:650;color:var(--ink3);white-space:nowrap;transition:color .2s}
-.ins-bar.on .ins-state-txt{color:var(--accent)}
-.ins-bar.off-warn .ins-state-txt{color:var(--amber)}
-.ins-perks{
-  display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;
-  padding-top:10px;border-top:1px solid var(--hair);
-}
-.ins-perk{
-  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:550;color:var(--ink2);
-  padding:3px 10px;border-radius:999px;background:var(--surf);border:1px solid var(--hair);
-  transition:background-color .22s,border-color .22s,color .22s;
-}
-.ins-perk i{width:5px;height:5px;border-radius:50%;background:var(--ink3);transition:background-color .22s}
-.ins-bar.on .ins-perk{background:var(--card);border-color:var(--accent-ln);color:var(--ink)}
-.ins-bar.on .ins-perk i{background:var(--accent)}
-.switch-btn{
-  position:relative;width:50px;height:28px;border-radius:999px;border:0;padding:0;flex:none;
-  background:var(--bar);cursor:pointer;transition:background-color .24s var(--ease),box-shadow .24s;
-}
-.switch-btn::after{
-  content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
-  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.24);transition:transform .32s var(--spring);
-}
-.switch-btn[aria-checked="true"]{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.switch-btn[aria-checked="true"]::after{transform:translateX(22px)}
-
 /* ---------- flagship 2-column plan cards ---------- */
 .panel{margin-top:16px}
-.panel[hidden]{display:none}
-.panel.entering .ins-bar,.panel.entering .pcard,.panel.entering .mac-flagship{
-  animation:panelCardIn .46s var(--ease) backwards;
-  animation-delay:calc(var(--stagger,0) * 65ms);
-}
-@keyframes panelCardIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.986)}to{opacity:1;transform:none}}
 .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.grid-3 .pcard{padding:26px 24px 24px}
-.grid-3 .pcard-sub{font-size:13.5px;min-height:40px}
-.grid-3 .pcard-price{flex-wrap:wrap;gap:2px 6px}
-.grid-3 .pcard-price .cy{font-size:19px}
-.grid-3 .pcard-price .n{font-size:44px}
-.grid-3 .pcard-price .per{font-size:13.5px;margin-left:0}
-.grid-3 .orig-price{font-size:14.5px;margin-left:2px}
-.grid-3 .pcard-meta{font-size:13px;min-height:48px}
-.grid-3 .plist li{font-size:14px}
 
 .pcard{padding:28px 30px 26px;display:flex;flex-direction:column;overflow:hidden}
 .pcard:hover{transform:translateY(-4px);border-color:var(--line-s);box-shadow:var(--sh-hover)}
-.pcard.insured{border-color:var(--accent-ln);box-shadow:0 0 0 1px var(--accent-ln),var(--sh-lg)}
 .card-fx{
   position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;
   transform:translateX(-115%) skewX(-16deg);
@@ -708,13 +588,9 @@ html[data-theme="dark"] .ins-bar.on .ins-rec{background:#2563eb;color:#fff}
 .pcard.flagship.sweep-save .card-fx{
   background:linear-gradient(90deg,transparent,rgba(74,222,128,.16),transparent);
 }
-.pcard.sweep-ins .card-fx{
-  background:linear-gradient(90deg,transparent,rgba(59,130,246,.20),transparent);
-  animation:cardSweep .72s var(--ease);
-}
 @keyframes cardSweep{0%{opacity:1;transform:translateX(-115%) skewX(-16deg)}100%{opacity:0;transform:translateX(125%) skewX(-16deg)}}
 
-/* Flagship Obsidian Titanium Card (Ultra) */
+/* Flagship Obsidian Titanium Card (M6) */
 .pcard.flagship{
   background:var(--mono-bg);
   border-color:var(--mono-line);
@@ -727,10 +603,6 @@ html[data-theme="dark"] .ins-bar.on .ins-rec{background:#2563eb;color:#fff}
   border-color:rgba(147,197,253,.36);
   box-shadow:0 30px 68px -22px rgba(8,12,24,.62),inset 0 1px 0 rgba(255,255,255,.18);
 }
-.pcard.flagship.insured{
-  border-color:rgba(96,165,250,.55);
-  box-shadow:0 0 0 1px rgba(96,165,250,.45),0 28px 64px -22px rgba(0,102,229,.34);
-}
 .pcard.flagship .flagship-glow{
   position:absolute;right:-140px;top:-160px;width:540px;height:360px;pointer-events:none;z-index:0;
   background:radial-gradient(ellipse at center,rgba(96,165,250,.14),transparent 68%);
@@ -738,17 +610,12 @@ html[data-theme="dark"] .ins-bar.on .ins-rec{background:#2563eb;color:#fff}
 .pcard.flagship .pcard-sub,.pcard.flagship .pcard-price .cy,.pcard.flagship .pcard-price .per,.pcard.flagship .pcard-meta{color:var(--mono-ink2)}
 .pcard.flagship .pcard-meta{border-bottom-color:var(--mono-hair)}
 .pcard.flagship .pcard-meta b{color:#fff}
-.pcard.flagship .pcard-meta .hl-ins{color:#93c5fd}
 .pcard.flagship .pcard-meta .hl-save{color:#4ade80}
 .pcard.flagship .orig-price{color:var(--mono-ink3)}
 .pcard.flagship .save-pill{background:rgba(74,222,128,.16);color:#4ade80;border-color:rgba(74,222,128,.32)}
-.pcard.flagship .ins-quick-btn{background:rgba(96,165,250,.14);color:#93c5fd;border-color:rgba(96,165,250,.32)}
-.pcard.flagship .ins-quick-btn:hover{background:rgba(96,165,250,.24)}
 .pcard.flagship .ptag{background:rgba(255,255,255,.11);color:#f5f7fb;border:1px solid rgba(255,255,255,.16)}
 .pcard.flagship .plist li{color:#e8eef8}
 .pcard.flagship .plist li::before{background:#93c5fd}
-.pcard.flagship .plist li.ins-line{color:#93c5fd}
-.pcard.flagship .plist li.ins-line::before{background:#60a5fa}
 .pcard.flagship .tier-kicker{color:#93c5fd}
 
 .tier-kicker{
@@ -796,45 +663,15 @@ html[data-theme="dark"] .ins-bar.on .ins-rec{background:#2563eb;color:#fff}
   font-variant-numeric:tabular-nums;
 }
 .pcard-meta b{color:var(--ink)}
-.pcard-meta .hl-ins{color:var(--accent);font-weight:600}
 .pcard-meta .hl-save{color:var(--green);font-weight:600}
-.ins-quick-btn{
-  display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:4px 11px;border-radius:999px;
-  border:1px solid var(--accent-ln);background:var(--accent-soft);color:var(--accent);
-  font-size:12px;font-weight:650;cursor:pointer;transition:background-color .18s,transform .2s var(--spring);
-}
-.ins-quick-btn:hover{background:rgba(0,102,229,.15);transform:translateY(-1px)}
-.ins-quick-btn:active{transform:scale(.97)}
 .plist{list-style:none;margin:18px 0 24px;padding:0;display:grid;gap:10px}
 .plist li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--ink);transition:color .22s var(--ease)}
-.plist li.ins-flash{animation:insLineFlash .55s var(--ease)}
-@keyframes insLineFlash{0%{transform:translateX(-6px);opacity:.45}100%{transform:none;opacity:1}}
 .plist li::before{
   content:"";width:15px;height:15px;flex:none;background:var(--ink);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.4l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.4l3.2 3.2L13 4.8' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
 }
-.plist li.ins-line{color:var(--accent);font-weight:550}
-.plist li.ins-line::before{background:var(--accent)}
 .pcard-foot{margin-top:auto}
-
-/* ---------- pure mac flagship showcase ---------- */
-.mac-flagship{
-  display:grid;grid-template-columns:1fr 1.05fr;gap:38px;align-items:center;padding:36px 38px;
-}
-.mac-visual{
-  background:var(--well);border:1px solid var(--hair);border-radius:16px;padding:42px 28px;
-  display:grid;place-items:center;position:relative;overflow:hidden;
-}
-.mac-visual::before{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(closest-side at 50% 62%,var(--glow),transparent 72%);pointer-events:none;
-}
-.mac-visual img{width:86%;max-width:340px;position:relative;filter:drop-shadow(0 22px 30px var(--drop))}
-.mac-copy .pcard-price-row{margin-top:18px}
-.mac-copy .plist{margin:20px 0 24px}
-.mac-copy-acts{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.mac-copy-acts .btn{flex:1;min-width:160px}
 
 /* ---------- pricing footer bar ---------- */
 .pricing-foot{
@@ -984,7 +821,7 @@ html[data-theme="dark"] .ins-bar.on .ins-rec{background:#2563eb;color:#fff}
 .mb-pill i{width:.58cqw;height:.58cqw;border-radius:50%;background:#4ade80;animation:wbDot 2.2s ease-in-out infinite}
 @keyframes wbDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
 
-/* Scene 1: Claude Code Terminal */
+/* Scene 1: Native Xcode / CLI Terminal */
 .term-win{
   position:absolute;left:50%;top:49%;width:75cqw;height:40cqw;transform:translate(-50%,-50%);
   border-radius:1.2cqw;background:rgba(9,12,20,.90);backdrop-filter:blur(22px);
@@ -1236,18 +1073,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js .rv:not(.in),.js .rv-stagger:not(.in)>*{opacity:1}
-  .js .rv.in,.js .rv-stagger.in>*,.js .hero *,.js .dev,.dev-float,.hero-aura,.stage-glow,.pcard-price .n.kick,.pcard-price .n.kick-save,.save-pill.pop,.deal-strip.pop-pulse,.panel.entering *,.pcard .card-fx,.ins-bar .ins-sweep,.ins-bar .ins-ico::after,.ins-check-path,.cyc-seg em.em-best::after,.dot::after,.t-cur,.mb-pill i,.hw-mem.swap,.plist li.ins-flash{animation:none!important}
+  .js .rv.in,.js .rv-stagger.in>*,.js .hero *,.js .dev,.dev-float,.hero-aura,.stage-glow,.pcard-price .n.kick,.pcard-price .n.kick-save,.save-pill.pop,.deal-strip.pop-pulse,.pcard .card-fx,.cyc-seg em.em-best::after,.dot::after,.t-cur,.mb-pill i,.hw-mem.swap{animation:none!important}
   .craft-card:hover,.pcard:hover,.hw-card:hover,.btn:hover,.dev,.dev-float{transform:none!important}
   .seg-thumb{transition:none!important}
 }
 
 /* ---------- responsive ---------- */
-@media (max-width:1080px){
-  .grid-3{gap:14px}
-  .grid-3 .pcard{padding:22px 18px 20px}
-  .grid-3 .pcard-price .n{font-size:38px}
-  .grid-3 .orig-price{margin-left:0}
-}
 @media (max-width:1024px){
   .nav .wrap{grid-template-columns:1fr auto}
   .links{display:none}
@@ -1257,18 +1088,9 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   .eng-rail{grid-template-columns:1fr;max-width:600px;margin-left:auto;margin-right:auto}
   .eng-cell{border-right:0;border-bottom:1px solid var(--hair)}
   .eng-cell:last-child{border-bottom:0}
-  .steps,.hw-grid,.grid-2,.grid-3{grid-template-columns:1fr;max-width:600px;margin-left:auto;margin-right:auto}
-  .grid-3 .pcard{padding:28px 30px 26px}
-  .grid-3 .pcard-sub{font-size:14.5px;min-height:0}
-  .grid-3 .pcard-price .cy{font-size:22px}
-  .grid-3 .pcard-price .n{font-size:50px}
-  .grid-3 .pcard-price .per{font-size:14.5px}
-  .grid-3 .orig-price{font-size:16px}
-  .grid-3 .pcard-meta{font-size:13.5px}
-  .grid-3 .plist li{font-size:14.5px}
+  .steps,.hw-grid,.grid-2{grid-template-columns:1fr;max-width:600px;margin-left:auto;margin-right:auto}
   .step-arrow{display:none}
-  .mac-flagship{grid-template-columns:1fr;max-width:600px;margin:0 auto;padding:24px}
-  .ins-bar,.controls,.deal-strip,.pricing-foot{max-width:600px;margin-left:auto;margin-right:auto}
+  .controls,.deal-strip,.pricing-foot{max-width:600px;margin-left:auto;margin-right:auto}
   .controls{justify-content:center}
   .hero-dock{grid-template-columns:repeat(2,minmax(0,1fr));max-width:600px}
   .hmetric:nth-child(2){border-right:0}
@@ -1291,15 +1113,11 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   .reg-seg,.cyc-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch}
   .reg-seg>button,.cyc-seg>button{height:auto;min-height:38px;padding:6px 8px;font-size:12.5px;flex-wrap:wrap;min-width:0}
   .cur-inline>button{height:38px;padding:0 10px;font-size:12.5px}
-  .mode-seg,.wb-seg{width:100%;max-width:600px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
-  .mode-seg>button,.wb-seg>button{min-width:0;white-space:normal;height:auto;min-height:38px;padding:6px 8px;font-size:12.5px;line-height:1.25;text-align:center}
-  .ins-bar{padding:15px 16px;gap:10px}
-  .ins-state-txt{display:none}
-  .ins-perks{gap:5px 7px}
-  .ins-perk{font-size:11.5px;padding:2.5px 8px}
+  .wb-seg{width:100%;max-width:600px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  .wb-seg>button{min-width:0;white-space:normal;height:auto;min-height:38px;padding:6px 8px;font-size:12.5px;line-height:1.25;text-align:center}
   .deal-strip{padding:11px 13px;font-size:12.5px}
-  .pcard,.hw-card,.grid-3 .pcard{padding:24px 20px}
-  .pcard-price .n,.grid-3 .pcard-price .n{font-size:44px}
+  .pcard,.hw-card{padding:24px 20px}
+  .pcard-price .n{font-size:44px}
   .orig-price{font-size:14.5px}
   .ent-card{padding:30px 22px}
   .ent-grid{grid-template-columns:1fr}
@@ -1392,7 +1210,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     </div>
 
     <h1 data-i18n-html="hero.title">独享云端 Apple Silicon<br>真机在架，即付即连</h1>
-    <p class="hero-sub" data-i18n="hero.sub">新加坡与北美实体 Mac 集群，独立静态 IP，支持个人 Pro / Max / Ultra 或纯机器独享。全线免押金，在线支付自动分机。</p>
+    <p class="hero-sub" data-i18n="hero.sub">新加坡与北美实体 Mac 集群，1:1 物理独享与独立静态 IP，覆盖 M4 / 新款 M6 / 大内存高配与 M4 Max 旗舰。全线免押金，在线支付自动分机。</p>
     <div class="hero-cta">
       <a class="btn" href="#pricing"><span data-i18n="hero.cta1">选择方案</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
       <a class="btn alt js-console" href="https://console.mac.cloudborne.cn/" data-i18n="hero.cta2">打开控制台</a>
@@ -1458,18 +1276,6 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     </div>
 
     <div class="pricing-stage">
-      <div class="mode-wrap rv">
-        <div class="mode-seg seg" role="tablist" aria-label="套餐类型" id="modeSwitch">
-          <button type="button" role="tab" aria-selected="true" aria-controls="panel-personal" data-mode="personal">
-            <span class="mode-dot" aria-hidden="true"></span>
-            <span data-i18n="mode.personal">个人账户</span>
-          </button>
-          <button type="button" role="tab" aria-selected="false" aria-controls="panel-mac" data-mode="mac">
-            <span data-i18n="mode.mac">纯独享 Mac</span>
-          </button>
-        </div>
-      </div>
-
       <div class="controls rv">
         <div class="reg-seg seg" role="radiogroup" aria-label="机房区域" id="regSwitch">
           <button type="button" role="radio" aria-checked="true" data-r="sg">
@@ -1495,13 +1301,13 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         </div>
       </div>
 
-      <!-- Smart Contextual Savings & Cover Guidance Strip -->
+      <!-- Smart Contextual Savings Guidance Strip -->
       <div class="deal-strip confirmed rv" id="dealStrip" role="status" aria-live="polite">
         <div class="deal-left">
           <span class="deal-ico" id="dealIco" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>
           </span>
-          <span class="deal-text" id="dealText">已锁定 <b>年付 −20%</b> ＋ <b>无忧换新保障</b> · 年省 <span class="hl-g">$401 – $838</span>，已抵消大半换新险费用</span>
+          <span class="deal-text" id="dealText">已锁定 <b>年付 −20%</b> 最高优惠 · 立省 <span class="hl-g">$310 – $360/年</span>（相当于免付 2.4 个月）</span>
         </div>
         <button type="button" class="deal-act" id="dealAct">
           <span id="dealActTxt">一键切年付</span>
@@ -1509,114 +1315,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         </button>
       </div>
 
-      <!-- Panel A: Personal Account Plans (Pro, Max & Ultra) -->
-      <div class="panel" id="panel-personal" role="tabpanel">
-        <div class="ins-bar craft-card on" id="insBar" role="button" tabindex="0" style="--stagger:0">
-          <div class="ins-sweep" aria-hidden="true"></div>
-          <div class="ins-row">
-            <div class="ins-left">
-              <span class="ins-ico" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path class="ins-check-path" d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>
-              </span>
-              <div>
-                <div class="ins-title">
-                  <span data-i18n="ins.title">无忧换新险</span>
-                  <span class="ins-rec" data-i18n="ins.rec">推荐必选</span>
-                  <span class="ins-badge" id="insBadge" data-i18n="ins.badgeOn">已开启换新保障</span>
-                </div>
-                <div class="ins-desc" id="insDesc" data-i18n="ins.desc">合规使用中若账号封禁或异常，免费换独立 IP 新机并补齐同规格订阅</div>
-              </div>
-            </div>
-            <div class="ins-right">
-              <span class="ins-state-txt" id="insStateTxt" data-i18n="ins.stateOn">已保障</span>
-              <button type="button" class="switch-btn" id="insToggle" role="switch" aria-checked="true" aria-label="无忧换新险"></button>
-            </div>
-          </div>
-          <div class="ins-perks" aria-hidden="true">
-            <span class="ins-perk"><i></i><span data-i18n="ins.p1">全新独立 IP 免费换机</span></span>
-            <span class="ins-perk"><i></i><span data-i18n="ins.p2">同规格订阅全额补齐</span></span>
-            <span class="ins-perk"><i></i><span data-i18n="ins.p3">每账单月含 1 次理赔</span></span>
-          </div>
-        </div>
-
-        <div class="grid-3" style="margin-top:18px">
-          <article class="pcard craft-card insured" id="card-pro" style="--stagger:1">
-            <div class="card-fx" aria-hidden="true"></div>
-            <div class="tier-kicker" data-i18n="pro.kicker">PERSONAL · PRO TIER</div>
-            <div class="pcard-top">
-              <h3>Pro</h3>
-              <span class="ptag" data-i18n="pro.tag">入门首选</span>
-            </div>
-            <p class="pcard-sub" data-i18n="pro.sub">对标个人 Pro（含 Claude Code · 独享 M4）</p>
-            <div class="pcard-price-row">
-              <div class="pcard-price"><span class="cy" id="cy-pro">$</span><span class="n" id="price-pro">154</span><span class="per" id="per-pro">/ 月（折合）</span><span class="orig-price" id="orig-pro">$187</span></div>
-              <span class="save-pill" id="save-pro">年省 $401</span>
-            </div>
-            <div class="pcard-meta" id="meta-pro">年付 <b>$1,843</b> · <span class="hl-ins">已含换新险 +$20/月</span></div>
-            <ul class="plist">
-              <li data-i18n="feat.hw">M4 · 16GB · 256GB 实体独享</li>
-              <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
-              <li data-i18n="pro.feat">单机独享个人 Pro，适配日常轻中度开发</li>
-              <li id="feat-pro-ins" class="ins-line" data-i18n="feat.insOn">含无忧换新险 · 封号免费换机补号</li>
-            </ul>
-            <div class="pcard-foot">
-              <a class="btn alt block js-plan-cta" data-tier="personal_pro" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=personal_pro&cycle=yearly&ins=1&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
-            </div>
-          </article>
-
-          <article class="pcard craft-card pop insured" id="card-max" style="--stagger:2">
-            <div class="card-fx" aria-hidden="true"></div>
-            <div class="tier-kicker" data-i18n="max.kicker">PERSONAL · 5× TIER</div>
-            <div class="pcard-top">
-              <h3>Max</h3>
-              <span class="ptag" data-i18n="max.tag">推荐主力</span>
-            </div>
-            <p class="pcard-sub" data-i18n="max.sub">对标个人 Max（5× 用量 · 含 Claude Code &amp; Fable）</p>
-            <div class="pcard-price-row">
-              <div class="pcard-price"><span class="cy" id="cy-max">$</span><span class="n" id="price-max">243</span><span class="per" id="per-max">/ 月（折合）</span><span class="orig-price" id="orig-max">$289</span></div>
-              <span class="save-pill" id="save-max">年省 $550</span>
-            </div>
-            <div class="pcard-meta" id="meta-max">年付 <b>$2,918</b> · <span class="hl-ins">已含换新险 +$60/月</span></div>
-            <ul class="plist">
-              <li data-i18n="feat.hw">M4 · 16GB · 256GB 实体独享</li>
-              <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
-              <li data-i18n="max.feat">单机独享个人 Max，适配全天候日常开发</li>
-              <li id="feat-max-ins" class="ins-line" data-i18n="feat.insOn">含无忧换新险 · 封号免费换机补号</li>
-            </ul>
-            <div class="pcard-foot">
-              <a class="btn block js-plan-cta" data-tier="personal_max" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=personal_max&cycle=yearly&ins=1&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
-            </div>
-          </article>
-
-          <article class="pcard craft-card flagship insured" id="card-ultra" style="--stagger:3">
-            <div class="flagship-glow" aria-hidden="true"></div>
-            <div class="card-fx" aria-hidden="true"></div>
-            <div class="tier-kicker" data-i18n="ultra.kicker">PERSONAL · 20× FLAGSHIP</div>
-            <div class="pcard-top">
-              <h3>Ultra</h3>
-              <span class="ptag" data-i18n="ultra.tag">旗舰 20×</span>
-            </div>
-            <p class="pcard-sub" data-i18n="ultra.sub">对标个人 Ultra（20× 级配额 · 最高优先级）</p>
-            <div class="pcard-price-row">
-              <div class="pcard-price"><span class="cy" id="cy-ultra">$</span><span class="n" id="price-ultra">389</span><span class="per" id="per-ultra">/ 月（折合）</span><span class="orig-price" id="orig-ultra">$459</span></div>
-              <span class="save-pill" id="save-ultra">年省 $838</span>
-            </div>
-            <div class="pcard-meta" id="meta-ultra">年付 <b>$4,670</b> · <span class="hl-ins">已含换新险 +$110/月</span></div>
-            <ul class="plist">
-              <li data-i18n="feat.hw">M4 · 16GB · 256GB 实体独享</li>
-              <li data-i18n="feat.ip">独立静态出口 IP · 不限流量</li>
-              <li data-i18n="ultra.feat">20× 超高配额，专为长会话 Agent 与高强度并发打造</li>
-              <li id="feat-ultra-ins" class="ins-line" data-i18n="feat.insOn">含无忧换新险 · 封号免费换机补号</li>
-            </ul>
-            <div class="pcard-foot">
-              <a class="btn luminous block js-plan-cta" data-tier="personal_ultra" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=personal_ultra&cycle=yearly&ins=1&qty=1&lang=zh"><span class="cta-txt" data-i18n="cta.order">立即开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <!-- Panel B: Pure Dedicated Mac (M4 & M6) -->
-      <div class="panel" id="panel-mac" role="tabpanel" hidden>
+      <!-- Pure Dedicated Mac Plans (M4 & M6) -->
+      <div class="panel" id="panel-mac">
         <div class="grid-2">
           <article class="pcard craft-card pop" id="card-mac" style="--stagger:0">
             <div class="card-fx" aria-hidden="true"></div>
@@ -1670,7 +1370,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       </div>
 
       <div class="pricing-foot rv">
-        <span id="pricingFootText" data-i18n="pricing.foot">全线 $0 押金 · 美元结算 · 季付 −8% / 年付 −20%（适用于套餐租金，不含换新险）</span>
+        <span id="pricingFootText" data-i18n="pricing.foot">全线 $0 押金 · 美元结算 · 季付 −8% / 年付 −20%</span>
         <div class="pricing-foot-links">
           <a class="lnk" href="#hardware" data-i18n="mac.moreSpecs">查看高配机型 ›</a>
           <a class="lnk" href="#enterprise" data-i18n="svc.bulk">企业 5 台起 ›</a>
@@ -1709,7 +1409,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         </div>
         <ul class="plist">
           <li data-i18n="hw.m4.i1">10 核 CPU · 10 核 GPU 实体 Mac mini</li>
-          <li data-i18n="hw.m4.i2">支持个人账户或纯机器秒开</li>
+          <li data-i18n="hw.m4.i2">标准自助池在线付款秒级自动分机</li>
           <li data-i18n="hw.m4.i3">新加坡与北美双区常备现货池</li>
         </ul>
         <div class="hw-foot">
@@ -1769,7 +1469,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         </div>
         <ul class="plist">
           <li data-i18n="hw.high.i1">大型 Xcode 工程、多容器联调与高并发编译</li>
-          <li data-i18n="hw.high.i2">支持纯硬件或搭配个人账户定制交付</li>
+          <li data-i18n="hw.high.i2">全系独立静态 IP 与完整管理员权限，支持定制交付</li>
         </ul>
         <div class="hw-foot">
           <span class="hw-reg" id="hwRegHigh" data-i18n="hw.reg.both">新加坡 SG · 美国 US</span>
@@ -1819,7 +1519,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
 
     <div class="wb-switch-wrap rv">
       <div class="wb-seg seg" role="group" aria-label="工作台模式" id="wbSwitch">
-        <button type="button" aria-pressed="true" data-wb="claude" data-i18n="wb.t1">Claude Code 终端</button>
+        <button type="button" aria-pressed="true" data-wb="terminal" data-i18n="wb.t1">Xcode / CLI 终端</button>
         <button type="button" aria-pressed="false" data-wb="ssh" data-i18n="wb.t2">Cursor Remote-SSH</button>
         <button type="button" aria-pressed="false" data-wb="desktop" data-i18n="wb.t3">原生 macOS 桌面</button>
       </div>
@@ -1828,21 +1528,21 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     <div class="display-wrap rv">
       <img src="assets/display-1114.webp" srcset="assets/display-1114.webp 1114w, assets/display.webp 2228w" sizes="(max-width: 900px) 92vw, 880px" width="2228" height="1736" alt="Apple Studio Display and Mac mini" loading="lazy" decoding="async">
       <div class="screen" aria-hidden="true">
-        <!-- Scene 1: Claude Code Terminal -->
-        <div class="wb-scene active" data-wb-panel="claude">
+        <!-- Scene 1: Native Xcode / CLI Terminal -->
+        <div class="wb-scene active" data-wb-panel="terminal">
           <div class="mb">
             <b data-i18n="desk.term">终端</b><span>Shell</span><span>Git</span>
             <span class="r"><span class="mb-pill"><i></i>SG-04 · Static IP</span><span>09:41</span></span>
           </div>
           <div class="term-win">
-            <div class="wbar"><i></i><i></i><i></i><span class="wbar-title">mac-sg04 — zsh — claude</span></div>
+            <div class="wbar"><i></i><i></i><i></i><span class="wbar-title">mac-sg04 — zsh — xcodebuild</span></div>
             <div class="term-body">
-              <div><span class="t-prompt">~/workspace/cloud-kit</span> <span class="t-cmd">claude</span></div>
+              <div><span class="t-prompt">~/workspace/cloud-kit</span> <span class="t-cmd">swift test &amp;&amp; xcodebuild -scheme CloudKit</span></div>
               <div class="t-dim">Apple M4 · 16GB Unified · macOS · Dedicated Static Exit</div>
-              <div class="t-ok">✓ Indexed 142 Swift &amp; TypeScript modules (0.6s)</div>
+              <div class="t-ok">✓ Compiled 142 Swift &amp; TypeScript modules natively (0.6s)</div>
               <div><span class="t-diff-add">+ xcodebuild test -scheme CloudKit -destination 'platform=macOS'</span></div>
               <div class="t-ok">✓ 48 / 48 tests passed · 0 warnings · 1.84s</div>
-              <div class="t-badge"><span>● Ready for next prompt</span><span class="t-cur"></span></div>
+              <div class="t-badge"><span>● Build succeeded · ready for next run</span><span class="t-cur"></span></div>
             </div>
           </div>
           <div class="dock">
@@ -2000,7 +1700,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
           <svg class="step-arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h10M10.5 5.5L14 9l-3.5 3.5"/></svg>
         </div>
         <h3 data-i18n="s1.t">选好区域与方案</h3>
-        <p data-i18n="s1.d">选择新加坡或北美现机，挑好个人 Pro / Max / Ultra（可选换新险）或纯 Mac。</p>
+        <p data-i18n="s1.d">选择新加坡或北美现机，挑好 M4 标配或新款 M6 独享整机与付费周期。</p>
       </div>
       <div class="step craft-card">
         <div class="step-head">
@@ -2031,24 +1731,24 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     <div class="eng-rail rv rv-stagger" style="margin-top:40px">
       <article class="eng-cell">
         <span class="pillar-ico accent" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg></span>
-        <h3 data-i18n="r1.t">无忧换新险</h3>
-        <p data-i18n="r1.d">个人账户（Pro / Max / Ultra）可选加购。合规使用中若账号被封或异常，免费换一台独立 IP 新机并补齐同规格订阅（每账单月含 1 次）。</p>
+        <h3 data-i18n="r1.t">硬件保障与故障赔付</h3>
+        <p data-i18n="r1.d">7×24 物理机房运行与健康监控；如遇硬件损坏或机房故障连续中断超 4 小时，免费优先换机并按中断时长双倍顺延租期。</p>
       </article>
       <article class="eng-cell">
         <span class="pillar-ico green" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span>
         <h3 data-i18n="r2.t">零押金，随时可停</h3>
-        <p data-i18n="r2.d">所有套餐均免押金，无隐形费用，可随时在控制台关闭续费；未加购保险的账号风控由用户自担。</p>
+        <p data-i18n="r2.d">全线方案免押金、无隐形费用；可随时在控制台关闭自动续费，交付前取消或 24 小时无法交付均 100% 原路退款。</p>
       </article>
       <article class="eng-cell">
         <span class="pillar-ico amber" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span>
-        <h3 data-i18n="r3.t">合规使用红线</h3>
-        <p data-i18n="r3.d">全机型严禁登录个人 Apple ID（防硬件激活锁）；配套账号限本机合规使用，严禁反代、导凭证或多人共用。</p>
+        <h3 data-i18n="r3.t">硬件与网络合规红线</h3>
+        <p data-i18n="r3.d">全机型严禁登录个人 Apple ID（防激活锁无法回收），严禁挖矿、网络攻击、公开代理或违法用途；退租后整机深度抹盘。</p>
       </article>
     </div>
     <p class="rules-foot rv">
       <a class="lnk js-legal-link" data-base="terms/" href="terms/" data-i18n="rules.terms">查看完整服务条款 ›</a>
       &nbsp;&nbsp;·&nbsp;&nbsp;
-      <a class="lnk js-legal-link" data-base="refund/" href="refund/" data-i18n="rules.refund">退款与换新保障说明 ›</a>
+      <a class="lnk js-legal-link" data-base="refund/" href="refund/" data-i18n="rules.refund">退款与保障说明 ›</a>
     </p>
   </div>
 </section>
@@ -2061,13 +1761,12 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       <h2 data-i18n="faq.title">常见问题</h2>
     </div>
     <div class="faq craft-card rv">
-      <details><summary data-i18n="faq.q1">个人账户和纯 Mac 有什么区别？</summary><p data-i18n="faq.a1">纯 Mac 仅提供实体主机，您自由登录自有账号；个人账户为单机独享的独立个人订阅（Pro / Max / Ultra），彼此隔离且可选无忧换新险。</p></details>
-      <details><summary data-i18n="faq.q2">「无忧换新险」具体保什么？</summary><p data-i18n="faq.a2">加购后，合规本机使用期间若个人订阅被封或异常，我们为您免费更换一台拥有全新独立 IP 的 Mac mini，并补上同规格订阅（每个账单月含 1 次全额换新保障）。反代、导出凭证、多人共用或离机登录等违规行为不在理赔范围内。</p></details>
-      <details><summary data-i18n="faq.q3">有哪些硬件机型可选？M6 和大内存高配怎么买？</summary><p data-i18n="faq.a3">标准自助池覆盖 M4 16GB/256GB（新加坡与北美，$129/月，季付 $356、年付 $1,238 折合 $103/月）；新款 M6 16GB/256GB 采用独立自助池（美国，$150/月、季付 $414、年付 $1,440 折合 $120/月），均支持在线支付秒级自动分配；24GB/32GB 大内存高配与 128GB/2TB M4 Max 旗舰机型采用专属人工配机，点击上方「机型」区即可预约档期。</p></details>
-      <details><summary data-i18n="faq.q4">支持哪些远程连接方式？可以用 Cursor / VS Code Remote-SSH 吗？</summary><p data-i18n="faq.a4">每台主机标配 UU 远程原生桌面与自建新加坡双节点 RustDesk。开发者还可按需向支持申请开启原生 OpenSSH 跳板网关（新加坡双活 + 美西节点），通过一次性领取链接直接接入终端、Cursor / VS Code Remote-SSH 与 VNC-over-SSH。</p></details>
-      <details><summary data-i18n="faq.q5">付款后多久拿到机器？支持哪些支付方式？</summary><p data-i18n="faq.a5">全线套餐均为 $0 押金，支持 Stripe 国际银行卡与微信支付（自动续费或单期预付）。现货充足时付款后几十秒自动分配主机并在控制台展示凭据；带订阅套餐也会先立即交付主机并同步配置订阅。</p></details>
-      <details><summary data-i18n="faq.q6">为什么不能登录个人 Apple ID？</summary><p data-i18n="faq.a6">登录个人 Apple ID 可能触发「查找我的 Mac」硬件激活锁，导致退租无法重装回收。安装软件请使用 Homebrew 或官网安装包，iOS/macOS 开发签名请使用 App Store Connect API Key。</p></details>
-      <details><summary data-i18n="faq.q7">新加坡和北美机房怎么选？企业批量可以开票吗？</summary><p data-i18n="faq.a7">标配池同价。亚洲远程桌面推荐新加坡（延迟更低），北美团队或偏北美环境推荐美国。企业 5 台起支持阶梯价、多机型组合、签署正式服务合同并开具增值税普通发票。</p></details>
+      <details><summary data-i18n="faq.q1">物理真机独享和云虚拟机有什么区别？</summary><p data-i18n="faq.a1">每台均为 1:1 实体 Apple Silicon Mac mini，独享全部 CPU/GPU/统一内存、独立固定出口 IP 与完整 macOS 管理员权限，无虚拟化损耗、不超售资源，退租后整机深度抹盘重装。</p></details>
+      <details><summary data-i18n="faq.q2">有哪些硬件机型可选？M6 和大内存高配怎么买？</summary><p data-i18n="faq.a2">标准自助池覆盖 M4 16GB/256GB（新加坡与北美，$129/月，季付 $356、年付 $1,238 折合 $103/月）；新款 M6 16GB/256GB 采用独立自助池（美国，$150/月、季付 $414、年付 $1,440 折合 $120/月），均支持在线支付秒级自动分配；24GB/32GB 大内存高配与 128GB/2TB M4 Max 旗舰机型采用专属人工配机，点击上方「机型」区即可预约档期。</p></details>
+      <details><summary data-i18n="faq.q3">支持哪些远程连接方式？可以用 Cursor / VS Code Remote-SSH 吗？</summary><p data-i18n="faq.a3">每台主机标配 UU 远程原生桌面与自建新加坡双节点 RustDesk。开发者还可按需向支持申请开启原生 OpenSSH 跳板网关（新加坡双活 + 美西节点），通过一次性领取链接直接接入终端、Cursor / VS Code Remote-SSH 与 VNC-over-SSH。</p></details>
+      <details><summary data-i18n="faq.q4">付款后多久拿到机器？支持哪些支付方式？</summary><p data-i18n="faq.a4">全线方案均为 $0 押金，支持 Stripe 国际银行卡与微信支付（自动续费或单期预付）。现货充足时付款后几十秒自动分配主机并在控制台展示凭据。</p></details>
+      <details><summary data-i18n="faq.q5">为什么不能登录个人 Apple ID？</summary><p data-i18n="faq.a5">登录个人 Apple ID 可能触发「查找我的 Mac」硬件激活锁，导致退租无法重装回收。安装软件请使用 Homebrew 或官网安装包，iOS/macOS 开发签名请使用 App Store Connect API Key。</p></details>
+      <details><summary data-i18n="faq.q6">新加坡和北美机房怎么选？企业批量可以开票吗？</summary><p data-i18n="faq.a6">标配池同价。亚洲远程桌面推荐新加坡（延迟更低），北美团队或偏北美环境推荐美国。企业 5 台起支持阶梯价、多机型组合、签署正式服务合同并开具增值税普通发票。</p></details>
     </div>
   </div>
 </section>
@@ -2078,7 +1777,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     <h2 data-i18n="final.title">几分钟内，启用你的云端 Apple Silicon</h2>
     <p data-i18n="final.sub">全线免押金，在线支付自动交付。</p>
     <div class="final-acts">
-      <a class="btn js-plan-cta" data-tier="personal_max" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=personal_max&cycle=yearly&ins=1&qty=1&lang=zh"><span class="cta-txt" data-i18n="final.cta">立即在线开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
+      <a class="btn js-plan-cta" data-tier="mac_only" href="https://console.mac.cloudborne.cn/checkout?region=sg&plan=mac_only&cycle=yearly&qty=1&lang=zh"><span class="cta-txt" data-i18n="final.cta">立即在线开通</span><svg class="arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M9 4.5L12.5 8 9 11.5"/></svg></a>
       <a class="btn alt js-console" href="https://console.mac.cloudborne.cn/" data-i18n="final.console">打开控制台</a>
       <button type="button" class="lnk js-copy" data-i18n="final.copy">复制联系邮箱</button>
     </div>
@@ -2103,7 +1802,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       </div>
     </div>
     <div class="legal">
-      <span data-i18n="foot.tm">Mac 与 Mac mini 是 Apple Inc. 的商标，Claude 是 Anthropic 的商标；本服务由 Cloudborne 独立提供，与 Apple 及 Anthropic 无官方隶属关系。</span>
+      <span data-i18n="foot.tm">Mac 与 Mac mini 是 Apple Inc. 的商标；本服务由 Cloudborne 独立提供，与 Apple Inc. 无官方隶属或代理关系。</span>
       <span>© 2026 Cloudborne</span>
     </div>
   </div>
@@ -2115,14 +1814,11 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   const CONSOLE_URL = "https://console.mac.cloudborne.cn";
   const FX_CNY = 7.2;
 
-  // Canonical plan pricing in USD (excl. tax, $0 deposit everywhere).
-  // Personal Account tiers include Pro, Max, and Ultra. Quarterly (-8%) and yearly (-20%) discounts apply to plan rent (excluding cover).
+  // Canonical pure dedicated Mac pricing in USD (excl. tax, $0 deposit everywhere).
+  // Quarterly (-8%) and yearly (-20%) discounts apply to plan rent.
   const CATALOG = {
-    mac_only:       { base: { m: 129, q: 356,  y: 1238 }, insMo: 0   },
-    mac_only_m6:    { base: { m: 150, q: 414,  y: 1440 }, insMo: 0   },
-    personal_pro:   { base: { m: 167, q: 461,  y: 1603 }, insMo: 20  },
-    personal_max:   { base: { m: 229, q: 632,  y: 2198 }, insMo: 60  },
-    personal_ultra: { base: { m: 349, q: 963,  y: 3350 }, insMo: 110 },
+    mac_only:    { base: { m: 129, q: 356, y: 1238 } },
+    mac_only_m6: { base: { m: 150, q: 414, y: 1440 } },
   };
   const MONTHS = { m: 1, q: 3, y: 12 };
   const CYCLE_QUERY = { m: "monthly", q: "quarterly", y: "yearly" };
@@ -2136,7 +1832,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
 
   const T = {
     zh: {
-      "meta.title": "独享云端 Apple Silicon Mac · 个人账户与多规格实体机 | Cloudborne",
+      "meta.title": "独享云端 Apple Silicon Mac · 多规格实体机租赁 | Cloudborne",
       "brand": "Mac Cloud",
       "nav.pricing": "方案", "nav.hardware": "机型", "nav.workbench": "工作台", "nav.enterprise": "企业", "nav.faq": "问答", "nav.cta": "控制台",
       "theme.label": "外观主题", "theme.light": "浅色", "theme.dark": "深色", "theme.system": "跟随系统",
@@ -2148,7 +1844,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "cpop.specsK": "在架芯片", "cpop.specsV": "M4 · M6 · M4 Max",
       "cpop.accessK": "接入方式", "cpop.accessV": "UU 远程 · RustDesk · 按需 SSH",
       "hero.title": "独享云端 Apple Silicon<br>真机在架，即付即连",
-      "hero.sub": "新加坡与北美实体 Mac 集群，独立静态 IP，支持个人 Pro / Max / Ultra 或纯机器独享。全线免押金，在线支付自动分机。",
+      "hero.sub": "新加坡与北美实体 Mac 集群，1:1 物理独享与独立静态 IP，覆盖 M4 / 新款 M6 / 大内存高配与 M4 Max 旗舰。全线免押金，在线支付自动分机。",
       "hero.cta1": "选择方案", "hero.cta2": "打开控制台",
       "strip.sgK": "SG · 新加坡", "strip.usK": "US · 北美", "strip.hwK": "实体机型", "strip.hwV": "M4 · M6 · M4 Max",
       "strip.payK": "交付方式", "strip.payV": "$0 押金 · 秒级分机",
@@ -2158,31 +1854,11 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "reg.label": "机房区域", "reg.sg": "新加坡 SG", "reg.us": "美国 US",
       "reg.ready": "立即可用", "reg.count": "{n} 台可用", "reg.wait": "候补",
       "cyc.label": "付款周期", "cyc.m": "月付", "cyc.q": "季付", "cyc.y": "年付",
-      "mode.label": "套餐类型", "mode.personal": "个人账户", "mode.mac": "纯独享 Mac",
-      "ins.title": "无忧换新险",
-      "ins.rec": "推荐必选",
-      "ins.badge": "+{p} 起 / 月",
-      "ins.badgeOn": "已开启换新保障",
-      "ins.badgeOff": "未开启保障",
-      "ins.stateOn": "已保障",
-      "ins.stateOff": "未开启",
-      "ins.desc": "合规使用中若账号封禁或异常，免费换独立 IP 新机并补齐同规格订阅",
-      "ins.descOff": "未投保时账号风控须自担 · 搭配年付 −20%，开启保障后 Max 折合仅比无险月付多 {delta}/月",
-      "ins.p1": "全新独立 IP 免费换机",
-      "ins.p2": "同规格订阅全额补齐",
-      "ins.p3": "每账单月含 1 次理赔",
-      "ins.quickAdd": "+ 开启无忧换新险（+{ins}/月）",
-      "deal.nudgeYearly": "升级 <b>年付 −20%</b>，本区最多立省 <span class=\"hl-g\">{maxSave}/年</span>（相当于免费送 2.4 个月）",
+      "deal.nudgeYearly": "升级 <b>年付 −20%</b>，最多立省 <span class=\"hl-g\">{maxSave}/年</span>（相当于免费送 2.4 个月）",
       "deal.nudgeYearlyBtn": "一键切年付",
-      "deal.nudgeIns": "年付已为你省下 <span class=\"hl-g\">{saveRange}/年</span> · 建议顺手开启 <b>无忧换新险</b>，封号免费换新机补号",
-      "deal.nudgeInsBtn": "开启换新险",
-      "deal.okPersonal": "已锁定 <b>年付 −20%</b> ＋ <b>无忧换新保障</b> · 年省 <span class=\"hl-g\">{saveRange}</span>，已抵消大半换新险费用",
       "deal.okOther": "已锁定 <b>年付 −20%</b> 最高优惠 · 立省 <span class=\"hl-g\">{saveRange}/年</span>（相当于免付 2.4 个月）",
       "save.q": "季省 {save}",
       "save.y": "年省 {save}",
-      "pro.kicker": "PERSONAL · PRO TIER", "pro.tag": "入门首选", "pro.sub": "对标个人 Pro（含 Claude Code · 独享 M4）", "pro.feat": "单机独享个人 Pro，适配日常轻中度开发",
-      "max.kicker": "PERSONAL · 5× TIER", "max.tag": "推荐主力", "max.sub": "对标个人 Max（5× 用量 · 含 Claude Code & Fable）", "max.feat": "单机独享个人 Max，适配全天候日常开发",
-      "ultra.kicker": "PERSONAL · 20× FLAGSHIP", "ultra.tag": "旗舰 20×", "ultra.sub": "对标个人 Ultra（20× 级配额 · 最高优先级）", "ultra.feat": "20× 超高配额，专为长会话 Agent 与高强度并发打造",
       "mac.m4.kicker": "BARE METAL · STANDARD", "mac.m4.tag": "主力标配", "mac.m4.sub": "M4 实体整机独享，新加坡与北美双区现货",
       "mac.m6.kicker": "BARE METAL · NEXT-GEN", "mac.m6.tag": "新款 M6", "mac.m6.sub": "新款 M6 实体整机独享，独立现货池直出",
       "mac.moreSpecs": "查看高配机型 ›",
@@ -2192,32 +1868,22 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "feat.ip": "独立静态出口 IP · 不限流量",
       "feat.auto": "免押金 · 付款后自动分机",
       "feat.access": "UU 远程 · 自建 RustDesk · 按需 SSH",
-      "feat.insOn": "含无忧换新险 · 封号免费换机补号",
       "per.m": "/ 月", "per.eq": "/ 月（折合）",
-      "meta.personalOff.m": "免押金 · 未含换新险（风控自担）",
-      "meta.personalOff.q": "季付 <b>{total}</b> · 未含换新险",
-      "meta.personalOff.y": "年付 <b>{total}</b> · 未含换新险",
-      "meta.personalOn.m": "<span class=\"hl-ins\">已含换新险 +{ins}/月</span> · 免押金",
-      "meta.personalOn.q": "季付 <b>{total}</b> · <span class=\"hl-ins\">已含换新险 +{ins}/月</span>",
-      "meta.personalOn.y": "年付 <b>{total}</b> · <span class=\"hl-ins\">已含换新险 +{ins}/月</span>",
       "meta.mac.m": "免押金 · 季付 {q} / 年付 {y}",
       "meta.mac.q": "季付 <b>{total}</b> · <span class=\"hl-save\">省 {save}</span> · 免押金",
       "meta.mac.y": "年付 <b>{total}</b> · <span class=\"hl-save\">省 {save}</span> · 免押金",
       "cta.order": "立即开通", "cta.waitlist": "候补登记",
-      "cta.orderYearIns": "年付开通 · 含换新险",
-      "cta.orderQtrIns": "季付开通 · 含换新险",
-      "cta.orderMoIns": "立即开通 · 含换新险",
       "cta.orderYearSave": "年付开通 · 省 {save}",
       "cta.orderQtrSave": "季付开通 · 省 {save}",
-      "pricing.foot": "全线 $0 押金 · 美元结算 · 季付 −8% / 年付 −20%（适用于套餐租金，不含换新险）",
-      "pricing.footCny": "全线 $0 押金 · 季付 −8% / 年付 −20%（不含换新险）· 人民币按 1 USD ≈ ¥7.2 参考（美元结算）",
+      "pricing.foot": "全线 $0 押金 · 美元结算 · 季付 −8% / 年付 −20%",
+      "pricing.footCny": "全线 $0 押金 · 季付 −8% / 年付 −20% · 人民币按 1 USD ≈ ¥7.2 参考（美元结算）",
       "svc.bulk": "企业 5 台起 ›", "svc.host": "自带 Mac 托管 {p}/月 ›",
       "hwmat.eye": "SILICON FLEET · BARE METAL",
       "hwmat.title": "全系 Apple Silicon 实体机型",
       "hwmat.sub": "从主力 M4、新款 M6 到 128GB 旗舰统一内存，全部物理真机独享。",
       "hw.m4.name": "主力标配整机",
       "hw.m4.i1": "10 核 CPU · 10 核 GPU 实体 Mac mini",
-      "hw.m4.i2": "支持个人账户或纯机器秒开",
+      "hw.m4.i2": "标准自助池在线付款秒级自动分机",
       "hw.m4.i3": "新加坡与北美双区常备现货池",
       "hw.m6.name": "新款 M6 芯片",
       "hw.m6.i1": "新款 Apple M6 物理实体整机",
@@ -2225,7 +1891,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "hw.m6.i3": "独立 M6 自助现货池，在线付款自动分配",
       "hw.high.name": "大内存高配主机",
       "hw.high.i1": "大型 Xcode 工程、多容器联调与高并发编译",
-      "hw.high.i2": "支持纯硬件或搭配个人账户定制交付",
+      "hw.high.i2": "全系独立静态 IP 与完整管理员权限，支持定制交付",
       "hw.max.name": "旗舰大内存算力",
       "hw.max.i1": "128GB 超大统一内存 · 2TB 超高速 NVMe SSD",
       "hw.max.i2": "大参数开源模型本地推理、微调实验与 4K/8K 渲染",
@@ -2239,7 +1905,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "wb.eye": "WORKBENCH · LOW-LATENCY ACCESS",
       "wb.title": "真机独享，开发者顺手直连",
       "wb.sub": "终端、Remote-SSH 与原生桌面三路全通，一台 7×24 在线的物理 Mac。",
-      "wb.label": "工作台模式", "wb.t1": "Claude Code 终端", "wb.t2": "Cursor Remote-SSH", "wb.t3": "原生 macOS 桌面",
+      "wb.label": "工作台模式", "wb.t1": "Xcode / CLI 终端", "wb.t2": "Cursor Remote-SSH", "wb.t3": "原生 macOS 桌面",
       "desk.term": "终端", "desk.m2": "文件", "desk.m3": "显示", "desk.hud": "UU 远程 · RustDesk",
       "desk.aboutTitle": "物理独享主机", "desk.aboutHead": "Cloudborne Mac mini",
       "desk.k1": "芯片架构", "desk.k2": "统一内存", "desk.k3": "网络出口", "desk.v3": "独立静态 IP", "desk.k4": "设备隔离", "desk.v4": "1:1 实体整机",
@@ -2259,51 +1925,49 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "ent.c4.t": "团队交接一键抹盘", "ent.c4.d": "人员变动或退租支持整机深度擦除重装，自动轮换密码与远程验证码。",
       "steps.eye": "PROVISIONING · AUTOMATED",
       "steps.title": "三步自助，自动分机", "steps.sub": "无需反复沟通等待，全程在线跑通。",
-      "s1.t": "选好区域与方案", "s1.d": "选择新加坡或北美现机，挑好个人 Pro / Max / Ultra（可选换新险）或纯 Mac。",
+      "s1.t": "选好区域与方案", "s1.d": "选择新加坡或北美现机，挑好 M4 标配或新款 M6 独享整机与付费周期。",
       "s2.t": "在线支付，免押金", "s2.d": "支持国际银行卡与微信支付，可选自动续费或单期预付，无任何押金。",
       "s3.t": "控制台取机直连", "s3.d": "付款后系统自动分配现机，在控制台获取 UU 远程、RustDesk 或按需开通 SSH。",
       "rules.eye": "SAFEGUARDS · TRANSPARENT",
       "rules.title": "清晰保障，简单边界",
-      "r1.t": "无忧换新险", "r1.d": "个人账户（Pro / Max / Ultra）可选加购。合规使用中若账号被封或异常，免费换一台独立 IP 新机并补齐同规格订阅（每账单月含 1 次）。",
-      "r2.t": "零押金，随时可停", "r2.d": "所有套餐均免押金，无隐形费用，可随时在控制台关闭续费；未加购保险的账号风控由用户自担。",
-      "r3.t": "合规使用红线", "r3.d": "全机型严禁登录个人 Apple ID（防硬件激活锁）；配套账号限本机合规使用，严禁反代、导凭证或多人共用。",
-      "rules.terms": "查看完整服务条款 ›", "rules.refund": "退款与换新保障说明 ›",
+      "r1.t": "硬件保障与故障赔付", "r1.d": "7×24 物理机房运行与健康监控；如遇硬件损坏或机房故障连续中断超 4 小时，免费优先换机并按中断时长双倍顺延租期。",
+      "r2.t": "零押金，随时可停", "r2.d": "全线方案免押金、无隐形费用；可随时在控制台关闭自动续费，交付前取消或 24 小时无法交付均 100% 原路退款。",
+      "r3.t": "硬件与网络合规红线", "r3.d": "全机型严禁登录个人 Apple ID（防激活锁无法回收），严禁挖矿、网络攻击、公开代理或违法用途；退租后整机深度抹盘。",
+      "rules.terms": "查看完整服务条款 ›", "rules.refund": "退款与保障说明 ›",
       "faq.eye": "FAQ · ANSWERS",
       "faq.title": "常见问题",
-      "faq.q1": "个人账户和纯 Mac 有什么区别？",
-      "faq.a1": "纯 Mac 仅提供实体主机，您自由登录自有账号；个人账户为单机独享的独立个人订阅（Pro / Max / Ultra），彼此隔离且可选无忧换新险。",
-      "faq.q2": "「无忧换新险」具体保什么？",
-      "faq.a2": "加购后，合规本机使用期间若个人订阅被封或异常，我们为您免费更换一台拥有全新独立 IP 的 Mac mini，并补上同规格订阅（每个账单月含 1 次全额换新保障）。反代、导出凭证、多人共用或离机登录等违规行为不在理赔范围内。",
-      "faq.q3": "有哪些硬件机型可选？M6 和大内存高配怎么买？",
-      "faq.a3": "标准自助池覆盖 M4 16GB/256GB（新加坡与北美，$129/月，季付 $356、年付 $1,238 折合 $103/月）；新款 M6 16GB/256GB 采用独立自助池（美国，$150/月、季付 $414、年付 $1,440 折合 $120/月），均支持在线支付秒级自动分配；24GB/32GB 大内存高配与 128GB/2TB M4 Max 旗舰机型采用专属人工配机，点击上方「机型」区即可预约档期。",
-      "faq.q4": "支持哪些远程连接方式？可以用 Cursor / VS Code Remote-SSH 吗？",
-      "faq.a4": "每台主机标配 UU 远程原生桌面与自建新加坡双节点 RustDesk。开发者还可按需向支持申请开启原生 OpenSSH 跳板网关（新加坡双活 + 美西节点），通过一次性领取链接直接接入终端、Cursor / VS Code Remote-SSH 与 VNC-over-SSH。",
-      "faq.q5": "付款后多久拿到机器？支持哪些支付方式？",
-      "faq.a5": "全线套餐均为 $0 押金，支持 Stripe 国际银行卡与微信支付（自动续费或单期预付）。现货充足时付款后几十秒自动分配主机并在控制台展示凭据；带订阅套餐也会先立即交付主机并同步配置订阅。",
-      "faq.q6": "为什么不能登录个人 Apple ID？",
-      "faq.a6": "登录个人 Apple ID 可能触发「查找我的 Mac」硬件激活锁，导致退租无法重装回收。安装软件请使用 Homebrew 或官网安装包，iOS/macOS 开发签名请使用 App Store Connect API Key。",
-      "faq.q7": "新加坡和北美机房怎么选？企业批量可以开票吗？",
-      "faq.a7": "标配池同价。亚洲远程桌面推荐新加坡（延迟更低），北美团队或偏北美环境推荐美国。企业 5 台起支持阶梯价、多机型组合、签署正式服务合同并开具增值税普通发票。",
+      "faq.q1": "物理真机独享和云虚拟机有什么区别？",
+      "faq.a1": "每台均为 1:1 实体 Apple Silicon Mac mini，独享全部 CPU/GPU/统一内存、独立固定出口 IP 与完整 macOS 管理员权限，无虚拟化损耗、不超售资源，退租后整机深度抹盘重装。",
+      "faq.q2": "有哪些硬件机型可选？M6 和大内存高配怎么买？",
+      "faq.a2": "标准自助池覆盖 M4 16GB/256GB（新加坡与北美，$129/月，季付 $356、年付 $1,238 折合 $103/月）；新款 M6 16GB/256GB 采用独立自助池（美国，$150/月、季付 $414、年付 $1,440 折合 $120/月），均支持在线支付秒级自动分配；24GB/32GB 大内存高配与 128GB/2TB M4 Max 旗舰机型采用专属人工配机，点击上方「机型」区即可预约档期。",
+      "faq.q3": "支持哪些远程连接方式？可以用 Cursor / VS Code Remote-SSH 吗？",
+      "faq.a3": "每台主机标配 UU 远程原生桌面与自建新加坡双节点 RustDesk。开发者还可按需向支持申请开启原生 OpenSSH 跳板网关（新加坡双活 + 美西节点），通过一次性领取链接直接接入终端、Cursor / VS Code Remote-SSH 与 VNC-over-SSH。",
+      "faq.q4": "付款后多久拿到机器？支持哪些支付方式？",
+      "faq.a4": "全线方案均为 $0 押金，支持 Stripe 国际银行卡与微信支付（自动续费或单期预付）。现货充足时付款后几十秒自动分配主机并在控制台展示凭据。",
+      "faq.q5": "为什么不能登录个人 Apple ID？",
+      "faq.a5": "登录个人 Apple ID 可能触发「查找我的 Mac」硬件激活锁，导致退租无法重装回收。安装软件请使用 Homebrew 或官网安装包，iOS/macOS 开发签名请使用 App Store Connect API Key。",
+      "faq.q6": "新加坡和北美机房怎么选？企业批量可以开票吗？",
+      "faq.a6": "标配池同价。亚洲远程桌面推荐新加坡（延迟更低），北美团队或偏北美环境推荐美国。企业 5 台起支持阶梯价、多机型组合、签署正式服务合同并开具增值税普通发票。",
       "final.title": "几分钟内，启用你的云端 Apple Silicon",
       "final.sub": "全线免押金，在线支付自动交付。",
       "final.cta": "立即在线开通", "final.console": "打开控制台", "final.copy": "复制联系邮箱", "final.copied": "已复制 contact@cloudborne.cn",
       "foot.console": "控制台", "foot.terms": "服务条款", "foot.privacy": "隐私政策", "foot.refund": "退款与保障",
-      "foot.tm": "Mac 与 Mac mini 是 Apple Inc. 的商标，Claude 是 Anthropic 的商标；本服务由 Cloudborne 独立提供，与 Apple 及 Anthropic 无官方隶属关系。",
+      "foot.tm": "Mac 与 Mac mini 是 Apple Inc. 的商标；本服务由 Cloudborne 独立提供，与 Apple Inc. 无官方隶属或代理关系。",
       "mail.default.subject": "Cloudborne Mac Cloud 咨询",
-      "mail.default.body": "你好，我想咨询 Cloudborne 独享 Mac 服务。\n\n区域（SG / US）：\n方案（个人账户 Pro/Max/Ultra · 纯机器）：\n机型偏好（M4 / M6 / 高配大内存）：\n台数与周期：\n",
+      "mail.default.body": "你好，我想咨询 Cloudborne 独享 Mac 服务。\n\n区域（SG / US）：\n机型偏好（M4 / M6 / 高配大内存 / M4 Max）：\n台数与周期：\n",
       "mail.host.subject": "自带 Mac 托管咨询（$39/月）",
       "mail.host.body": "你好，我想把自己的 Mac 托管在新加坡机房（$39/月）。\n\n机型与配置：\n台数：\n预计寄送时间：\n",
       "mail.m6.subject": "预约新款 Mac mini M6（北美机房）",
-      "mail.m6.body": "你好，我想预约北美机房新款 Mac mini M6（16GB/256GB）。\n\n方案（纯机器 / 个人账户 Pro、Max 或 Ultra）：\n台数与租期：\n期望启用时间：\n",
+      "mail.m6.body": "你好，我想预约北美机房新款 Mac mini M6（16GB/256GB）。\n\n台数与租期：\n期望启用时间：\n",
       "mail.high.subject": "预约大内存高配 Mac（{spec}）",
-      "mail.high.body": "你好，我想预约高配 Mac 机型：{spec}。\n\n偏好区域（SG / US）：\n方案（纯机器 / 个人账户 Pro、Max 或 Ultra）：\n台数与租期：\n",
+      "mail.high.body": "你好，我想预约高配 Mac 机型：{spec}。\n\n偏好区域（SG / US）：\n台数与租期：\n",
       "mail.flagship.subject": "咨询旗舰 M4 Max（128GB / 2TB）档期",
       "mail.flagship.body": "你好，我想咨询北美机房旗舰 M4 Max（128GB 统一内存 / 2TB SSD）档期与报价。\n\n使用场景（推理 / 编译 / 渲染）：\n预计租期：\n是否需要合同/开票：\n",
       "mail.enterprise.subject": "企业团队批量 Mac 租赁 / 合同开票咨询",
       "mail.enterprise.body": "你好，我们团队计划批量租用 Cloudborne 独享 Mac。\n\n预计台数（5 台起）：\n偏好区域（SG / US）：\n机型组合（M4 / M6 / 高配）：\n租期与合同/发票需求：\n",
     },
     en: {
-      "meta.title": "Dedicated Apple Silicon Cloud Mac · Personal & Multi-Spec Fleet | Cloudborne",
+      "meta.title": "Dedicated Apple Silicon Cloud Mac · Multi-Spec Bare-Metal Fleet | Cloudborne",
       "brand": "Mac Cloud",
       "nav.pricing": "Plans", "nav.hardware": "Hardware", "nav.workbench": "Workbench", "nav.enterprise": "Enterprise", "nav.faq": "FAQ", "nav.cta": "Console",
       "theme.label": "Appearance", "theme.light": "Light", "theme.dark": "Dark", "theme.system": "System",
@@ -2315,41 +1979,21 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "cpop.specsK": "Silicon fleet", "cpop.specsV": "M4 · M6 · M4 Max",
       "cpop.accessK": "Access stack", "cpop.accessV": "UU Remote · RustDesk · On-demand SSH",
       "hero.title": "Dedicated Apple Silicon.<br>Bare metal, ready in seconds.",
-      "hero.sub": "Physical Mac clusters in Singapore and the US with dedicated static IPs — Personal Pro / Max / Ultra or hardware only. $0 deposit, instant auto-allocation.",
+      "hero.sub": "Physical Mac clusters in Singapore and the US with 1:1 bare-metal isolation and dedicated static IPs — M4, new M6, high-memory workstations, and M4 Max. $0 deposit, instant auto-allocation.",
       "hero.cta1": "Choose a plan", "hero.cta2": "Open Console",
       "strip.sgK": "SG · Singapore", "strip.usK": "US · North America", "strip.hwK": "Fleet Silicon", "strip.hwV": "M4 · M6 · M4 Max",
       "strip.payK": "Provisioning", "strip.payV": "$0 Deposit · Instant",
       "pricing.eye": "PLANS · ZERO DEPOSIT",
       "pricing.title": "Clear pricing. Zero deposit.",
-      "pricing.sub": "Pick your region and plan. Payment automatically allocates your dedicated physical host.",
+      "pricing.sub": "Pick your region and host. Payment automatically allocates your dedicated physical Mac.",
       "reg.label": "Region", "reg.sg": "Singapore SG", "reg.us": "United States US",
       "reg.ready": "Ready", "reg.count": "{n} ready", "reg.wait": "Waitlist",
       "cyc.label": "Billing cycle", "cyc.m": "Monthly", "cyc.q": "Quarterly", "cyc.y": "Yearly",
-      "mode.label": "Plan category", "mode.personal": "Personal Account", "mode.mac": "Mac Only",
-      "ins.title": "Ban-Replacement Cover",
-      "ins.rec": "Recommended",
-      "ins.badge": "From +{p} / mo",
-      "ins.badgeOn": "Cover active",
-      "ins.badgeOff": "Unprotected",
-      "ins.stateOn": "Protected",
-      "ins.stateOff": "Off",
-      "ins.desc": "Free replacement Mac with a fresh dedicated IP + same-tier subscription if banned during compliant use",
-      "ins.descOff": "Account bans are self-borne without cover · With Yearly −20%, covered Max is only +{delta}/mo above uninsured monthly",
-      "ins.p1": "Fresh dedicated IP swap",
-      "ins.p2": "Same-tier plan restored",
-      "ins.p3": "1 full claim / billing mo",
-      "ins.quickAdd": "+ Enable cover (+{ins}/mo)",
       "deal.nudgeYearly": "Switch to <b>Yearly −20%</b> to save up to <span class=\"hl-g\">{maxSave}/yr</span> (2.4 months free)",
       "deal.nudgeYearlyBtn": "Switch to Yearly",
-      "deal.nudgeIns": "Yearly already saves <span class=\"hl-g\">{saveRange}/yr</span> — add <b>Ban-Replacement Cover</b> for full continuity",
-      "deal.nudgeInsBtn": "Enable Cover",
-      "deal.okPersonal": "<b>Yearly −20%</b> + <b>Ban-Replacement Cover</b> active · Saving <span class=\"hl-g\">{saveRange}/yr</span> offsets most of your cover",
       "deal.okOther": "Best <b>Yearly −20%</b> rate locked · Saving <span class=\"hl-g\">{saveRange}/yr</span> (2.4 months free)",
       "save.q": "Save {save}/qtr",
       "save.y": "Save {save}/yr",
-      "pro.kicker": "PERSONAL · PRO TIER", "pro.tag": "Starter", "pro.sub": "Aligned with Pro (Claude Code · dedicated M4 host)", "pro.feat": "Isolated Personal Pro for everyday engineering tasks",
-      "max.kicker": "PERSONAL · 5× TIER", "max.tag": "Recommended", "max.sub": "Aligned with Max (5× usage · Claude Code & Fable)", "max.feat": "Isolated Personal Max built for daily engineering workflows",
-      "ultra.kicker": "PERSONAL · 20× FLAGSHIP", "ultra.tag": "Flagship 20×", "ultra.sub": "Aligned with Ultra (20× tier · highest priority limits)", "ultra.feat": "20× ceiling for long-running agents and sustained throughput",
       "mac.m4.kicker": "BARE METAL · STANDARD", "mac.m4.tag": "Standard", "mac.m4.sub": "Dedicated M4 Mac mini — ready across SG & US",
       "mac.m6.kicker": "BARE METAL · NEXT-GEN", "mac.m6.tag": "New M6", "mac.m6.sub": "Dedicated Apple M6 Mac mini — separate instant pool",
       "mac.moreSpecs": "Explore upgraded specs ›",
@@ -2359,32 +2003,22 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "feat.ip": "Dedicated static exit IP · unmetered",
       "feat.auto": "$0 deposit · auto-allocated on payment",
       "feat.access": "UU Remote · Self-hosted RustDesk · On-demand SSH",
-      "feat.insOn": "Ban-replacement cover included",
       "per.m": "/ mo", "per.eq": "/ mo eq.",
-      "meta.personalOff.m": "$0 deposit · cover off (self-borne)",
-      "meta.personalOff.q": "<b>{total}</b> / qtr · cover off",
-      "meta.personalOff.y": "<b>{total}</b> / yr · cover off",
-      "meta.personalOn.m": "<span class=\"hl-ins\">Includes +{ins}/mo cover</span> · $0 deposit",
-      "meta.personalOn.q": "<b>{total}</b> / qtr · <span class=\"hl-ins\">incl. +{ins}/mo cover</span>",
-      "meta.personalOn.y": "<b>{total}</b> / yr · <span class=\"hl-ins\">incl. +{ins}/mo cover</span>",
       "meta.mac.m": "$0 deposit · {q}/qtr or {y}/yr",
       "meta.mac.q": "<b>{total}</b> / qtr · <span class=\"hl-save\">save {save}</span> · $0 deposit",
       "meta.mac.y": "<b>{total}</b> / yr · <span class=\"hl-save\">save {save}</span> · $0 deposit",
       "cta.order": "Deploy now", "cta.waitlist": "Join waitlist",
-      "cta.orderYearIns": "Deploy Yearly + Cover",
-      "cta.orderQtrIns": "Deploy Quarterly + Cover",
-      "cta.orderMoIns": "Deploy with Cover",
       "cta.orderYearSave": "Deploy Yearly · Save {save}",
       "cta.orderQtrSave": "Deploy Quarterly · Save {save}",
-      "pricing.foot": "$0 deposit across all plans · Billed in USD · Quarterly −8% / Yearly −20% on plan rent (excl. cover)",
-      "pricing.footCny": "$0 deposit · Quarterly −8% / Yearly −20% on plan rent (excl. cover) · CNY ref 1 USD ≈ ¥7.2 (billed in USD)",
+      "pricing.foot": "$0 deposit across all plans · Billed in USD · Quarterly −8% / Yearly −20%",
+      "pricing.footCny": "$0 deposit · Quarterly −8% / Yearly −20% · CNY ref 1 USD ≈ ¥7.2 (billed in USD)",
       "svc.bulk": "Enterprise 5+ ›", "svc.host": "Host your own Mac ({p}/mo) ›",
       "hwmat.eye": "SILICON FLEET · BARE METAL",
       "hwmat.title": "Apple Silicon Bare-Metal Lineup",
       "hwmat.sub": "From everyday M4 and new M6 hosts to 128GB flagship unified memory — 100% dedicated physical machines.",
       "hw.m4.name": "M4 Standard Fleet",
       "hw.m4.i1": "10-core CPU · 10-core GPU physical Mac mini",
-      "hw.m4.i2": "Instant self-service for Personal or Mac Only",
+      "hw.m4.i2": "Instant self-service auto-allocation on payment",
       "hw.m4.i3": "Always-ready stock pool across Singapore & US",
       "hw.m6.name": "New M6 Silicon",
       "hw.m6.i1": "Latest Apple M6 bare-metal Mac mini",
@@ -2392,7 +2026,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "hw.m6.i3": "Dedicated M6 self-service pool, auto-allocated on payment",
       "hw.high.name": "High-Memory Workstations",
       "hw.high.i1": "Heavy Xcode builds, multi-container stacks & CI matrices",
-      "hw.high.i2": "Available as hardware-only or paired with Personal Account",
+      "hw.high.i2": "Dedicated static IP, full admin rights & custom provisioning",
       "hw.max.name": "M4 Max Flagship Compute",
       "hw.max.i1": "128GB unified memory · 2TB high-speed NVMe SSD",
       "hw.max.i2": "Local open-weight LLM inference, fine-tuning & 4K/8K render",
@@ -2406,7 +2040,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "wb.eye": "WORKBENCH · LOW-LATENCY ACCESS",
       "wb.title": "Built for real developer workflows",
       "wb.sub": "Native desktop, terminal, and Remote-SSH — one physical Mac online 24/7.",
-      "wb.label": "Workbench view", "wb.t1": "Claude Code Terminal", "wb.t2": "Cursor Remote-SSH", "wb.t3": "Native macOS Desktop",
+      "wb.label": "Workbench view", "wb.t1": "Xcode & CLI Terminal", "wb.t2": "Cursor Remote-SSH", "wb.t3": "Native macOS Desktop",
       "desk.term": "Terminal", "desk.m2": "File", "desk.m3": "View", "desk.hud": "UU Remote · RustDesk",
       "desk.aboutTitle": "Dedicated Bare Metal", "desk.aboutHead": "Cloudborne Mac mini",
       "desk.k1": "Silicon", "desk.k2": "Memory", "desk.k3": "Outbound IP", "desk.v3": "Dedicated Static", "desk.k4": "Isolation", "desk.v4": "1:1 Physical Host",
@@ -2426,44 +2060,42 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       "ent.c4.t": "One-click offboard wipe", "ent.c4.d": "Clean device erasure and credential rotation whenever teammates rotate.",
       "steps.eye": "PROVISIONING · AUTOMATED",
       "steps.title": "Three steps. Fully automated.", "steps.sub": "No back-and-forth emails or manual setup delays.",
-      "s1.t": "Pick region & plan", "s1.d": "Choose Singapore or US stock, then select Personal Pro / Max / Ultra (with optional cover) or Mac only.",
+      "s1.t": "Pick region & host", "s1.d": "Choose Singapore or US stock, then pick a dedicated M4 or new M6 host and billing cycle.",
       "s2.t": "Pay online, $0 deposit", "s2.d": "Pay by Card or WeChat Pay via Stripe — auto-renew or one-time prepaid, zero deposit.",
       "s3.t": "Connect in Console", "s3.d": "Your host is allocated right after payment. Connect via UU Remote, RustDesk, or request on-demand SSH.",
       "rules.eye": "SAFEGUARDS · TRANSPARENT",
       "rules.title": "Clear protection. Simple rules.",
-      "r1.t": "Ban-Replacement Cover", "r1.d": "Optional add-on for Personal Account (Pro / Max / Ultra) plans. If a compliant account is banned or disrupted, we replace the host with a fresh dedicated IP and restore the same tier (1 claim per billing month).",
-      "r2.t": "Zero deposit, cancel anytime", "r2.d": "No deposit on any plan. Cancel auto-renewal anytime in Console. Uninsured or bring-your-own accounts remain self-managed.",
-      "r3.t": "Core boundaries", "r3.d": "Never sign in to a personal Apple ID (prevents hardware Activation Lock). Keep paired accounts on-host — no proxying, token export, or sharing.",
-      "rules.terms": "Full Terms of Service ›", "rules.refund": "Refund & Replacement Cover Policy ›",
+      "r1.t": "Hardware SLA & replacement", "r1.d": "24/7 datacenter health monitoring. If hardware or facility faults cause >4 consecutive hours of downtime, we replace the host free and credit 2× downtime.",
+      "r2.t": "Zero deposit, cancel anytime", "r2.d": "No deposit or hidden fees on any plan. Cancel auto-renewal anytime in Console; 100% refund if canceled before delivery.",
+      "r3.t": "Hardware & network boundaries", "r3.d": "Never sign in to a personal Apple ID (prevents Activation Lock). No crypto mining, network attacks, public proxies, or unlawful use. Hosts are securely wiped on exit.",
+      "rules.terms": "Full Terms of Service ›", "rules.refund": "Refund & SLA Policy ›",
       "faq.eye": "FAQ · ANSWERS",
       "faq.title": "Questions",
-      "faq.q1": "What's the difference between Personal Account and Mac Only?",
-      "faq.a1": "Mac Only gives you a clean dedicated host for your own accounts. Personal Account pairs an isolated individual subscription (Pro / Max / Ultra) with optional ban-replacement cover.",
-      "faq.q2": "What does Ban-Replacement Cover include?",
-      "faq.a2": "If a compliant Personal Account is banned or disrupted, we move you to a replacement Mac mini with a brand-new dedicated IP and restore the same subscription tier (1 replacement per billing month). Reverse-proxying, credential export, sharing, or off-host logins are excluded.",
-      "faq.q3": "Which hardware specs are available? How do I order M6 or high-memory Macs?",
-      "faq.a3": "The standard self-service pool covers M4 16GB/256GB (SG & US, $129/mo, $356/qtr, $1,238/yr or $103/mo eq.); new M6 16GB/256GB runs in its own dedicated self-service pool (US, $150/mo, $414/qtr, $1,440/yr or $120/mo eq.), both auto-allocated within seconds. Upgraded 24GB/32GB workstations and the flagship M4 Max 128GB/2TB are allocated directly by our ops team — use the Hardware section above to reserve.",
-      "faq.q4": "How do I connect? Is Cursor / VS Code Remote-SSH supported?",
-      "faq.a4": "Every Mac comes ready for UU Remote and our self-hosted dual-node Singapore RustDesk relay. Developers can also request on-demand OpenSSH jump gateway access (SG dual-active + US West) with a one-time burn-on-read invite link for native SSH, Cursor / VS Code Remote-SSH, and VNC-over-SSH.",
-      "faq.q5": "How fast is provisioning? What payment methods work?",
-      "faq.a5": "Every plan has $0 deposit and settles via Stripe (international cards & WeChat Pay, auto-renew or prepaid). When hosts are in stock, allocation and credentials appear in Console within seconds.",
-      "faq.q6": "Why can't I sign in to my personal Apple ID?",
-      "faq.a6": "Signing in to a personal Apple ID can trigger Find My Mac Activation Lock and lock the physical hardware on exit. Use Homebrew or direct installers for apps, and App Store Connect API keys for code signing.",
-      "faq.q7": "Singapore or US? Do you support enterprise contracts and invoicing?",
-      "faq.a7": "Standard-pool pricing is identical. Singapore offers lower desktop latency across Asia; US fits North American workflows. Teams ordering 5+ hosts receive volume tiers, multi-spec allocation, formal agreements, and official invoicing.",
+      "faq.q1": "How is a dedicated bare-metal Mac different from a cloud VM?",
+      "faq.a1": "Every instance is a dedicated 1:1 physical Apple Silicon Mac mini with full CPU/GPU/unified memory, a fixed dedicated exit IP, and full macOS admin access — no hypervisor overhead or oversubscription, and a full disk wipe on exit.",
+      "faq.q2": "Which hardware specs are available? How do I order M6 or high-memory Macs?",
+      "faq.a2": "The standard self-service pool covers M4 16GB/256GB (SG & US, $129/mo, $356/qtr, $1,238/yr or $103/mo eq.); new M6 16GB/256GB runs in its own dedicated self-service pool (US, $150/mo, $414/qtr, $1,440/yr or $120/mo eq.), both auto-allocated within seconds. Upgraded 24GB/32GB workstations and the flagship M4 Max 128GB/2TB are allocated directly by our ops team — use the Hardware section above to reserve.",
+      "faq.q3": "How do I connect? Is Cursor / VS Code Remote-SSH supported?",
+      "faq.a3": "Every Mac comes ready for UU Remote and our self-hosted dual-node Singapore RustDesk relay. Developers can also request on-demand OpenSSH jump gateway access (SG dual-active + US West) with a one-time burn-on-read invite link for native SSH, Cursor / VS Code Remote-SSH, and VNC-over-SSH.",
+      "faq.q4": "How fast is provisioning? What payment methods work?",
+      "faq.a4": "Every plan has $0 deposit and settles via Stripe (international cards & WeChat Pay, auto-renew or prepaid). When hosts are in stock, allocation and credentials appear in Console within seconds.",
+      "faq.q5": "Why can't I sign in to my personal Apple ID?",
+      "faq.a5": "Signing in to a personal Apple ID can trigger Find My Mac Activation Lock and lock the physical hardware on exit. Use Homebrew or direct installers for apps, and App Store Connect API keys for code signing.",
+      "faq.q6": "Singapore or US? Do you support enterprise contracts and invoicing?",
+      "faq.a6": "Standard-pool pricing is identical. Singapore offers lower desktop latency across Asia; US fits North American workflows. Teams ordering 5+ hosts receive volume tiers, multi-spec allocation, formal agreements, and official invoicing.",
       "final.title": "Your dedicated Apple Silicon, minutes away.",
       "final.sub": "Zero deposit. Instant automated provisioning.",
       "final.cta": "Deploy now", "final.console": "Open Console", "final.copy": "Copy support email", "final.copied": "Copied contact@cloudborne.cn",
-      "foot.console": "Console", "foot.terms": "Terms", "foot.privacy": "Privacy", "foot.refund": "Refund & Cover",
-      "foot.tm": "Mac and Mac mini are trademarks of Apple Inc. Claude is a trademark of Anthropic. Cloudborne operates independently with no official affiliation with Apple or Anthropic.",
+      "foot.console": "Console", "foot.terms": "Terms", "foot.privacy": "Privacy", "foot.refund": "Refund & SLA",
+      "foot.tm": "Mac and Mac mini are trademarks of Apple Inc. Cloudborne operates independently with no official affiliation or endorsement from Apple Inc.",
       "mail.default.subject": "Cloudborne Mac Cloud inquiry",
-      "mail.default.body": "Hi, I'd like to inquire about Cloudborne dedicated Mac hosting.\n\nRegion (SG / US):\nPlan (Personal Pro/Max/Ultra or Mac Only):\nSpec preference (M4 / M6 / High-memory):\nQuantity & cycle:\n",
+      "mail.default.body": "Hi, I'd like to inquire about Cloudborne dedicated Mac hosting.\n\nRegion (SG / US):\nSpec preference (M4 / M6 / High-memory / M4 Max):\nQuantity & cycle:\n",
       "mail.host.subject": "Hosting my own Mac ($39/mo)",
       "mail.host.body": "Hi, I'd like to host my own Mac in Singapore ($39/mo).\n\nModel & specs:\nQuantity:\nEstimated shipping date:\n",
       "mail.m6.subject": "Reserve new Mac mini M6 (US cluster)",
-      "mail.m6.body": "Hi, I'd like to reserve a new Apple M6 Mac mini (16GB/256GB) in the US cluster.\n\nPlan (Mac Only / Personal Pro, Max or Ultra):\nQuantity & term:\nTarget start date:\n",
+      "mail.m6.body": "Hi, I'd like to reserve a new Apple M6 Mac mini (16GB/256GB) in the US cluster.\n\nQuantity & term:\nTarget start date:\n",
       "mail.high.subject": "Reserve high-memory Mac ({spec})",
-      "mail.high.body": "Hi, I'd like to reserve an upgraded Mac workstation: {spec}.\n\nPreferred region (SG / US):\nPlan (Mac Only / Personal Pro, Max or Ultra):\nQuantity & term:\n",
+      "mail.high.body": "Hi, I'd like to reserve an upgraded Mac workstation: {spec}.\n\nPreferred region (SG / US):\nQuantity & term:\n",
       "mail.flagship.subject": "M4 Max (128GB / 2TB) flagship availability",
       "mail.flagship.body": "Hi, I'd like to check availability and pricing for the flagship M4 Max (128GB RAM / 2TB SSD) in the US cluster.\n\nWorkload (LLM / Builds / Render):\nEstimated term:\nContract / invoice needed:\n",
       "mail.enterprise.subject": "Enterprise bulk Mac fleet & invoicing inquiry",
@@ -2495,23 +2127,14 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   let cycle = (urlCycle === "monthly" || urlCycle === "m") ? "m"
     : (urlCycle === "quarterly" || urlCycle === "q") ? "q"
     : "y";
-  let mode = "personal";
-  const urlIns = (params.get("ins") || "").toLowerCase();
-  let insured = (urlIns === "0" || urlIns === "false") ? false : true;
-  let wbScene = "claude";
+  let wbScene = "terminal";
   let selectedHighSpec = "m4-24-512";
   let liveAvail = null;
   let liveSpecs = null;
 
   const regSwitch = $("regSwitch");
   const cycSwitch = $("cycSwitch");
-  const modeSwitch = $("modeSwitch");
   const wbSwitch = $("wbSwitch");
-  const insBar = $("insBar");
-  const insToggle = $("insToggle");
-  const insBadge = $("insBadge");
-  const insDesc = $("insDesc");
-  const insStateTxt = $("insStateTxt");
   const dealStrip = $("dealStrip");
   const dealIco = $("dealIco");
   const dealText = $("dealText");
@@ -2733,25 +2356,11 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
 
   const triggerCardSweep = (cls) => {
     if (reduce) return;
-    document.querySelectorAll(`#panel-${mode} .pcard, #panel-${mode} .mac-flagship`).forEach((card) => {
-      card.classList.remove("sweep-save", "sweep-ins");
+    document.querySelectorAll("#panel-mac .pcard").forEach((card) => {
+      card.classList.remove("sweep-save");
       void card.offsetWidth;
       card.classList.add(cls);
     });
-  };
-
-  const triggerInsBurst = () => {
-    if (reduce) return;
-    restartClass(insBar, "shield-burst");
-    triggerCardSweep("sweep-ins");
-    ["feat-pro-ins", "feat-max-ins", "feat-ultra-ins"].forEach((id) => restartClass($(id), "ins-flash"));
-  };
-
-  const enterActivePanel = () => {
-    if (reduce) return;
-    const panel = $("panel-" + mode);
-    if (!panel) return;
-    restartClass(panel, "entering");
   };
 
   function checkoutHref(tier, qty = 1, cycOverride = null, regionOverride = null) {
@@ -2762,9 +2371,6 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       qty: String(qty),
       lang,
     });
-    if (tier.startsWith("personal_")) {
-      q.set("ins", insured ? "1" : "0");
-    }
     return `${CONSOLE_URL}/checkout?${q.toString()}`;
   }
 
@@ -2846,12 +2452,6 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     const ctaLabelFor = (tier, availCount) => {
       if (availCount === 0) return t["cta.waitlist"];
       const item = CATALOG[tier];
-      const isPers = tier && tier.startsWith("personal_");
-      if (isPers && insured) {
-        if (cycle === "y") return t["cta.orderYearIns"];
-        if (cycle === "q") return t["cta.orderQtrIns"];
-        return t["cta.orderMoIns"];
-      }
       if (item && cycle === "y") return t["cta.orderYearSave"].replace("{save}", fmtMoney(saveFor(item)));
       if (item && cycle === "q") return t["cta.orderQtrSave"].replace("{save}", fmtMoney(saveFor(item)));
       return t["cta.order"];
@@ -3056,66 +2656,30 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       cycSwitch.setAttribute("aria-label", t["cyc.label"]);
       cycSwitch.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.c === cycle)));
     }
-    if (modeSwitch) {
-      modeSwitch.setAttribute("aria-label", t["mode.label"]);
-      modeSwitch.querySelectorAll("button").forEach((b) => {
-        const on = b.dataset.mode === mode;
-        b.setAttribute("aria-selected", String(on));
-        b.setAttribute("tabindex", on ? "0" : "-1");
-      });
-    }
     document.querySelectorAll(".js-cur-seg").forEach((seg) => {
       seg.setAttribute("aria-label", t["cur.label"]);
       seg.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cur === currency)));
     });
 
-    ["personal", "mac"].forEach((m) => {
-      const panel = $("panel-" + m);
-      if (panel) panel.hidden = m !== mode;
-    });
-
-    if (insBar && insToggle && insBadge) {
-      insBar.classList.toggle("on", insured);
-      insBar.classList.toggle("off-warn", !insured);
-      insToggle.setAttribute("aria-checked", String(insured));
-      insToggle.setAttribute("aria-label", t["ins.title"]);
-      insBadge.textContent = insured ? t["ins.badgeOn"] : t["ins.badge"].replace("{p}", fmtMoney(CATALOG.personal_pro.insMo));
-      if (insStateTxt) insStateTxt.textContent = insured ? t["ins.stateOn"] : t["ins.stateOff"];
-      if (insDesc) {
-        const deltaUsd = Math.round((CATALOG.personal_max.base.y + CATALOG.personal_max.insMo * 12) / 12) - CATALOG.personal_max.base.m;
-        insDesc.textContent = insured
-          ? t["ins.desc"]
-          : t["ins.descOff"].replace("{delta}", fmtMoney(Math.max(1, deltaUsd)));
-      }
-    }
-
     // Smart contextual deal guidance strip
     if (dealStrip && dealText && dealAct && dealActTxt) {
       const saveY = (k) => Math.max(0, CATALOG[k].base.m * 12 - CATALOG[k].base.y);
-      const maxSaveUsd = mode === "personal" ? saveY("personal_ultra") : saveY("mac_only_m6");
-      const saveRangeStr = mode === "personal"
-        ? `${fmtMoney(saveY("personal_pro"))} – ${fmtMoney(saveY("personal_ultra"))}`
-        : `${fmtMoney(saveY("mac_only"))} – ${fmtMoney(saveY("mac_only_m6"))}`;
+      const maxSaveUsd = saveY("mac_only_m6");
+      const saveRangeStr = `${fmtMoney(saveY("mac_only"))} – ${fmtMoney(saveY("mac_only_m6"))}`;
       const icoShield = '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9V6l7-3z"/><path d="M9.2 12.2l1.9 1.9 3.8-4"/></svg>';
       const icoBolt = '<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12L13 2z"/></svg>';
-      dealStrip.classList.remove("nudge-yearly", "nudge-ins", "confirmed");
+      dealStrip.classList.remove("nudge-yearly", "confirmed");
       if (cycle !== "y") {
         dealStrip.classList.add("nudge-yearly");
         dealStrip.dataset.action = "yearly";
         if (dealIco) dealIco.innerHTML = icoBolt;
         dealText.innerHTML = t["deal.nudgeYearly"].replace("{maxSave}", fmtMoney(maxSaveUsd));
         dealActTxt.textContent = t["deal.nudgeYearlyBtn"];
-      } else if (mode === "personal" && !insured) {
-        dealStrip.classList.add("nudge-ins");
-        dealStrip.dataset.action = "insure";
-        if (dealIco) dealIco.innerHTML = icoShield;
-        dealText.innerHTML = t["deal.nudgeIns"].replace("{saveRange}", saveRangeStr);
-        dealActTxt.textContent = t["deal.nudgeInsBtn"];
       } else {
         dealStrip.classList.add("confirmed");
         dealStrip.dataset.action = "";
         if (dealIco) dealIco.innerHTML = icoShield;
-        dealText.innerHTML = (mode === "personal" ? t["deal.okPersonal"] : t["deal.okOther"]).replace("{saveRange}", saveRangeStr);
+        dealText.innerHTML = t["deal.okOther"].replace("{saveRange}", saveRangeStr);
       }
       if (animate) restartClass(dealStrip, "pop-pulse");
     }
@@ -3134,45 +2698,6 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         if (animate && changed) restartClass(pill, "pop");
       }
     };
-
-    // Personal cards (Pro, Max & Ultra)
-    [
-      { key: "personal_pro", id: "pro" },
-      { key: "personal_max", id: "max" },
-      { key: "personal_ultra", id: "ultra" },
-    ].forEach(({ key, id }) => {
-      const item = CATALOG[key];
-      const insTotal = insured ? item.insMo * months : 0;
-      const totalUsd = item.base[cycle] + insTotal;
-      const moEqUsd = Math.round(totalUsd / months);
-      const listMoUsd = item.base.m + (insured ? item.insMo : 0);
-      const cyEl = $("cy-" + id);
-      if (cyEl) cyEl.textContent = curSym;
-      rollNum($("price-" + id), moneyVal(moEqUsd), animate, isDrop);
-      const perEl = $("per-" + id);
-      if (perEl) perEl.textContent = perText;
-      const origEl = $("orig-" + id);
-      if (origEl) origEl.textContent = cycle === "m" ? "" : fmtMoney(listMoUsd);
-      paintSavePill(id, item);
-      const metaEl = $("meta-" + id);
-      if (metaEl) {
-        const tplKey = (insured ? "meta.personalOn." : "meta.personalOff.") + cycle;
-        const baseMeta = t[tplKey]
-          .replace("{total}", fmtMoney(totalUsd))
-          .replace("{ins}", fmtMoney(item.insMo))
-          .replace("{save}", fmtMoney(saveFor(item)));
-        metaEl.innerHTML = insured
-          ? baseMeta
-          : `${baseMeta}<button type="button" class="ins-quick-btn js-ins-quick">${t["ins.quickAdd"].replace("{ins}", fmtMoney(item.insMo))}</button>`;
-      }
-      const card = $("card-" + id);
-      if (card) card.classList.toggle("insured", insured);
-      const feat = $("feat-" + id + "-ins");
-      if (feat) {
-        feat.textContent = insured ? t["feat.insOn"] : t["feat.auto"];
-        feat.classList.toggle("ins-line", insured);
-      }
-    });
 
     // Pure Mac cards (M4 & M6)
     [
@@ -3260,16 +2785,6 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       }
     }));
   }
-  if (modeSwitch) {
-    const pickMode = (b) => {
-      if (b.dataset.mode === mode) return;
-      mode = b.dataset.mode;
-      renderPricing(T[lang], false);
-      enterActivePanel();
-    };
-    modeSwitch.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => pickMode(b)));
-    wireArrowNav(modeSwitch, pickMode);
-  }
   document.querySelectorAll(".js-cur-seg button").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.cur === currency) return;
     currency = b.dataset.cur;
@@ -3300,23 +2815,6 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     }));
   }
 
-  const setInsured = (next) => {
-    if (insured === next) return;
-    insured = next;
-    renderPricing(T[lang], true);
-    if (insured) triggerInsBurst();
-  };
-  const toggleIns = () => setInsured(!insured);
-  if (insBar) {
-    insBar.addEventListener("click", (e) => {
-      if (e.target === insToggle) return;
-      toggleIns();
-    });
-    insBar.addEventListener("keydown", (e) => {
-      if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleIns(); }
-    });
-  }
-  if (insToggle) insToggle.addEventListener("click", (e) => { e.stopPropagation(); toggleIns(); });
   if (dealAct && dealStrip) {
     dealAct.addEventListener("click", () => {
       const act = dealStrip.dataset.action;
@@ -3324,18 +2822,6 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         cycle = "y";
         renderPricing(T[lang], true);
         triggerCardSweep("sweep-save");
-      } else if (act === "insure" && !insured) {
-        setInsured(true);
-      }
-    });
-  }
-  const pricingSec = $("pricing");
-  if (pricingSec) {
-    pricingSec.addEventListener("click", (e) => {
-      const btn = e.target && e.target.closest ? e.target.closest(".js-ins-quick") : null;
-      if (btn) {
-        e.preventDefault();
-        setInsured(true);
       }
     });
   }
