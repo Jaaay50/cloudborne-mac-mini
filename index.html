@@ -766,10 +766,12 @@ html[data-theme="dark"] .deal-act{background:#22c55e;color:#052e16}
 .hw-price span{font-size:12.5px;font-weight:500;color:var(--ink2);margin-left:2px}
 .hw-variants{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .hw-var{
+  display:inline-flex;align-items:center;gap:6px;
   height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--line);
   background:var(--surf);color:var(--ink2);font-family:var(--mono);font-size:12px;font-weight:550;
   cursor:pointer;transition:background-color .18s,color .18s,border-color .18s,transform .18s var(--ease);
 }
+.hw-var.has-stock::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green-dot);flex:none}
 .hw-var:hover{color:var(--ink);border-color:var(--line-s)}
 .hw-var[aria-pressed="true"]{background:var(--cta);color:var(--cta-ink);border-color:transparent}
 .hw-card .plist{margin:18px 0 24px;gap:10px}
@@ -1466,6 +1468,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
           <button type="button" class="hw-var" data-spec="m6-24-256" aria-pressed="false">M6 24G/256G</button>
           <button type="button" class="hw-var" data-spec="m6-24-512" aria-pressed="false">M6 24G/512G</button>
           <button type="button" class="hw-var" data-spec="m6-32-512" aria-pressed="false">M6 32G/512G</button>
+          <button type="button" class="hw-var" data-spec="m6-32-1024" aria-pressed="false">M6 32G/1T</button>
         </div>
         <ul class="plist">
           <li data-i18n="hw.high.i1">大型 Xcode 工程、多容器联调与高并发编译</li>
@@ -1827,7 +1830,8 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     "m4-24-512": { label: "M4 24G/512G", mem: "M4 · 24GB RAM · 512GB SSD", defaultRegions: ["SG"] },
     "m6-24-256": { label: "M6 24G/256G", mem: "M6 · 24GB RAM · 256GB SSD", defaultRegions: ["US"] },
     "m6-24-512": { label: "M6 24G/512G", mem: "M6 · 24GB RAM · 512GB SSD", defaultRegions: ["US"] },
-    "m6-32-512": { label: "M6 32G/512G", mem: "M6 · 32GB RAM · 512GB SSD", defaultRegions: ["US"] },
+    "m6-32-512":  { label: "M6 32G/512G", mem: "M6 · 32GB RAM · 512GB SSD", defaultRegions: ["US"] },
+    "m6-32-1024": { label: "M6 32G/1T",   mem: "M6 · 32GB RAM · 1TB SSD",   defaultRegions: ["US"] },
   };
 
   const T = {
@@ -2617,6 +2621,14 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
       }
       const regM6 = $("hwRegM6");
       if (regM6) regM6.textContent = formatRegionsLabel(m6.deployedRegions, "hw.reg.us", t);
+    }
+
+    if (highVarGroup) {
+      highVarGroup.querySelectorAll("button").forEach((btn) => {
+        const sp = liveSpecs.get(btn.dataset.spec);
+        const cnt = sp ? ((sp.available.SG || 0) + (sp.available.US || 0)) : 0;
+        btn.classList.toggle("has-stock", cnt > 0);
+      });
     }
 
     const hsLive = liveSpecs.get(selectedHighSpec);
