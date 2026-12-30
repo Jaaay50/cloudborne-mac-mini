@@ -1461,7 +1461,7 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
         </div>
         <div class="hw-spec-line">
           <span class="hw-mem" id="hwHighMem">M4 · 24GB RAM · 512GB SSD</span>
-          <span class="hw-price" data-i18n="hw.price.custom">按配置报价</span>
+          <span class="hw-price" id="hwPriceHigh">$120<span>/ 月起</span></span>
         </div>
         <div class="hw-variants" role="group" aria-label="高配规格" id="highVarGroup">
           <button type="button" class="hw-var" data-spec="m4-24-512" aria-pressed="true">M4 24G/512G</button>
@@ -1827,11 +1827,11 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
   const CYCLE_QUERY = { m: "monthly", q: "quarterly", y: "yearly" };
 
   const HIGH_SPECS = {
-    "m4-24-512": { label: "M4 24G/512G", mem: "M4 · 24GB RAM · 512GB SSD", defaultRegions: ["SG"] },
-    "m6-24-256": { label: "M6 24G/256G", mem: "M6 · 24GB RAM · 256GB SSD", defaultRegions: ["US"] },
-    "m6-24-512": { label: "M6 24G/512G", mem: "M6 · 24GB RAM · 512GB SSD", defaultRegions: ["US"] },
-    "m6-32-512":  { label: "M6 32G/512G", mem: "M6 · 32GB RAM · 512GB SSD", defaultRegions: ["US"] },
-    "m6-32-1024": { label: "M6 32G/1T",   mem: "M6 · 32GB RAM · 1TB SSD",   defaultRegions: ["US"] },
+    "m4-24-512":  { label: "M4 24G/512G", mem: "M4 · 24GB RAM · 512GB SSD", defaultRegions: ["SG"], base: { m: 150, q: 414, y: 1440 } },
+    "m6-24-256":  { label: "M6 24G/256G", mem: "M6 · 24GB RAM · 256GB SSD", defaultRegions: ["US"], base: { m: 179, q: 494, y: 1718 } },
+    "m6-24-512":  { label: "M6 24G/512G", mem: "M6 · 24GB RAM · 512GB SSD", defaultRegions: ["US"], base: { m: 225, q: 621, y: 2160 } },
+    "m6-32-512":  { label: "M6 32G/512G", mem: "M6 · 32GB RAM · 512GB SSD", defaultRegions: ["US"], base: { m: 289, q: 798, y: 2774 } },
+    "m6-32-1024": { label: "M6 32G/1T",   mem: "M6 · 32GB RAM · 1TB SSD",   defaultRegions: ["US"], base: { m: 329, q: 908, y: 3158 } },
   };
 
   const T = {
@@ -2523,6 +2523,11 @@ footer{border-top:1px solid var(--line);padding:42px 0 36px;font-size:13px;color
     const hsInfo = HIGH_SPECS[selectedHighSpec] || HIGH_SPECS["m4-24-512"];
     const highMemEl = $("hwHighMem");
     if (highMemEl) highMemEl.textContent = hsInfo.mem;
+    const highPriceEl = $("hwPriceHigh");
+    if (highPriceEl && hsInfo.base) {
+      const highMoEq = Math.round(hsInfo.base[cycle] / MONTHS[cycle]);
+      highPriceEl.innerHTML = `${fmtMoney(highMoEq)}<span>${t["hw.price.from"]}</span>`;
+    }
     const ctaHigh = $("hwCtaHigh");
     if (ctaHigh) {
       const sub = t["mail.high.subject"].replace("{spec}", hsInfo.label);
